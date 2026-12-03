@@ -134,7 +134,7 @@ footer button{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-r
 /* 알림 창, 교사용 화면 */
 .layer{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(30,36,64,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .layer:empty{display:none}
-#alertLayer{z-index:60}
+#alertLayer{z-index:2147483647}
 .alertbox{background:linear-gradient(180deg,#fff8d9,#ffe27a);color:#4a3200;border:3px solid var(--gold);border-radius:26px;padding:30px;width:min(540px,100%);text-align:center;box-shadow:0 20px 50px rgba(30,36,64,.3)}
 .alertbox .emo{font-size:60px}
 .alertbox h2{margin:6px 0;font-size:29px;letter-spacing:-.4px}
@@ -142,6 +142,8 @@ footer button{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-r
 .alertbox button{border:0;border-radius:14px;background:#4a3200;color:#fff;font-weight:800;font-size:20px;padding:12px 38px}
 .alertbox.move{background:linear-gradient(180deg,#f1f6ff,#c9dcff);color:#132f6b;border-color:#2563eb}
 .alertbox.move button{background:#1d4fc4}
+.alertbox.prep{background:linear-gradient(180deg,#effcf6,#bff0d9);color:#064e3b;border-color:#059669}
+.alertbox.prep button{background:#06704e}
 .modal{background:#fff;color:#1f2247;border-radius:18px;width:min(1000px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;font-size:15px;box-shadow:0 20px 50px rgba(30,36,64,.3)}
 .modal.small{width:min(420px,100%);padding:22px;display:block}
 .modal h2{margin:0;font-size:20px}
@@ -168,6 +170,20 @@ footer button{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-r
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;border-radius:12px;padding:10px 18px;z-index:70;box-shadow:0 8px 24px rgba(30,36,64,.3);max-width:92vw}
+/* 큰 글씨 모드: 멀리서도 읽히도록 화면 요소를 키웁니다 */
+.bigbtn{flex:none;border:1.5px solid #cfd6e8;background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:800;line-height:1.2}
+.bigbtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+body.big .top,body.big .timebar,body.big .wrap,body.big footer,body.big .alertbox,body.big .donebox,body.big .drawer,body.big .dhandle{zoom:1.35}
+/* 이미 끝낸 퀘스트 */
+.aside{margin:6px 0 14px;background:#fff;border:1.5px dashed #c3cbe0;border-radius:16px;padding:6px 14px}
+.aside summary{cursor:pointer;font-weight:800;color:var(--sub);padding:8px 0;list-style:none}
+.aside summary::-webkit-details-marker{display:none}
+.aside summary::after{content:" ▾";color:var(--muted)}
+.aside[open] summary::after{content:" ▴"}
+.arow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);color:var(--sub);font-weight:700}
+.arow .ai{flex:none;width:34px;height:34px;border-radius:10px;background:var(--ok-soft);display:flex;align-items:center;justify-content:center;font-size:18px}
+.arow .at{flex:1;min-width:0}
+.arow .undo{flex:none;border:1px solid #cfd6e8;background:#fff;color:var(--sub);border-radius:10px;padding:6px 12px;font-weight:700}
 /* 다했다면? */
 .cbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:10px}
 .cbtns .btn.big{flex:1 1 220px;margin:0;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -194,12 +210,13 @@ footer button{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-r
   <div class="logo">🧭</div>
   <div class="brand"><div class="cls" id="cls">우리 반</div><div class="ttl">퀘스트 보드</div></div>
   <div class="mode"><span class="badge" id="modeBadge">준비 중</span></div>
+  <button class="bigbtn" id="bigBtn" data-action="bigToggle" aria-pressed="false">🔠 큰 글씨</button>
   <div class="clock"><b id="clock">--:--</b><span id="dateTxt"></span></div>
 </header>
 <div class="timebar" id="timebar" hidden><i id="timeFill"></i><span id="timeTxt"></span></div>
 <div class="sim" id="simBanner" hidden><span id="simTxt">미리보기 중입니다. 실제 시각이 아닙니다.</span><button data-action="simOff">미리보기 끝내기</button></div>
 <main class="wrap"><aside id="side"></aside><section id="main"></section></main>
-<footer><span id="sync"></span><span class="fbtns"><a id="penaltyBtn" class="flink" href="#" target="_blank" rel="noopener" hidden>⚖️ 벌칙 관리</a><button data-action="teacher">교사용</button></span></footer>
+<footer><span id="sync"></span><span class="fbtns"><a id="penaltyBtn" class="flink" href="#" target="_blank" rel="noopener" hidden>📒 바른일기</a><button id="notiBtn" data-action="notiAsk" hidden>🔔 알림 받기</button><button data-action="teacher">교사용</button></span></footer>
 <button class="dhandle" id="drawerBtn" data-action="drawer" aria-label="오늘의 시간표 열기" aria-expanded="false" hidden><span class="di">📅</span>시<br>간<br>표</button>
 <div class="dback" data-action="drawerClose"></div>
 <aside class="drawer" id="drawer" aria-label="오늘의 시간표"></aside>
@@ -359,6 +376,7 @@ function loadRec(key) {
   if (!r.done) r.done = {};
   if (!Array.isArray(r.choice)) r.choice = [];
   if (!r.fired) r.fired = {};
+  if (!r.doneMode) r.doneMode = {};
   return r;
 }
 function saveRec(key, rec) { store.set(recPrefix() + key, JSON.stringify(rec)); }
@@ -389,6 +407,11 @@ function dayPeriods(d) {
   return out;
 }
 
+// 하교 루틴이 시작되는 시각(분). 하교 루틴 시간이 0이면 없습니다. 마지막 수업 시간 안에서만 적용됩니다.
+function dismissStart(sch, last) {
+  const dm = Math.max(0, Number(sch.dismissMinutes) || 0);
+  return dm > 0 ? Math.max(last.start, last.end - dm) : null;
+}
 function getState(d) {
   const key = dateKey(d);
   const sch = cfg.daySchedules[key] || cfg.schedule;
@@ -407,12 +430,10 @@ function getState(d) {
   st.next = active.find(p => p.start > t) || null;
   if (t < ms) { st.mode = "before"; return st; }
   if (t < me) { st.mode = "morning"; st.start = ms; st.end = me; return st; }
-  if (t >= last.end) {
-    const de = last.end + (Number(sch.dismissMinutes) || 0);
-    if (t < de) { st.mode = "dismiss"; st.start = last.end; st.end = de; }
-    else st.mode = "closed";
-    return st;
-  }
+  if (t >= last.end) { st.mode = "closed"; return st; }
+  // 하교 루틴: 마지막 수업이 끝나기 '하교 루틴 시간' 전부터 시작합니다. (예: 14:40에 끝나고 10분이면 14:30부터)
+  const ds = dismissStart(sch, last);
+  if (ds != null && t >= ds) { st.mode = "dismiss"; st.cur = last; st.n = last.n; st.start = ds; st.end = last.end; return st; }
   const cur = active.find(p => t >= p.start && t < p.end);
   if (cur) { st.mode = "class"; st.cur = cur; st.n = cur.n; st.start = cur.start; st.end = cur.end; return st; }
   st.mode = "break";
@@ -423,6 +444,8 @@ function getState(d) {
   if (t >= ls && t < le) { st.lunch = true; st.start = ls; st.end = le; }
   return st;
 }
+// 어느 시간(아침활동, 몇 교시 앞 쉬는 시간 등)인지를 나타내는 표시. 퀘스트를 어느 시간에 끝냈는지 기억하는 데 씁니다.
+const modeKeyOf = st => [st.mode, st.n, st.lunch, st.next ? st.next.n : 0].join("|");
 const stateKey = st => [st.key, st.mode, st.n, st.lunch, st.next ? st.next.n : 0].join("|");
 const mainTypeOf = wd => (wd === 1 || wd === 4) ? "news" : (wd === 2 || wd === 5) ? "poem" : null;
 const mainLabel = t => t === "news" ? "아침 신문 읽기" : "동시필사";
@@ -448,12 +471,12 @@ function carryOver(todayKey) {
 function mainQuest(type, supplement) {
   if (type === "news") return {
     id: "main", icon: "📰", title: supplement ? "아침 신문 읽기 마저 하기" : "아침 신문 읽기",
-    desc: "오늘의 신문을 읽고 활동을 끝내요.",
+    label: "아침 신문 읽기", desc: "오늘의 신문을 읽고 활동을 끝내요.",
     links: [{ url: cfg.links.news, label: "신문 읽으러 가기" }]
   };
   return {
     id: "main", icon: "✍️", title: supplement ? "동시필사 마저 하기" : "동시필사 하기",
-    desc: "활동지에 동시를 따라 쓰고, 모둠 이끔이에게 검사를 받아요."
+    label: "동시필사", desc: "활동지에 동시를 따라 쓰고, 모둠 이끔이에게 검사를 받아요."
   };
 }
 function prepDesc(p) {
@@ -495,9 +518,7 @@ function buildQuests(st, rec) {
     const nx = st.next;
     if (nx) q.push({ id: "prep-" + nx.n, icon: nx.move ? "🚶" : "🎒", title: nx.n + "교시 " + nx.subject + (nx.move ? " 준비하고 줄 서기" : " 준비하기"), desc: prepDesc(nx) + moveNote(nx), rawTitle: true });
     if (type) {
-      const m = mainQuest(type, true);
-      if (rec.done.main) m.desc = "아침에 이미 끝냈어요. 잘했어요!";
-      q.push(m);
+      q.push(mainQuest(type, true));
     }
     if (carryQuest) q.push(carryQuest);
     q.push({ id: "stat-b" + (nx ? nx.n : 0), icon: "📊", optional: true, title: "상태창 관리하기", desc: "끝낸 활동이 있으면 상태창에 체크해요.", links: statLink });
@@ -517,7 +538,11 @@ function hero(emo, title, lines, extra) {
   return '<div class="hero"><div class="emo">' + emo + '</div><div class="htitle">' + esc(title) + "</div>" +
     lines.map(l => "<p>" + esc(l) + "</p>").join("") + (extra || "") + "</div>";
 }
-function questView(st, rec, quests) {
+function questView(st, rec, all) {
+  // 쉬는 시간에는, 앞선 시간에 이미 끝낸 퀘스트(아침에 체크한 신문 읽기·동시필사 등)를 목록 아래쪽 접이식 칸으로 옮깁니다.
+  const key = modeKeyOf(st);
+  const aside = st.mode === "break" ? all.filter(q => rec.done[q.id] && rec.doneMode[q.id] !== key) : [];
+  const quests = all.filter(q => aside.indexOf(q) < 0);
   const total = quests.length;
   const doneN = quests.filter(q => rec.done[q.id]).length;
   const nowQ = quests.find(q => !q.optional && !rec.done[q.id]) || quests.find(q => !rec.done[q.id]);
@@ -543,7 +568,15 @@ function questView(st, rec, quests) {
     if (q.links) h += q.links.map(l => '<a class="btn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("");
     h += '</div><button class="qcheck" data-action="toggle" data-id="' + esc(q.id) + '" aria-label="완료 표시">✔</button></div>';
   });
+  if (aside.length) {
+    h += '<details class="aside"><summary>✅ 이미 끝낸 퀘스트 ' + aside.length + "개</summary>" + aside.map(q =>
+      '<div class="arow"><span class="ai">' + q.icon + '</span><span class="at">' + esc(q.label || q.title) + '</span><button class="undo" data-action="toggle" data-id="' + esc(q.id) + '">되돌리기</button></div>').join("") + "</details>";
+  }
   return h;
+}
+function lastHint(st) {
+  const ds = dismissStart(st.sch, st.active[st.active.length - 1]);
+  return ds != null ? "오늘의 마지막 수업이에요. " + fmtMin(ds) + "부터 하교 퀘스트가 열려요." : "오늘의 마지막 수업이에요.";
 }
 function classView(st) {
   const p = st.cur, nx = st.next;
@@ -553,7 +586,7 @@ function classView(st) {
     (p.note ? '<div class="info"><h4>오늘 배울 내용</h4><p>' + nl(p.note) + "</p></div>" : "") + "</div>" +
     '<div class="cbtns"><a class="btn big" href="' + esc(safeUrl(cfg.links.padlet)) + '" target="_blank" rel="noopener">📌 우리 반 패들렛 열기</a>' +
     '<button class="btn big donebtn" data-action="doneOpen">🙋 다했다면?</button></div>' +
-    '<div class="hint">' + (nx ? "다음 수업: " + nx.n + "교시 " + esc(nx.subject) + (nx.move ? " (이동수업)" : "") : "오늘의 마지막 수업이에요. 끝나면 하교 퀘스트가 열려요.") + "</div></div>";
+    '<div class="hint">' + (nx ? "다음 수업: " + nx.n + "교시 " + esc(nx.subject) + (nx.move ? " (이동수업)" : "") : lastHint(st)) + "</div></div>";
 }
 // '다했다면?' 안내 창: 교사용 화면에서 켜 둔 활동만 버튼으로 보여 줍니다.
 function doneView() {
@@ -641,7 +674,7 @@ function updateClock(d, st) {
   if (st.start != null && st.end > st.start) {
     bar.hidden = false;
     const pct = Math.max(0, Math.min(1, (st.t - st.start) / (st.end - st.start)));
-    $("timeFill").style.width = (pct * 100).toFixed(1) + "%";
+    $("timeFill").style.width = ((1 - pct) * 100).toFixed(1) + "%";   // 남은 시간만큼 남는 막대
     $("timeTxt").textContent = modeLabel(st, st.mode) + " 끝까지 " + Math.max(1, Math.ceil(st.end - st.t)) + "분";
   } else bar.hidden = true;
   const dl = $("dlTxt");
@@ -656,46 +689,48 @@ function updateClock(d, st) {
 /* =====================================================================
    7. 시간 알림
    ===================================================================== */
-let actx = null;
-function unlockAudio() {
-  try {
-    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
-    if (actx && actx.state === "suspended") actx.resume();
-  } catch (e) {}
-}
-function beep(notes) {
-  if (!actx) return;
-  try {
-    notes.forEach(n => {
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.frequency.value = n[0];
-      o.connect(g); g.connect(actx.destination);
-      const t0 = actx.currentTime + n[1];
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[2]);
-      o.start(t0); o.stop(t0 + n[2] + 0.05);
-    });
-  } catch (e) {}
-}
-const SND_DONE = [[660, 0, 0.12], [880, 0.12, 0.18]];
-const SND_ALARM = [[880, 0, 0.25], [880, 0.35, 0.25], [880, 0.7, 0.25], [1175, 1.05, 0.5]];
+/* 소리는 쓰지 않습니다. (태블릿을 무음으로 쓰므로 화면과 시스템 알림으로만 알립니다) */
 
-// 이동수업(도덕, 체육, 영어 등) 시작 전에 띄울 알림 목록
-function moveAlarms(st) {
+/* 시스템 알림: 학생이 상태창·패들렛 등 다른 탭을 보고 있어도 알림이 뜨게 합니다.
+   태블릿마다 화면 아래 '알림 받기'를 한 번 눌러 허용해야 하며, 이 앱 화면이 가려져 있을 때만 보냅니다. */
+let swReg = null;
+function showSystemNotice(a) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const title = (a.emo ? a.emo + " " : "") + a.title;
+  const opt = { body: String(a.text || "").replace(/\n/g, " "), tag: a.id, renotify: true, requireInteraction: true };
+  const fallback = () => { try { const n = new Notification(title, opt); n.onclick = () => { window.focus(); n.close(); }; } catch (e) {} };
+  if (swReg && swReg.showNotification) swReg.showNotification(title, opt).catch(fallback); else fallback();
+}
+function notiStateText() {
+  if (!("Notification" in window)) return "이 기기의 브라우저는 시스템 알림을 지원하지 않습니다.";
+  return { granted: "이 기기: 알림이 켜져 있습니다.", denied: "이 기기: 알림이 차단되어 있습니다. 브라우저 설정 > 사이트 설정에서 알림을 허용해 주세요.", "default": "이 기기: 아직 허용하지 않았습니다. 화면 아래 '알림 받기' 버튼을 눌러 허용해 주세요." }[Notification.permission] || "";
+}
+function updateNoti() {
+  const b = $("notiBtn");
+  if (b) b.hidden = !("Notification" in window && Notification.permission === "default");
+}
+
+// 쉬는 시간(점심 포함)이 끝나기 전에 띄울 알림. 다음 수업이 이동수업이면 줄 서기, 아니면 수업 준비 알림입니다.
+function classAlarms(st) {
   const warn = cfg.moveWarnMin, list = [];
   if (!(warn > 0)) return list;
   st.active.forEach((p, i) => {
-    if (!p.move) return;
     const prev = st.active[i - 1];
-    if (prev && prev.subject === p.subject) return;      // 같은 과목 연속 수업은 이미 이동해 있음
+    if (prev && prev.subject === p.subject) return;      // 같은 과목이 이어지면 이미 준비된 상태
+    if (!prev && !p.move) return;                         // 첫 수업이 일반 수업이면 아침활동의 '준비물 챙기기' 퀘스트로 충분
     let t = p.start - warn;
     if (prev && t < prev.end) t = prev.end;               // 앞 수업 시간에는 울리지 않음
     const left = Math.round(p.start - t);
-    list.push({
+    const mat = "준비물: " + (p.materials || "교과서, 필기구");
+    if (p.move) list.push({
       id: "mv" + p.n + "-" + p.start, t: t, until: Math.max(p.start, t + 2), kind: "move", emo: "🚶",
       title: p.n + "교시 " + p.subject + (left >= 1 ? " 이동수업 " + left + "분 전!" : " 이동수업 시간이에요!"),
-      text: "수업 준비물을 챙겨서 줄을 서요.\n준비물: " + (p.materials || "교과서, 필기구")
+      text: "수업 준비물을 챙겨서 줄을 서요.\n" + mat
+    });
+    else list.push({
+      id: "pr" + p.n + "-" + p.start, t: t, until: Math.max(p.start, t + 2), kind: "prep", emo: "🎒",
+      title: p.n + "교시 " + p.subject + (left >= 1 ? " 수업 " + left + "분 전!" : " 수업 시간이에요!"),
+      text: "자리에 앉아 준비물을 책상 위에 꺼내 놓아요.\n" + mat
     });
   });
   return list;
@@ -703,12 +738,14 @@ function moveAlarms(st) {
 function alarmList(st) {
   const dl = toMin(cfg.statusDeadline), list = [];
   if (cfg.statusWarnMin > 0) list.push({ id: "warn", t: dl - cfg.statusWarnMin, emo: "⏳", title: "상태창 마감 " + cfg.statusWarnMin + "분 전!", text: cfg.statusDeadline + "까지 상태창 정리를 마무리해요." });
-  list.push({ id: "dead", t: dl, emo: "⏰", title: cfg.statusDeadline + "이 되었어요!", text: "상태창 정리를 마무리하고 닫아요. 이제 선택활동을 할 시간이에요." });
+  list.push({ id: "dead", t: dl, emo: "⏰", title: "상태창 이용 시간이 지났어요!", text: cfg.statusDeadline + "이 되었어요.\n상태창 정리를 마무리하고 닫아요.\n이제 선택활동을 할 시간이에요." });
   cfg.alarms.forEach((a, i) => { if (isTime(a.time)) list.push({ id: "c" + i + "-" + a.time, t: toMin(a.time), emo: "🔔", title: a.time + " 알림", text: a.text }); });
-  moveAlarms(st).forEach(a => list.push(a));
+  classAlarms(st).forEach(a => list.push(a));
   return list.sort((a, b) => a.t - b.t);
 }
 function checkAlarms(st) {
+  const L = $("alertLayer");
+  if (L.innerHTML && L.dataset.until && st.t >= Number(L.dataset.until)) L.innerHTML = "";   // 때가 지난 알림은 저절로 닫기
   if (st.mode === "off") return;
   const rec = loadRec(st.key);
   let show = null;
@@ -717,8 +754,9 @@ function checkAlarms(st) {
   });
   if (!show) return;
   saveRec(st.key, rec);
-  $("alertLayer").innerHTML = '<div class="alertbox' + (show.kind === "move" ? " move" : "") + '"><div class="emo">' + show.emo + "</div><h2>" + esc(show.title) + "</h2><p>" + nl(show.text) + '</p><button data-action="closeAlert">확인</button></div>';
-  beep(SND_ALARM);
+  L.dataset.until = String(show.until != null ? show.until : show.t + 10);
+  L.innerHTML = '<div class="alertbox' + (show.kind ? " " + show.kind : "") + '"><div class="emo">' + show.emo + "</div><h2>" + esc(show.title) + "</h2><p>" + nl(show.text) + '</p><button data-action="closeAlert">확인</button></div>';
+  if (document.hidden || !document.hasFocus()) showSystemNotice(show);   // 다른 탭·앱을 보고 있을 때만 시스템 알림
 }
 function toast(msg) {
   const t = $("toast");
@@ -737,6 +775,12 @@ function refresh() { lastKey = ""; tick(); }
 /* =====================================================================
    8. Firebase 연동
    ===================================================================== */
+function setBig(on, save) {
+  document.body.classList.toggle("big", !!on);
+  const b = $("bigBtn");
+  if (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "🔠 기본 글씨" : "🔠 큰 글씨"; }
+  if (save) store.set("qb-big", on ? "1" : "0");
+}
 function setSync(msg) { $("sync").textContent = msg; }
 function initFirebase() {
   if (!FIREBASE_CONFIG.apiKey) { setSync("연동 전 상태 (이 기기의 설정 사용)"); return; }
@@ -782,7 +826,8 @@ function schedRows(s) {
   let h = "<table><tr><th></th><th>시작</th><th>끝</th></tr>" + row("아침활동", "sc-ms", "sc-me", s.morning);
   s.classes.forEach((c, i) => { h += row((i + 1) + "교시", "sc-s-" + i, "sc-e-" + i, c); });
   h += row("점심시간", "sc-ls", "sc-le", s.lunch) + "</table>";
-  h += '<div class="frow" style="margin-top:10px"><label>하교 루틴 길이(분)</label><input class="short" type="number" min="0" max="120" id="sc-dm" value="' + esc(s.dismissMinutes) + '"></div>';
+  h += '<div class="frow" style="margin-top:10px"><label>하교 루틴 길이(분)</label><input class="short" type="number" min="0" max="120" id="sc-dm" value="' + esc(s.dismissMinutes) + '"></div>' +
+    '<p class="help">마지막 수업이 끝나기 이 시간 전부터 하교 퀘스트 화면이 열립니다. 예: 14:40에 끝나고 10분이면 14:30부터. 0이면 하교 퀘스트가 없습니다.</p>';
   return h;
 }
 function tabBody() {
@@ -834,10 +879,12 @@ function tabBody() {
       '<div class="frow"><label>패들렛 주소</label><input id="st-padlet" value="' + esc(D.links.padlet) + '"></div>' +
       '<div class="frow"><label>아침 신문 주소</label><input id="st-news" value="' + esc(D.links.news) + '"></div>' +
       '<div class="frow"><label>상태창 주소</label><input id="st-stat" value="' + esc(D.links.stat) + '"></div>' +
-      '<div class="frow"><label>벌칙 관리 앱 주소</label><input id="st-penalty" value="' + esc(D.links.penalty || "") + '" placeholder="비워 두면 바로가기 버튼이 사라집니다"></div>' +
+      '<div class="frow"><label>바른일기 앱 주소</label><input id="st-penalty" value="' + esc(D.links.penalty || "") + '" placeholder="비워 두면 바로가기 버튼이 사라집니다"></div>' +
       '<div class="frow"><label>상태창 마감 시각</label><input class="short" type="time" id="st-dl" value="' + esc(D.statusDeadline) + '"><label style="min-width:0">미리 알림(분 전, 0이면 끔)</label><input class="short" type="number" min="0" max="30" id="st-warn" value="' + esc(D.statusWarnMin) + '"></div>' +
-      '<div class="frow"><label>이동수업 과목</label><input id="st-move" value="' + esc(D.moveSubjects.join(", ")) + '"><label style="min-width:0">수업 전 알림(분 전, 0이면 끔)</label><input class="short" type="number" min="0" max="20" id="st-mwarn" value="' + esc(D.moveWarnMin) + '"></div>' +
-      '<p class="help">이동수업 과목은 쉼표로 구분하며, 시간표에 적은 과목 이름과 같아야 합니다. 수업 시작 전에 "준비물을 챙겨서 줄을 서요" 알림이 뜹니다.</p>' +
+      '<div class="frow"><label>이동수업 과목</label><input id="st-move" value="' + esc(D.moveSubjects.join(", ")) + '"><label style="min-width:0">쉬는 시간 끝 알림(수업 몇 분 전, 0이면 끔)</label><input class="short" type="number" min="0" max="20" id="st-mwarn" value="' + esc(D.moveWarnMin) + '"></div>' +
+      '<p class="help">이동수업 과목은 쉼표로 구분하며, 시간표에 적은 과목 이름과 같아야 합니다. 쉬는 시간(점심시간 포함)이 끝나기 전에 다음 수업이 이동수업이면 "줄을 서요", 아니면 "준비물을 꺼내요" 알림이 뜹니다. 같은 과목이 이어지는 수업은 알림이 없습니다.</p>' +
+      '<div class="frow"><label>시스템 알림 확인</label><button class="ghost" data-action="notiTest">8초 뒤 시험 알림 받기</button><span class="help" style="margin:0">' + esc(notiStateText()) + "</span></div>" +
+      '<p class="help">시스템 알림은 학생이 다른 탭(상태창 등)을 보고 있을 때 알려 주는 기능입니다. 태블릿마다 아래 \'알림 받기\'를 한 번 허용하고, 이 버튼으로 확인해 보세요.</p>' +
       '<div><b>선택활동 목록</b> <span class="help">(한 줄에 하나씩)</span><textarea rows="6" id="st-choices">' + esc(D.choices.join("\n")) + "</textarea></div>" +
       '<div style="margin-top:10px"><b>추가 시간 알림</b> <span class="help">(한 줄에 하나씩, 예: 12:15 양치를 마무리해요)</span><textarea rows="3" id="st-alarms">' + esc(D.alarms.map(a => a.time + " " + a.text).join("\n")) + "</textarea></div>";
   }
@@ -857,7 +904,7 @@ function tabBody() {
     return h + '</table><div class="row" style="justify-content:flex-start"><button class="ghost" data-action="addDone">항목 추가</button></div>';
   }
   // 미리보기
-  const ps = [["morning", "아침활동"], ["alarm", "상태창 마감 직전"], ["move", "이동수업 알림"], ["class", "첫 수업"], ["break", "쉬는 시간"], ["lunch", "점심시간"], ["dismiss", "하교 시간"], ["closed", "종료 후"]];
+  const ps = [["morning", "아침활동"], ["alarm", "상태창 마감 직전"], ["move", "이동수업 알림"], ["prep", "수업 준비 알림"], ["class", "첫 수업"], ["break", "쉬는 시간"], ["lunch", "점심시간"], ["dismiss", "하교 시간"], ["closed", "종료 후"]];
   return '<p class="help">화면이 시간에 따라 자동으로 바뀌므로, 원하는 시각의 화면을 미리 볼 수 있습니다. 이 기기에서만 적용되며 저장된 내용을 기준으로 보여 줍니다. 미리보기를 시작하면 교사용 화면이 닫히니 먼저 저장해 주세요.</p>' +
     '<div class="frow"><label>날짜</label><input class="short" type="date" id="pv-date" value="' + esc(T.date) + '"><label style="min-width:0">시각</label><input class="short" type="time" id="pv-time" value="08:40"><button class="primary" data-action="simApply">이 시각으로 보기</button></div>' +
     '<div class="presets">' + ps.map(p => '<button class="ghost" data-action="simPreset" data-k="' + p[0] + '">' + p[1] + "</button>").join("") + "</div>";
@@ -866,7 +913,7 @@ function renderTeacher() {
   const tabs = [["day", "수업 입력"], ["dn", "다했다면?"], ["tt", "기본 시간표"], ["subj", "과목별 준비물"], ["sched", "일과 시간"], ["set", "알림·링크"], ["prev", "미리보기"]];
   $("teacherLayer").innerHTML = '<div class="modal"><div class="mhead"><h2>교사용 화면</h2><span class="mnote">' +
     (fbReady ? "저장하면 모든 태블릿에 반영됩니다." : "연동 전 상태입니다. 저장한 내용은 이 기기에만 남습니다.") +
-    "</span>" + (safeUrl(cfg.links.penalty) !== "#" ? '<a class="ghost alink" href="' + esc(safeUrl(cfg.links.penalty)) + '" target="_blank" rel="noopener">⚖️ 벌칙 관리 앱 열기</a>' : "") +
+    "</span>" + (safeUrl(cfg.links.penalty) !== "#" ? '<a class="ghost alink" href="' + esc(safeUrl(cfg.links.penalty)) + '" target="_blank" rel="noopener">📒 바른일기 열기</a>' : "") +
     '<button class="ghost" data-action="closeTeacher">닫기</button></div><div class="tabs">' +
     tabs.map(t => '<button data-action="tab" data-tab="' + t[0] + '" class="' + (T.tab === t[0] ? "on" : "") + '">' + t[1] + "</button>").join("") +
     '</div><div class="tbody">' + tabBody() + '</div><div class="mfoot"><span class="err" id="saveMsg"></span><button class="primary" data-action="save">저장하기</button></div></div>';
@@ -965,7 +1012,7 @@ const actions = {
       rec.done[id] = true; rec.ended = true;
     } else if (rec.done[id]) delete rec.done[id];
     else rec.done[id] = true;
-    if (rec.done[id]) beep(SND_DONE);
+    if (rec.done[id]) rec.doneMode[id] = modeKeyOf(st); else delete rec.doneMode[id];
     saveRec(st.key, rec); render();
   },
   chip(el) {
@@ -978,6 +1025,19 @@ const actions = {
     rec.ended = false; delete rec.done.tablet;
     saveRec(st.key, rec); render();
   },
+  notiAsk() {
+    if (!("Notification" in window)) return;
+    const after = p => { updateNoti(); toast(Notification.permission === "granted" ? "알림을 켰어요." : "알림이 허용되지 않았어요."); };
+    try { const r = Notification.requestPermission(after); if (r && r.then) r.then(after); } catch (e) {}
+  },
+  notiTest() {
+    toast("8초 뒤에 시험 알림이 와요. 지금 다른 탭(상태창 등)으로 가 보세요.");
+    setTimeout(() => {
+      if (!("Notification" in window) || Notification.permission !== "granted") { toast("이 기기는 알림이 허용되어 있지 않아요."); return; }
+      showSystemNotice({ id: "test", emo: "🔔", title: "시험 알림이에요", text: "이 알림이 보이면 설정이 잘 된 거예요." });
+    }, 8000);
+  },
+  bigToggle() { setBig(!document.body.classList.contains("big"), true); },
   closeAlert() { $("alertLayer").innerHTML = ""; },
   doneOpen() { $("doneLayer").innerHTML = doneView(); },
   doneClose() { $("doneLayer").innerHTML = ""; },
@@ -1045,10 +1105,10 @@ const actions = {
     const d = parseDate(date);
     const st = getState(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0));
     if (!st.active.length) { toast("그 날짜에는 수업이 없습니다."); return; }
-    if (el.dataset.k === "move") {
-      const mv = moveAlarms(st);
-      if (!mv.length) { toast("그 날짜에는 이동수업 알림이 없습니다."); return; }
-      startSim(date, mv[0].t + 0.02);
+    if (el.dataset.k === "move" || el.dataset.k === "prep") {
+      const al = classAlarms(st).filter(a => a.kind === el.dataset.k);
+      if (!al.length) { toast("그 날짜에는 해당 알림이 없습니다."); return; }
+      startSim(date, al[0].t + 0.02);
       return;
     }
     const a = st.active, last = a[a.length - 1], s = st.sch;
@@ -1058,8 +1118,8 @@ const actions = {
       "class": a[0].start + 5,
       "break": a[0].end + 1,
       lunch: toMin(s.lunch.start) + 5,
-      dismiss: last.end + 1,
-      closed: last.end + (Number(s.dismissMinutes) || 0) + 1
+      dismiss: (dismissStart(s, last) != null ? dismissStart(s, last) : last.end) + 1,
+      closed: last.end + 1
     }[el.dataset.k];
     startSim(date, m);
   },
@@ -1075,8 +1135,10 @@ const changes = {
    ===================================================================== */
 function init() {
   cfg = normalize(readCache());
+  setBig(store.get("qb-big") === "1", false);
   cleanupRecords();
-  document.addEventListener("pointerdown", unlockAudio);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r => { swReg = r; }).catch(() => {});
+  updateNoti();
   document.addEventListener("click", e => {
     const el = e.target.closest ? e.target.closest("[data-action]") : null;
     if (el && actions[el.dataset.action]) actions[el.dataset.action](el);
