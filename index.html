@@ -5,351 +5,350 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>우리 반 퀘스트 보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--ink:#1e2440;--sub:#59617f;--muted:#8a91ad;--line:#e1e6f2;--card:#fff;--soft:#f1f4fa;
---accent:#ea580c;--accent-2:#fdba74;--accent-ink:#b4460a;--accent-soft:#fff0e1;--accent-shadow:#b8430a;
---ok:#0b8457;--ok-2:#5fd8a6;--ok-soft:#e6f7ef;--ok-line:#b9e6d1;--gold:#f5b301;--move:#1d4fc4;--move-soft:#e6efff;
---shadow:0 1px 2px rgba(30,36,64,.05),0 8px 22px rgba(30,36,64,.08)}
-body[data-mode=break]{--accent:#059669;--accent-2:#6ee7b7;--accent-ink:#06704e;--accent-soft:#e2f8ee;--accent-shadow:#04694a}
-body[data-mode=class]{--accent:#2563eb;--accent-2:#93c5fd;--accent-ink:#1d4fc4;--accent-soft:#e6efff;--accent-shadow:#1a46b8}
-body[data-mode=dismiss]{--accent:#7c3aed;--accent-2:#c4b5fd;--accent-ink:#5b21b6;--accent-soft:#f0eaff;--accent-shadow:#5521b5}
-body[data-mode=closed],body[data-mode=off],body[data-mode=before]{--accent:#475569;--accent-2:#cbd5e1;--accent-ink:#334155;--accent-soft:#eef1f6;--accent-shadow:#334155}
+/* =====================================================================
+   디자인: 바른일기와 같은 톤의 미니멀 스타일
+   흰 카드 + 얇은 회색 테두리 + 남색(인디고) 강조색 하나. 그라데이션·입체 그림자 없음.
+   ===================================================================== */
+:root{--bg:#f1f5f9;--card:#fff;--line:#e2e8f0;--line2:#cbd5e1;--ink:#0f172a;--text:#1e293b;--sub:#64748b;--muted:#94a3b8;--soft:#f8fafc;--soft2:#f1f5f9;
+--accent:#5b6b84;--accent-ink:#475569;--accent-hover:#4b596e;--accent-soft:#f1f4f8;--accent-2:#d5dde8;
+--ok:#3f8f6b;--ok-soft:#eef7f2;--ok-line:#bfe0cf;--warn:#c2410c;
+--blue:#4b5fc4;--blue-soft:#eef1fb;
+--pop:0 20px 50px rgba(15,23,42,.18)}
+/* 시간대별 색: 채도를 낮춘 차분한 색으로, 머리글 선·배지·강조 버튼·진행 막대에만 은은하게 씁니다 */
+body[data-mode=morning]{--accent:#a16207;--accent-ink:#854d0e;--accent-hover:#8a5306;--accent-soft:#fbf5e8;--accent-2:#efdcb4;--bg:#f6f3ec}
+body[data-mode=class]{--accent:#4b5fc4;--accent-ink:#3a4aa3;--accent-hover:#3f51ad;--accent-soft:#eef1fb;--accent-2:#ccd4f2;--bg:#f0f2f8}
+body[data-mode=break]{--accent:#2c7a7b;--accent-ink:#235f60;--accent-hover:#256a6b;--accent-soft:#eaf5f5;--accent-2:#c2e1e1;--bg:#edf4f3}
+body[data-mode=dismiss]{--accent:#7357b8;--accent-ink:#5d4599;--accent-hover:#644aa3;--accent-soft:#f3f0fa;--accent-2:#ddd3f0;--bg:#f3f1f7}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;font-size:17px;line-height:1.45;min-height:100vh;
-background-color:#f6f8fd;background-image:radial-gradient(rgba(30,36,64,.055) 1.2px,transparent 1.4px),linear-gradient(180deg,var(--accent-soft) 0,#f6f8fd 460px);background-size:22px 22px,100% 100%;background-repeat:repeat,no-repeat}
-button,input,textarea{font:inherit}
+body{transition:background-color .4s;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--text);background:var(--bg);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* 위쪽 머리글 */
-.top{position:relative;display:flex;align-items:center;gap:14px;padding:12px 20px 14px;background:#fff;box-shadow:0 2px 12px rgba(30,36,64,.06)}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-.logo{flex:none;width:48px;height:48px;border-radius:15px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:27px}
-.brand .cls{font-size:13px;font-weight:700;color:var(--sub)}
-.brand .ttl{font-size:21px;font-weight:900;color:var(--ink);letter-spacing:-.3px;line-height:1.2}
-.mode{flex:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.badge{background:var(--accent);color:#fff;font-weight:800;font-size:20px;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 var(--accent-shadow)}
+.top{display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fff;border-top:4px solid var(--accent);border-bottom:1px solid var(--line);transition:border-color .4s}
+.logo{flex:none;width:40px;height:40px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
+.logo svg{width:22px;height:22px}
+.brand .cls{font-size:13px;font-weight:500;color:var(--sub);line-height:1.3}
+.brand .ttl{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.3px;line-height:1.3}
+.mode{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:15px;white-space:nowrap}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .clock{text-align:right}
-.clock b{display:block;font-size:30px;line-height:1.1;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
-.clock span{font-size:13px;color:var(--sub);font-weight:600}
-.timebar{position:relative;height:30px;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
-.timebar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--accent-soft),var(--accent-2));transition:width 1s linear}
-.timebar span{position:relative;display:block;text-align:center;font-size:14px;line-height:30px;font-weight:800;color:var(--ink)}
-.sim{background:#ffe27a;color:#3a2c00;padding:8px 16px;font-size:14px;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:center}
-.sim button{border:0;border-radius:8px;padding:4px 12px;background:#3a2c00;color:#fff}
-.wrap{padding:20px;max-width:980px;margin:0 auto}
-body.has-drawer .wrap,body.has-drawer footer{padding-right:68px}
-@media(min-width:1140px){body.has-drawer .wrap,body.has-drawer footer{padding-right:20px}}
+.clock b{display:block;font-size:26px;line-height:1.15;font-weight:700;color:var(--ink);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:var(--sub);font-weight:500}
+.timebar{position:relative;height:34px;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.timebar i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);transition:width 1s linear}
+.timebar span{position:relative;display:block;text-align:center;font-size:13px;line-height:33px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.sim{background:#fffbeb;color:#92400e;border-bottom:1px solid #fde68a;padding:8px 16px;font-size:14px;font-weight:600;display:flex;gap:12px;align-items:center;justify-content:center}
+.sim button{border:0;border-radius:6px;height:30px;padding:0 12px;background:#92400e;color:#fff;font-size:13px;font-weight:600}
+.wrap{padding:24px 20px;max-width:880px;margin:0 auto}
+body.has-drawer .wrap,body.has-drawer footer{padding-right:64px}
+@media(min-width:1100px){body.has-drawer .wrap,body.has-drawer footer{padding-right:20px}}
 /* 퀘스트 목록 */
-.qhead h1{margin:0;font-size:27px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
-.qhead p{margin:2px 0 12px;color:var(--sub);font-weight:600}
-.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow)}
-.progbar{flex:1;height:16px;background:var(--soft);border-radius:999px;overflow:hidden}
-.progbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:999px;transition:width .4s}
-.prog b{font-size:15px;white-space:nowrap;color:var(--accent-ink)}
-.allclear{background:linear-gradient(135deg,#fff3c4,#ffd966);color:#5a3d00;font-weight:800;border:1px solid #f0c64a;border-radius:16px;padding:12px 16px;margin-bottom:14px;text-align:center}
-.quest{position:relative;overflow:hidden;display:flex;gap:14px;align-items:flex-start;background:var(--card);color:var(--ink);border-radius:20px;padding:16px 16px 16px 22px;margin-bottom:12px;border:1.5px solid var(--line);box-shadow:var(--shadow)}
-.quest::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#d5dbea}
-.quest.now{border-color:var(--accent);background:linear-gradient(180deg,#fff 0,var(--accent-soft) 100%);box-shadow:0 0 0 4px var(--accent-soft),var(--shadow)}
-.quest.now::before{background:linear-gradient(180deg,var(--accent-2),var(--accent))}
-.quest.done{background:var(--ok-soft);border-color:var(--ok-line);box-shadow:none}
-.quest.done::before{background:var(--ok)}
-.quest.done .qtitle{text-decoration:line-through;color:#55705f}
-.quest.done .qdesc,.quest.done .chips,.quest.done .btn{opacity:.6}
-.qicon{flex:none;width:56px;height:56px;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1}
-.quest.now .qicon{background:#fff;box-shadow:inset 0 0 0 2px var(--accent-2)}
-.quest.done .qicon{background:#fff}
+.qhead h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--ink)}
+.qhead p{margin:4px 0 16px;color:var(--sub);font-weight:500;font-size:15px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.progbar{flex:1;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.progbar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .4s}
+.prog b{font-size:14px;font-weight:600;white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums}
+.allclear{background:var(--ok-soft);color:#2f6f53;font-weight:600;border:1px solid var(--ok-line);border-radius:12px;padding:12px 16px;margin-bottom:12px;text-align:center}
+.quest{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px;transition:border-color .15s,box-shadow .15s}
+.quest.now{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.quest.done{background:var(--soft)}
+.quest.done .qtitle{text-decoration:line-through;color:var(--muted)}
+.quest.done .qdesc,.quest.done .chips,.quest.done .btn,.quest.done .qicon{opacity:.55}
+.qicon{flex:none;width:44px;height:44px;border-radius:10px;background:var(--soft2);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1}
+.quest.now .qicon{background:var(--accent-soft)}
 .qbody{flex:1;min-width:0}
-.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:4px;background:var(--soft);color:var(--sub)}
-.tag.now{background:var(--accent);color:#fff}
-.tag.ok{background:var(--ok);color:#fff}
-.qtitle{font-size:21px;font-weight:800;letter-spacing:-.2px}
-.qdesc{color:var(--sub);margin-top:2px;font-size:16px}
-.qdesc b{color:#c0392b}
-.qdesc b.mvn{display:inline-block;margin-top:6px;background:var(--move-soft);color:var(--move);border-radius:10px;padding:4px 10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{border:1.5px solid #cfd6e8;background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 0 var(--accent-shadow)}
-.btn{display:inline-block;margin-top:10px;margin-right:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px;border:0;box-shadow:0 3px 0 var(--accent-shadow)}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-shadow)}
-.btn.big{font-size:20px;padding:16px 28px;border-radius:16px;margin-right:0}
-.qcheck{flex:none;width:62px;height:62px;border-radius:18px;border:2.5px dashed #c3cbe0;background:#fafbff;font-size:30px;color:transparent}
-.quest.now .qcheck{border-color:var(--accent);background:#fff}
-.quest.done .qcheck{background:var(--ok);border:2.5px solid var(--ok);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;margin-bottom:4px;background:var(--soft2);color:var(--sub)}
+.tag.now{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.qtitle{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.2px;line-height:1.35}
+.qdesc{color:var(--sub);margin-top:2px;font-size:15px}
+.qdesc b{color:var(--warn);font-weight:600}
+.qdesc b.mvn,.qdesc b.pln{display:inline-block;margin-top:8px;background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:3px 8px;font-size:14px}
+.qdesc b.pln{background:var(--ok-soft);color:#2f6f53}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{height:36px;border:1px solid var(--line2);background:#fff;color:var(--text);border-radius:8px;padding:0 12px;font-weight:600;font-size:14px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;margin-top:10px;margin-right:6px;padding:0 14px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:8px;border:1px solid var(--accent);transition:background .15s}
+.btn:hover{background:var(--accent-hover)}
+.quest .btn{background:#fff;color:var(--text);border-color:var(--line2)}
+.quest .btn:hover{background:var(--soft)}
+.btn.big{min-height:52px;font-size:17px;padding:0 20px;border-radius:10px;margin-right:0}
+.qcheck{flex:none;width:48px;height:48px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font-size:22px;color:transparent;transition:background .15s,border-color .15s}
+.quest.now .qcheck{border-color:var(--accent)}
+.quest.done .qcheck{background:var(--ok);border-color:var(--ok);color:#fff}
 /* 안내 화면(수업 시간, 종료 등) */
-.hero{position:relative;overflow:hidden;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:34px 28px 28px;text-align:center;box-shadow:var(--shadow)}
-.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-.hero .emo{font-size:60px}
-.hsub{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:15px;border-radius:999px;padding:4px 16px}
-.htitle{font-size:40px;font-weight:900;letter-spacing:-.6px;margin:8px 0 16px;color:var(--ink)}
-.hero p{color:var(--sub);margin:6px 0;font-weight:600}
-.infos{display:grid;gap:12px;text-align:left;margin-bottom:10px}
-.info{background:var(--accent-soft);color:var(--ink);border-radius:16px;padding:14px 18px}
-.info h4{margin:0 0 4px;font-size:14px;color:var(--accent-ink)}
-.info p{margin:0;font-size:20px;font-weight:700;color:var(--ink)}
-.hint{margin-top:16px;color:var(--sub);font-weight:600}
-.ghostw{margin-top:16px;background:#fff;color:var(--sub);border:1px solid #cfd6e8;border-radius:10px;padding:8px 14px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px 24px 24px;text-align:center}
+.hero .emo{font-size:40px;line-height:1.2;margin-bottom:8px}
+.hsub{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:13px;border-radius:6px;padding:3px 10px}
+.htitle{font-size:32px;font-weight:700;letter-spacing:-.6px;margin:10px 0 18px;color:var(--ink);line-height:1.25}
+.hero p{color:var(--sub);margin:6px 0;font-weight:500}
+.infos{display:grid;gap:10px;text-align:left;margin-bottom:12px}
+.info{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.info h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--sub)}
+.info p{margin:0;font-size:18px;font-weight:600;color:var(--ink)}
+.hint{margin-top:16px;color:var(--sub);font-weight:500;font-size:15px}
+.ghostw{margin-top:16px;background:#fff;color:var(--text);border:1px solid var(--line2);border-radius:8px;height:36px;padding:0 12px;font-size:14px;font-weight:600}
 /* 선생님 한마디 */
-.panel{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
-.panel h3{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--accent-ink)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.panel h3{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--sub)}
+.panel.notice{background:#fffbeb;border-color:#fde68a}
+.panel.notice h3{color:#b45309}
+.notice p{margin:0;white-space:pre-wrap;color:var(--ink);font-weight:500}
 /* 시간표 서랍 */
-.dhandle{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;border:0;background:var(--accent);color:#fff;font-weight:800;font-size:16px;line-height:1.3;text-align:center;padding:14px 11px 14px 13px;border-radius:18px 0 0 18px;box-shadow:-3px 4px 0 var(--accent-shadow),-6px 10px 18px rgba(30,36,64,.18)}
-.dhandle .di{display:block;font-size:22px;margin-bottom:4px}
+.dhandle{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;border:1px solid var(--line);border-right:0;background:#fff;color:var(--text);font-weight:600;font-size:14px;line-height:1.35;text-align:center;padding:12px 9px 12px 10px;border-radius:10px 0 0 10px;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.dhandle .di{display:flex;justify-content:center;color:var(--accent);margin-bottom:4px}
+.dhandle .di svg{width:20px;height:20px}
 body.drawer-open .dhandle{visibility:hidden}
-.dback{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(30,36,64,.38);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.dback{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(15,23,42,.4);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 body.drawer-open .dback{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,92vw);z-index:41;display:flex;flex-direction:column;background:#f6f8fd;border-radius:26px 0 0 26px;box-shadow:-14px 0 36px rgba(30,36,64,.2);transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);z-index:41;display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 32px rgba(15,23,42,.12);transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
 body.drawer-open .drawer{transform:none;visibility:visible;transition:transform .28s ease}
-.dhead{display:flex;align-items:center;gap:12px;padding:18px 18px 14px 22px;background:#fff;border-radius:26px 0 0 0;border-bottom:4px solid var(--accent-2)}
+.dhead{display:flex;align-items:center;gap:12px;padding:16px 16px 14px 20px;border-bottom:1px solid var(--line)}
 .dhead .dt{flex:1}
-.dhead b{display:block;font-size:21px;font-weight:900;letter-spacing:-.3px}
-.dhead span{font-size:13px;color:var(--sub);font-weight:600}
-.dclose{flex:none;width:46px;height:46px;border-radius:14px;border:1.5px solid #cfd6e8;background:#fff;color:var(--sub);font-size:20px;font-weight:800}
-.dbody{flex:1;overflow-y:auto;padding:14px 16px 22px;-webkit-overflow-scrolling:touch}
+.dhead b{display:block;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.dhead span{font-size:13px;color:var(--sub);font-weight:500}
+.dclose{flex:none;width:40px;height:40px;border-radius:8px;border:0;background:transparent;color:var(--muted);font-size:18px}
+.dclose:hover{background:var(--soft2);color:var(--text)}
+.dbody{flex:1;overflow-y:auto;padding:14px 16px 22px;-webkit-overflow-scrolling:touch;background:var(--soft)}
 .dlist{list-style:none;margin:0;padding:0}
-.dlist li{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.dlist li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .drow{display:flex;align-items:center;gap:10px}
-.drow .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--sub);text-align:center;line-height:30px;font-size:15px;font-weight:800}
-.drow .s{flex:1;min-width:0;font-size:18px;font-weight:800}
-.drow .mv{font-style:normal;font-size:11px;font-weight:800;background:var(--move-soft);color:var(--move);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-.drow .now{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--accent);color:#fff}
+.drow .n{flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft2);color:var(--sub);text-align:center;line-height:28px;font-size:14px;font-weight:600}
+.drow .s{flex:1;min-width:0;font-size:16px;font-weight:600;color:var(--ink)}
+.drow .mv{font-style:normal;font-size:11px;font-weight:600;background:var(--blue-soft);color:var(--blue);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.drow .now{flex:none;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--accent);color:#fff}
 .drow .now.nx{background:var(--accent-soft);color:var(--accent-ink)}
-.drow .t{flex:none;font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.goal{margin:8px 0 2px 40px;background:var(--soft);border-radius:12px;padding:8px 12px}
-.goal b{display:block;font-size:12px;font-weight:800;color:var(--accent-ink)}
-.goal p{margin:2px 0 0;font-size:16px;font-weight:600;white-space:pre-wrap;word-break:keep-all}
+.drow .t{flex:none;font-size:13px;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.goal{margin:8px 0 2px 38px;background:var(--soft);border-radius:8px;padding:8px 12px}
+.goal b{display:block;font-size:12px;font-weight:600;color:var(--sub)}
+.goal p{margin:2px 0 0;font-size:15px;font-weight:500;color:var(--ink);white-space:pre-wrap;word-break:keep-all}
 .dlist li.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .dlist li.cur .n{background:var(--accent);color:#fff}
 .dlist li.cur .goal{background:var(--accent-soft)}
-.dlist li.past .drow{opacity:.5}
-.dnote{color:var(--muted);font-size:13px;font-weight:600;text-align:center;margin:8px 0 0}
-.panel.notice{background:#fff9e0;border-color:#f1d98a}
-.panel.notice h3{color:#8a5a00}
-.notice p{margin:0;white-space:pre-wrap}
-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 20px 20px;max-width:980px;margin:0 auto;font-size:13px;color:var(--muted)}
-.fbtns{display:flex;gap:8px;align-items:center;flex:none}
-.flink{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none}
-.alink{text-decoration:none;font-size:14px;white-space:nowrap}
-footer button{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-radius:8px;padding:6px 12px;font-size:13px}
+.dlist li.past .drow{opacity:.45}
+.dnote{color:var(--muted);font-size:13px;font-weight:500;text-align:center;margin:8px 0 0}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 20px 24px;max-width:880px;margin:0 auto;font-size:13px;color:var(--muted)}
+.fbtns{display:flex;gap:6px;align-items:center;flex:none}
+.flink,footer button{display:inline-flex;align-items:center;height:34px;background:#fff;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:0 12px;font-size:13px;font-weight:600;text-decoration:none}
+.flink:hover,footer button:hover{background:var(--soft)}
+.alink{text-decoration:none;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center}
 /* 알림 창, 교사용 화면 */
-.layer{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(30,36,64,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.layer{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .layer:empty{display:none}
 #alertLayer{z-index:2147483647}
-.alertbox{background:linear-gradient(180deg,#fff8d9,#ffe27a);color:#4a3200;border:3px solid var(--gold);border-radius:26px;padding:30px;width:min(540px,100%);text-align:center;box-shadow:0 20px 50px rgba(30,36,64,.3)}
-.alertbox .emo{font-size:60px}
-.alertbox h2{margin:6px 0;font-size:29px;letter-spacing:-.4px}
-.alertbox p{font-size:20px;font-weight:600;margin:8px 0 20px}
-.alertbox button{border:0;border-radius:14px;background:#4a3200;color:#fff;font-weight:800;font-size:20px;padding:12px 38px}
-.alertbox.move{background:linear-gradient(180deg,#f1f6ff,#c9dcff);color:#132f6b;border-color:#2563eb}
-.alertbox.move button{background:#1d4fc4}
-.alertbox.prep{background:linear-gradient(180deg,#effcf6,#bff0d9);color:#064e3b;border-color:#059669}
-.alertbox.prep button{background:#06704e}
-.modal{background:#fff;color:#1f2247;border-radius:18px;width:min(1000px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;font-size:15px;box-shadow:0 20px 50px rgba(30,36,64,.3)}
-.modal.small{width:min(420px,100%);padding:22px;display:block}
-.modal h2{margin:0;font-size:20px}
-.mhead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #e1e3f0}
-.mhead .mnote{flex:1;color:#6d7196;font-size:13px}
-.tabs{display:flex;gap:4px;padding:8px 14px 0;border-bottom:1px solid #e1e3f0;overflow-x:auto}
-.tabs button{border:0;background:transparent;padding:10px 14px;font-weight:700;color:#6d7196;border-bottom:3px solid transparent;white-space:nowrap}
-.tabs button.on{color:#1f2247;border-bottom-color:#2563eb}
+.alertbox{background:#fff;color:var(--ink);border-radius:16px;padding:28px 24px 22px;width:min(480px,100%);text-align:center;box-shadow:var(--pop);border-top:5px solid #c58a2c}
+.alertbox .emo{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;background:#fbf1dc;display:flex;align-items:center;justify-content:center;font-size:36px;line-height:1}
+.alertbox h2{margin:0 0 6px;font-size:24px;font-weight:700;letter-spacing:-.4px;line-height:1.3}
+.alertbox p{font-size:17px;font-weight:500;color:var(--sub);margin:6px 0 20px}
+.alertbox button{width:100%;height:52px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;font-size:18px}
+.alertbox.move{border-top-color:var(--blue)}
+.alertbox.move .emo{background:var(--blue-soft)}
+.alertbox.move button{background:var(--blue)}
+.alertbox.prep,.alertbox.play{border-top-color:var(--ok)}
+.alertbox.prep .emo,.alertbox.play .emo{background:var(--ok-soft)}
+.alertbox.prep button,.alertbox.play button{background:var(--ok)}
+.modal{background:#fff;color:var(--text);border-radius:16px;width:min(1000px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;font-size:15px;box-shadow:var(--pop)}
+.modal.small{width:min(420px,100%);padding:24px;display:block}
+.modal h2{margin:0;font-size:19px;font-weight:700;color:var(--ink)}
+.mhead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mhead .mnote{flex:1;color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:transparent;height:46px;padding:0 14px;font-weight:600;font-size:15px;color:var(--sub);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--accent-ink);border-bottom-color:var(--accent)}
 .tbody{padding:16px 18px;overflow:auto;flex:1}
-.mfoot{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #e1e3f0}
-.mfoot .err{flex:1;margin:0;min-height:0;font-weight:700}
-.modal input,.modal textarea{border:1px solid #c5c9e0;border-radius:8px;padding:7px 9px;width:100%;background:#fff;color:#1f2247}
+.mhead,.tabs,.mfoot{flex-shrink:0}
+.mfoot{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+.mfoot .err{flex:1;margin:0;min-height:0;font-weight:600}
+.modal input,.modal textarea{border:1px solid var(--line2);border-radius:8px;padding:8px 10px;width:100%;background:#fff;color:var(--ink)}
+.modal input:focus,.modal textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-2)}
 .modal table{border-collapse:collapse;width:100%}
 .modal th,.modal td{padding:4px;text-align:left;vertical-align:top;font-size:14px}
-.modal th{white-space:nowrap;color:#4d5180;padding-top:10px}
-.help{color:#6d7196;font-size:13px;margin:6px 0 12px}
+.modal th{white-space:nowrap;color:var(--sub);font-weight:600;padding-top:10px}
+.help{color:var(--sub);font-size:13px;margin:6px 0 12px}
 .frow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.frow label{font-weight:700;min-width:120px}
+.frow label{font-weight:600;min-width:120px;color:var(--text)}
 .frow input{width:auto;flex:1;min-width:140px}
 .frow input.short{flex:none;width:150px;min-width:0}
-.primary{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:800}
-.ghost{background:#fff;color:#4d5180;border:1px solid #c5c9e0;border-radius:10px;padding:8px 14px}
-.err{color:#d63031;font-size:14px;min-height:20px;margin:6px 0}
-.row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;border-radius:12px;padding:10px 18px;z-index:70;box-shadow:0 8px 24px rgba(30,36,64,.3);max-width:92vw}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:8px;height:40px;padding:0 18px;font-weight:600}
+.primary:hover{background:var(--accent-hover)}
+.ghost{background:#fff;color:var(--text);border:1px solid var(--line2);border-radius:8px;min-height:36px;padding:0 12px;font-size:14px;font-weight:600}
+.ghost:hover{background:var(--soft)}
+.err{color:var(--warn);font-size:14px;min-height:20px;margin:6px 0}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.modal input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--accent)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:10px;padding:10px 16px;z-index:70;box-shadow:0 8px 24px rgba(15,23,42,.25);max-width:92vw}
 /* 화면 모드 버튼과 선택 창 */
-.viewbtn{flex:none;display:flex;align-items:center;gap:8px;border:1.5px solid #cfd6e8;background:#fff;color:var(--ink);border-radius:14px;padding:5px 11px 5px 9px;line-height:1.15;box-shadow:0 2px 0 #d5dbea;text-align:left}
-.viewbtn:active{transform:translateY(2px);box-shadow:none}
+.viewbtn{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#fff;color:var(--text);border-radius:8px;padding:4px 10px 4px 8px;line-height:1.2;text-align:left}
+.viewbtn:hover{background:var(--soft)}
 .vbi{flex:none;display:flex;color:var(--accent)}
-.vbi svg{width:30px;height:23px}
-.vbt small{display:block;font-size:11px;color:var(--muted);font-weight:700}
-.vbt b{display:block;font-size:15px;font-weight:800;white-space:nowrap}
-.vbc{flex:none;color:var(--muted);font-size:13px}
+.vbi svg{width:28px;height:21px}
+.vbt small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.vbt b{display:block;font-size:14px;font-weight:600;white-space:nowrap}
+.vbc{flex:none;color:var(--muted);font-size:12px}
 #viewLayer{z-index:60}
-.vbox{position:relative;width:min(460px,100%);max-height:100%;overflow-y:auto;background:#fff;color:var(--ink);border-radius:24px;padding:20px 18px 16px;box-shadow:0 20px 50px rgba(30,36,64,.3)}
-.vhead{margin:0 4px 12px}
-.vhead b{display:block;font-size:24px;font-weight:900;letter-spacing:-.4px}
-.vhead small{display:block;margin-top:2px;color:var(--sub);font-size:14px;font-weight:600}
-.vopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:0 3px 0 #d5dbea}
-.vopt svg{flex:none;width:56px;height:42px;color:var(--muted)}
+.vbox{position:relative;width:min(440px,100%);max-height:100%;overflow-y:auto;background:#fff;color:var(--text);border-radius:16px;padding:22px 18px 16px;box-shadow:var(--pop)}
+.vhead{margin:0 2px 14px}
+.vhead b{display:block;font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.vhead small{display:block;margin-top:2px;color:var(--sub);font-size:14px;font-weight:500}
+.vopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:border-color .15s,background .15s}
+.vopt:hover{border-color:var(--accent-2)}
+.vopt svg{flex:none;width:52px;height:39px;color:var(--muted)}
 .vopt .vot{flex:1;min-width:0}
-.vopt b{display:block;font-size:20px;font-weight:800;letter-spacing:-.2px}
-.vopt small{display:block;margin-top:1px;color:var(--sub);font-size:14px;font-weight:600;word-break:keep-all}
-.vck{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed #c3cbe0;color:transparent;font-size:16px;display:flex;align-items:center;justify-content:center}
-.vopt.on{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 3px 0 var(--accent-shadow)}
+.vopt b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
+.vopt small{display:block;margin-top:1px;color:var(--sub);font-size:14px;font-weight:500;word-break:keep-all}
+.vck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);color:transparent;font-size:13px;display:flex;align-items:center;justify-content:center}
+.vopt.on{background:var(--accent-soft);border-color:var(--accent)}
 .vopt.on svg{color:var(--accent)}
-.vopt.on .vck{background:var(--accent);border:2px solid var(--accent);color:#fff}
-.vopt:active{transform:translateY(2px);box-shadow:none}
-.vclose{display:block;margin:4px auto 0}
+.vopt.on .vck{background:var(--accent);border-color:var(--accent);color:#fff}
+.vclose{display:block;margin:8px auto 0}
 /* 피씨 모드: 큰 화면·교실 TV에서 멀리서도 읽히도록 화면 요소를 키웁니다 */
 body[data-view=pc] .top,body[data-view=pc] .timebar,body[data-view=pc] .wrap,body[data-view=pc] footer,body[data-view=pc] .alertbox,body[data-view=pc] .donebox,body[data-view=pc] .vbox,body[data-view=pc] .drawer,body[data-view=pc] .dhandle{zoom:1.35}
 /* 이미 끝낸 퀘스트 */
-.aside{margin:6px 0 14px;background:#fff;border:1.5px dashed #c3cbe0;border-radius:16px;padding:6px 14px}
-.aside summary{cursor:pointer;font-weight:800;color:var(--sub);padding:8px 0;list-style:none}
+.aside{margin:4px 0 14px;background:#fff;border:1px dashed var(--line2);border-radius:12px;padding:4px 14px}
+.aside summary{cursor:pointer;font-weight:600;color:var(--sub);padding:8px 0;list-style:none;font-size:15px}
 .aside summary::-webkit-details-marker{display:none}
 .aside summary::after{content:" ▾";color:var(--muted)}
 .aside[open] summary::after{content:" ▴"}
-.arow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);color:var(--sub);font-weight:700}
-.arow .ai{flex:none;width:34px;height:34px;border-radius:10px;background:var(--ok-soft);display:flex;align-items:center;justify-content:center;font-size:18px}
+.arow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);color:var(--sub);font-weight:500}
+.arow .ai{flex:none;width:32px;height:32px;border-radius:8px;background:var(--ok-soft);display:flex;align-items:center;justify-content:center;font-size:17px}
 .arow .at{flex:1;min-width:0}
-.arow .undo{flex:none;border:1px solid #cfd6e8;background:#fff;color:var(--sub);border-radius:10px;padding:6px 12px;font-weight:700}
+.arow .undo{flex:none;border:1px solid var(--line2);background:#fff;color:var(--text);border-radius:8px;height:34px;padding:0 12px;font-size:13px;font-weight:600}
 /* 다했다면? */
-.cbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:10px}
-.cbtns .btn.big{flex:1 1 220px;margin:0;display:flex;align-items:center;justify-content:center;gap:6px}
-.btn.donebtn{background:var(--ok);box-shadow:0 3px 0 #06613f}
-.btn.donebtn:active{box-shadow:0 1px 0 #06613f}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.cbtns .btn.big{flex:1 1 220px;margin:0}
+.cbtns a.btn.big{background:#fff;color:var(--text);border-color:var(--line2)}
+.cbtns a.btn.big:hover{background:var(--soft)}
 #doneLayer{z-index:55}
 .dbk{position:absolute;left:0;top:0;right:0;bottom:0}
-.donebox{width:min(640px,100%);max-height:100%;overflow-y:auto}
-.dpicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 6px;text-align:left}
-.dpick{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px 12px 22px;font-size:19px;font-weight:800;letter-spacing:-.2px;text-align:left;box-shadow:0 3px 0 #d5dbea}
-.dpick::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,var(--accent-2),var(--accent))}
-.dpick:active{transform:translateY(2px);box-shadow:0 1px 0 #d5dbea}
-.dpi{flex:none;width:46px;height:46px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:inset 0 0 0 2px var(--accent-2)}
-.dpt{flex:1;min-width:0;word-break:keep-all;line-height:1.25}
-.dpt small{display:block;margin-top:2px;font-size:14px;font-weight:700;letter-spacing:0;color:var(--sub)}
-.dpc{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed #c3cbe0;color:transparent;font-size:16px;display:flex;align-items:center;justify-content:center}
-.dpick.on{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 3px 0 var(--accent-shadow)}
-.dpick.on .dpc{background:var(--accent);border:2px solid var(--accent);color:#fff}
-.modal input[type=checkbox]{width:22px;height:22px;padding:0;accent-color:#2563eb}
-/* 놀이 시간 알림 */
-.alertbox.play{background:linear-gradient(180deg,#f4fbe6,#cdeeb0);color:#27490c;border-color:#65a30d}
-.alertbox.play button{background:#3f6212}
-.qdesc b.pln{display:inline-block;margin-top:6px;background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:4px 10px}
+.donebox{position:relative;width:min(640px,100%);max-height:100%;overflow-y:auto;box-shadow:var(--pop);border:0;border-radius:16px}
+.dpicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:14px 0 8px;text-align:left}
+.dpick{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:17px;font-weight:600;letter-spacing:-.2px;text-align:left;transition:border-color .15s,background .15s}
+.dpick:hover{border-color:var(--accent-2)}
+.dpi{flex:none;width:40px;height:40px;border-radius:10px;background:var(--soft2);display:flex;align-items:center;justify-content:center;font-size:21px}
+.dpt{flex:1;min-width:0;word-break:keep-all;line-height:1.3}
+.dpt small{display:block;margin-top:1px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--sub)}
+.dpc{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);color:transparent;font-size:13px;display:flex;align-items:center;justify-content:center}
+.dpick.on{background:var(--accent-soft);border-color:var(--accent)}
+.dpick.on .dpi{background:#fff}
+.dpick.on .dpc{background:var(--accent);border-color:var(--accent);color:#fff}
 /* 소개(쇼케이스) 모드: 화면 아래 안내 띠가 알림·서랍·팝업과 겹치지 않도록 그 높이만큼 비워 둡니다 */
 body.showcase{padding-bottom:calc(var(--sc-h,0px) + 14px)}
 body.showcase #alertLayer,body.showcase #doneLayer,body.showcase #viewLayer,body.showcase #teacherLayer,body.showcase .drawer,body.showcase .dback{bottom:var(--sc-h,0px)}
 body.showcase .dhandle{top:calc((100vh - var(--sc-h,0px)) / 2)}
 body.showcase #toast{bottom:calc(var(--sc-h,0px) + 14px)}
-#scLayer{z-index:2147483647;background:rgba(30,36,64,.66)}
-.sccard{background:#fff;color:var(--ink);border-radius:26px;padding:26px 24px 22px;width:min(560px,100%);max-height:100%;overflow-y:auto;text-align:center;box-shadow:0 20px 50px rgba(30,36,64,.35)}
-.sccard h2{margin:4px 0 6px;font-size:27px;letter-spacing:-.4px}
-.sccard p{margin:6px 0;color:var(--sub);font-weight:600;word-break:keep-all}
-.sccard .sce{font-size:54px;line-height:1.1}
-.sccard .scsafe{font-size:14px;color:var(--muted)}
-.sccourse{display:grid;gap:12px;margin:16px 0 12px}
-.sccbtn{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:18px;padding:14px 18px;color:var(--ink);box-shadow:0 3px 0 #d5dbea}
-.sccbtn.stu{background:#fff7ed;border-color:#fdba74}
-.sccbtn.tch{background:#eff6ff;border-color:#93c5fd}
-.sccbtn b{display:block;font-size:21px;letter-spacing:-.3px}
-.sccbtn small{display:block;margin-top:2px;color:var(--sub);font-size:14px;font-weight:700}
-.sccbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #d5dbea}
-.scqr{display:block;margin:12px auto 4px;width:min(250px,62vw);height:auto;border:1.5px solid var(--line);border-radius:14px}
+#scLayer{z-index:2147483647;background:rgba(15,23,42,.6)}
+.sccard{background:#fff;color:var(--text);border-radius:16px;padding:28px 24px 22px;width:min(520px,100%);max-height:100%;overflow-y:auto;text-align:center;box-shadow:var(--pop)}
+.sccard h2{margin:0 0 6px;font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.4px}
+.sccard p{margin:6px 0;color:var(--sub);font-weight:500;word-break:keep-all}
+.sccard .sce{display:none}
+.sccard .scsafe{font-size:13px;color:var(--muted)}
+.sccourse{display:grid;gap:8px;margin:18px 0 12px}
+.sccbtn{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 16px;color:var(--text);transition:border-color .15s,background .15s}
+.sccbtn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.sccbtn b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
+.sccbtn small{display:block;margin-top:2px;color:var(--sub);font-size:14px;font-weight:500}
+.scqr{display:block;margin:14px auto 4px;width:min(240px,62vw);height:auto;border:1px solid var(--line);border-radius:12px}
 .scurl{font-size:13px;color:var(--sub);word-break:break-all;margin:4px 0 8px}
-.scrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-#scPanel{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#fff;color:var(--ink);border-top:4px solid var(--accent);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(30,36,64,.22);max-height:52vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}
-.scin{max-width:860px;margin:0 auto;padding:10px 18px 14px}
-.schead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.scstep{flex:none;background:var(--accent);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
-.sccrs{flex:none;color:var(--sub);font-weight:700;font-size:13px}
-.scbar{flex:1;height:8px;background:var(--soft);border-radius:999px;overflow:hidden}
-.scbar b{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:999px;transition:width .3s}
-.scx{flex:none;border:1px solid #cfd6e8;background:#fff;color:var(--sub);border-radius:10px;padding:5px 12px;font-size:13px;font-weight:700}
-.scttl{font-size:21px;font-weight:900;letter-spacing:-.3px}
-.sctxt{margin:2px 0 8px;font-size:16px;font-weight:600;color:var(--sub);word-break:keep-all}
-.scmis{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff8d9;border:2px dashed #f0c64a;border-radius:14px;padding:8px 12px;color:#4a3200;font-weight:700}
-.scmis.ok{background:var(--ok-soft);border:2px solid var(--ok);color:#064e3b}
-.scmk{flex:none;font-size:22px}
+.scrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+#scPanel{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#fff;color:var(--text);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(15,23,42,.12);max-height:52vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}
+.scin{max-width:860px;margin:0 auto;padding:12px 18px 14px}
+.schead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.scstep{flex:none;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:13px;border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.sccrs{flex:none;color:var(--sub);font-weight:500;font-size:13px}
+.scbar{flex:1;height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.scbar b{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
+.scx{flex:none;border:1px solid var(--line2);background:#fff;color:var(--text);border-radius:8px;height:32px;padding:0 10px;font-size:13px;font-weight:600}
+.scttl{font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.sctxt{margin:2px 0 10px;font-size:15px;font-weight:500;color:var(--sub);word-break:keep-all}
+.scmis{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;color:var(--text);font-weight:500}
+.scmis.ok{background:var(--ok-soft);border:1px solid var(--ok-line);color:#065f46}
+.scmk{display:none}
 .scmt{flex:1;min-width:180px;font-size:15px;word-break:keep-all}
-.scmb{flex:none;border:0;border-radius:12px;background:#4a3200;color:#fff;font-weight:800;padding:8px 14px}
-.scok{flex:none;display:none;font-weight:900;color:var(--ok)}
+.scmt b{display:inline-block;margin-right:4px;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line2);border-radius:5px;padding:0 6px;color:var(--sub);vertical-align:1px}
+.scmb{flex:none;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;height:36px;padding:0 12px}
+.scok{flex:none;display:none;font-weight:600;color:var(--ok)}
 .scmis.ok .scok{display:inline}
-.scnav{display:flex;gap:10px;margin-top:10px}
-.scb{flex:1;border-radius:14px;padding:12px 16px;font-size:18px;font-weight:800;border:1.5px solid #cfd6e8;background:#fff;color:var(--ink)}
-.scb.go{flex:2;background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 0 var(--accent-shadow)}
-.scb.go.ready{animation:scpulse 1.1s ease-in-out infinite}
+.scnav{display:flex;gap:8px;margin-top:12px}
+.scb{flex:1;border-radius:10px;height:48px;padding:0 16px;font-size:16px;font-weight:600;border:1px solid var(--line2);background:#fff;color:var(--text)}
+.scb.go{flex:2;background:var(--accent);border-color:var(--accent);color:#fff}
+.scb.go.ready{animation:scpulse 1.2s ease-in-out infinite}
 .scb:disabled{opacity:.4}
-@keyframes scpulse{50%{box-shadow:0 0 0 9px var(--accent-soft),0 3px 0 var(--accent-shadow)}}
+@keyframes scpulse{50%{box-shadow:0 0 0 6px var(--accent-2)}}
 /* 스마트폰 모드: 좁은 화면에서도 글자가 깨지지 않도록 한 줄 구성으로 바꿉니다 */
 body[data-view=phone]{font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
-body[data-view=phone] .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo brand clock" "mode mode view";gap:8px 10px;align-items:center;padding:10px 12px 14px}
-body[data-view=phone] .logo{grid-area:logo;width:38px;height:38px;border-radius:12px;font-size:21px}
+body[data-view=phone] .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"logo brand brand clock" "mode mode motion view";gap:10px;align-items:center;padding:10px 12px 12px}
+body[data-view=phone] .logo{grid-area:logo;width:36px;height:36px}
+body[data-view=phone] .logo svg{width:20px;height:20px}
 body[data-view=phone] .brand{grid-area:brand;min-width:0}
 body[data-view=phone] .brand .cls{font-size:12px}
-body[data-view=phone] .brand .ttl{font-size:18px;white-space:nowrap}
+body[data-view=phone] .brand .ttl{font-size:17px;white-space:nowrap}
 body[data-view=phone] .clock{grid-area:clock}
-body[data-view=phone] .clock b{font-size:26px}
+body[data-view=phone] .clock b{font-size:22px}
 body[data-view=phone] .clock span{font-size:11px;white-space:nowrap}
 body[data-view=phone] .mode{grid-area:mode;min-width:0}
-body[data-view=phone] .badge{font-size:17px;padding:5px 15px}
-body[data-view=phone] .viewbtn{grid-area:view;padding:4px 9px 4px 7px}
+body[data-view=phone] .badge{height:30px;font-size:14px;padding:0 10px}
+body[data-view=phone] .viewbtn{grid-area:view;padding:3px 8px 3px 6px}
+body[data-view=phone] .motionbtn{grid-area:motion}
+body[data-view=phone] .motionbtn .vbt b::before{content:"효과 "}
 body[data-view=phone] .vbt small{display:none}
-body[data-view=phone] .vbi svg{width:24px;height:18px}
-body[data-view=phone] .timebar span{font-size:13px}
+body[data-view=phone] .vbi svg{width:22px;height:17px}
 body[data-view=phone] .sim{flex-wrap:wrap;gap:6px 10px;padding:6px 12px;font-size:13px;text-align:center}
-body[data-view=phone] .wrap,body[data-view=phone].has-drawer .wrap{padding:12px 12px 20px}
-body[data-view=phone] .qhead h1{font-size:23px}
-body[data-view=phone] .qhead p{font-size:15px}
-body[data-view=phone] .prog{padding:8px 12px;gap:10px;border-radius:14px}
-body[data-view=phone] .prog b{font-size:14px}
-body[data-view=phone] .quest{gap:10px;padding:12px 10px 12px 17px;border-radius:16px}
-body[data-view=phone] .quest::before{width:6px}
-body[data-view=phone] .qicon{width:40px;height:40px;border-radius:12px;font-size:22px}
-body[data-view=phone] .qtitle{font-size:18px;line-height:1.3}
-body[data-view=phone] .qdesc{font-size:15px}
-body[data-view=phone] .qcheck{width:50px;height:50px;border-radius:15px;font-size:25px}
-body[data-view=phone] .chip{padding:8px 12px;font-size:15px}
-body[data-view=phone] .btn{padding:10px 14px;font-size:15px}
-body[data-view=phone] .btn.big{font-size:18px;padding:14px 18px}
+body[data-view=phone] .wrap,body[data-view=phone].has-drawer .wrap{padding:16px 12px 20px}
+body[data-view=phone] .qhead h1{font-size:22px}
+body[data-view=phone] .quest{gap:10px;padding:12px}
+body[data-view=phone] .qicon{width:38px;height:38px;border-radius:9px;font-size:20px}
+body[data-view=phone] .qtitle{font-size:17px}
+body[data-view=phone] .qcheck{width:46px;height:46px;font-size:21px}
+body[data-view=phone] .btn{min-height:38px;font-size:14px}
+body[data-view=phone] .btn.big{min-height:50px;font-size:16px}
 body[data-view=phone] .cbtns .btn.big{flex:1 1 100%}
-body[data-view=phone] .hero{padding:24px 14px 18px;border-radius:20px}
-body[data-view=phone] .hero .emo{font-size:48px}
-body[data-view=phone] .htitle{font-size:28px;margin:6px 0 12px}
+body[data-view=phone] .hero{padding:24px 14px 18px}
+body[data-view=phone] .htitle{font-size:26px;margin:8px 0 14px}
 body[data-view=phone] .info{padding:12px 14px}
-body[data-view=phone] .info p{font-size:18px}
+body[data-view=phone] .info p{font-size:17px}
 body[data-view=phone] .aside{padding:4px 12px}
-body[data-view=phone] .arow .undo{padding:6px 10px;font-size:14px}
 body[data-view=phone] .panel{padding:12px 14px}
-body[data-view=phone] footer,body[data-view=phone].has-drawer footer{flex-wrap:wrap;gap:8px;padding:8px 12px 18px}
+body[data-view=phone] footer,body[data-view=phone].has-drawer footer{flex-wrap:wrap;gap:8px;padding:4px 12px 18px}
 body[data-view=phone] #sync{flex:1 1 100%}
 body[data-view=phone] .fbtns{flex-wrap:wrap}
 /* 시간표 서랍 버튼은 옆면 대신 오른쪽 아래의 둥근 버튼으로 옮겨, 목록이 옆으로 좁아지지 않게 합니다 */
-body[data-view=phone] .dhandle{top:auto;bottom:14px;right:12px;transform:none;border-radius:999px;padding:10px 16px;font-size:15px;box-shadow:0 4px 0 var(--accent-shadow),0 8px 18px rgba(30,36,64,.22)}
+body[data-view=phone] .dhandle{top:auto;bottom:14px;right:12px;transform:none;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:0 16px;height:46px;background:var(--accent);color:#fff;font-size:15px;box-shadow:0 6px 18px rgba(15,23,42,.25)}
 body[data-view=phone] .dhandle br{display:none}
-body[data-view=phone] .dhandle .di{display:inline;margin:0 5px 0 0;font-size:18px}
-body[data-view=phone].has-drawer{padding-bottom:78px}
-body[data-view=phone].showcase.has-drawer{padding-bottom:calc(var(--sc-h,0px) + 78px)}
+body[data-view=phone] .dhandle .di{margin:0;color:#fff}
+body[data-view=phone] .dhandle .di svg{width:18px;height:18px}
+body[data-view=phone].has-drawer{padding-bottom:76px}
+body[data-view=phone].showcase.has-drawer{padding-bottom:calc(var(--sc-h,0px) + 76px)}
 body[data-view=phone].showcase .dhandle{bottom:calc(var(--sc-h,0px) + 14px)}
-body[data-view=phone] .drawer{width:94vw;border-radius:22px 0 0 22px}
-body[data-view=phone] .dhead{padding:14px 14px 12px 18px;border-radius:22px 0 0 0}
-body[data-view=phone] .dhead b{font-size:19px}
+body[data-view=phone] .drawer{width:94vw}
+body[data-view=phone] .dhead{padding:14px 12px 12px 16px}
 body[data-view=phone] .dbody{padding:12px 12px 20px}
-body[data-view=phone] .drow .s{font-size:16px}
 body[data-view=phone] .goal{margin-left:0}
-body[data-view=phone] .goal p{font-size:15px}
 body[data-view=phone] .layer{padding:12px}
-body[data-view=phone] .alertbox{padding:22px 16px;border-radius:22px}
-body[data-view=phone] .alertbox .emo{font-size:48px}
-body[data-view=phone] .alertbox h2{font-size:23px;line-height:1.3}
-body[data-view=phone] .alertbox p{font-size:17px;margin:8px 0 16px}
-body[data-view=phone] .alertbox button{font-size:18px;padding:12px 30px}
+body[data-view=phone] .alertbox{padding:24px 16px 16px}
+body[data-view=phone] .alertbox .emo{width:60px;height:60px;font-size:30px}
+body[data-view=phone] .alertbox h2{font-size:21px}
+body[data-view=phone] .alertbox p{font-size:16px;margin:6px 0 16px}
 body[data-view=phone] .dpicks{grid-template-columns:1fr}
-body[data-view=phone] .dpick{font-size:17px}
-body[data-view=phone] .vbox{padding:16px 12px 12px}
-body[data-view=phone] .vopt svg{width:46px;height:34px}
-body[data-view=phone] .vopt b{font-size:19px}
-body[data-view=phone] .vopt small{font-size:13px}
+body[data-view=phone] .dpick{font-size:16px}
+body[data-view=phone] .vbox{padding:18px 12px 12px}
+body[data-view=phone] .vopt svg{width:44px;height:33px}
 body[data-view=phone] #teacherLayer{padding:0;align-items:stretch}
 body[data-view=phone] .modal{width:100%;height:100%;max-height:100%;border-radius:0}
-body[data-view=phone] .modal.small{height:auto;width:calc(100% - 24px);margin:auto;border-radius:18px}
+body[data-view=phone] .modal.small{height:auto;width:calc(100% - 24px);margin:auto;border-radius:16px}
 body[data-view=phone] .mhead{flex-wrap:wrap;gap:8px 10px;padding:10px 12px}
-body[data-view=phone] .mhead h2{font-size:18px}
+body[data-view=phone] .mhead h2{font-size:17px}
 body[data-view=phone] .mhead .mnote{order:9;flex:1 1 100%;font-size:12px}
-body[data-view=phone] .tabs{padding:6px 8px 0;flex-wrap:wrap;overflow-x:visible;gap:2px 4px}
-body[data-view=phone] .tabs button{padding:9px 11px;font-size:14px}
+body[data-view=phone] .tabs{padding:0 8px;flex-wrap:wrap;overflow-x:visible;gap:0 2px}
+body[data-view=phone] .tabs button{height:42px;padding:0 10px;font-size:14px}
 body[data-view=phone] .tbody{padding:12px}
 body[data-view=phone] .modal input,body[data-view=phone] .modal textarea{font-size:16px}
 body[data-view=phone] .tbody[data-tab=day] table{min-width:640px}
@@ -358,31 +357,135 @@ body[data-view=phone] .frow{gap:6px 10px}
 body[data-view=phone] .frow label{min-width:0;flex:1 1 100%}
 body[data-view=phone] .frow input.short{width:130px}
 body[data-view=phone] .mfoot{padding:10px 12px}
-body[data-view=phone] .scin{padding:8px 12px 12px}
-body[data-view=phone] .scttl{font-size:18px}
-body[data-view=phone] .sctxt{font-size:14px;line-height:1.4}
+body[data-view=phone] .scin{padding:10px 12px 12px}
+body[data-view=phone] .scttl{font-size:17px}
+body[data-view=phone] .sctxt{font-size:14px;line-height:1.45}
 body[data-view=phone] .scmis{padding:6px 10px;gap:8px}
-body[data-view=phone] .scmt{font-size:13.5px;min-width:0}
-body[data-view=phone] .scb{font-size:16px;padding:10px 12px}
+body[data-view=phone] .scmt{font-size:14px;min-width:0}
+body[data-view=phone] .scb{font-size:15px;height:46px;padding:0 12px}
 body[data-view=phone] #scPanel{max-height:58vh}
-body[data-view=phone] .sccard{padding:20px 16px 16px}
-body[data-view=phone] .sccard h2{font-size:23px}
+body[data-view=phone] .sccard{padding:22px 16px 16px}
+body[data-view=phone] .sccard h2{font-size:21px}
 @media(max-width:340px){body[data-view=phone] .qicon{display:none}}
+
+/* ---------- 움직임 효과 ---------- */
+body{overflow-x:hidden}
+.wrap{position:relative;overflow-x:clip}
+@supports not (overflow:clip){.wrap{overflow:hidden}}
+.logo{transition:background-color .4s}
+.badge{transition:background-color .4s,color .4s}
+.timebar i{transition:width 1s linear,background-color .4s}
+.progbar i{transition:width .55s cubic-bezier(.2,.8,.2,1),background-color .4s}
+.motionbtn .vbi{color:var(--accent)}
+.motionbtn[aria-pressed=false] .vbi{color:var(--muted)}
+/* 시간대가 바뀔 때: 지금 화면은 왼쪽으로 밀려 나가고 새 화면이 오른쪽에서 들어옵니다 */
+@keyframes fxIn{from{opacity:0;transform:translateX(var(--fx-d,80px))}to{opacity:1;transform:none}}
+@keyframes fxOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(var(--fx-d,-80px))}}
+.fx-in{animation:fxIn .46s cubic-bezier(.22,.8,.24,1) both}
+.fx-out{animation:fxOut .34s cubic-bezier(.4,0,.7,.2) both;--fx-d:-80px}
+.fx-in.fx-back{--fx-d:-80px}
+.fx-out.fx-back{--fx-d:80px}
+@keyframes fxFlip{0%{opacity:0;transform:perspective(200px) rotateX(80deg)}100%{opacity:1;transform:none}}
+.badge.fx-flip{animation:fxFlip .5s cubic-bezier(.2,.8,.2,1) both}
+/* 퀘스트를 체크할 때 */
+@keyframes fxCheck{0%{transform:scale(.6)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
+.quest.justdone .qcheck{animation:fxCheck .4s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes fxFold{0%{transform:none}35%{transform:scale(.985)}100%{transform:none}}
+.quest.justdone{animation:fxFold .42s ease both}
+@keyframes fxNow{from{box-shadow:0 0 0 0 var(--accent-soft);border-color:var(--line);transform:translateY(8px)}to{box-shadow:0 0 0 3px var(--accent-soft);border-color:var(--accent);transform:none}}
+.quest.justnow{animation:fxNow .5s .08s cubic-bezier(.2,.8,.2,1) both}
+/* 모두 끝냈을 때 */
+@keyframes fxPop{0%{opacity:0;transform:translateY(10px) scale(.96)}60%{opacity:1;transform:translateY(-2px) scale(1.02)}100%{transform:none}}
+.allclear.justall{animation:fxPop .55s cubic-bezier(.2,.9,.3,1.2) both}
+.progbar{position:relative}
+.progbar.shine::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:fxShine 1s .45s ease-in-out both}
+@keyframes fxShine{to{left:105%}}
+/* 알림창·팝업이 뜰 때: 가운데서 살짝 커지며 등장 */
+@keyframes fxFade{from{opacity:0}to{opacity:1}}
+@keyframes fxZoom{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+.layer:not(:empty){animation:fxFade .2s ease both}
+.alertbox,.donebox,.vbox,.modal,.sccard{animation:fxZoom .28s cubic-bezier(.2,.9,.3,1.12) both}
+/* 누를 때: 살짝 작아졌다가 돌아오기 */
+.btn,.chip,.qcheck,.ghost,.primary,.scb,.scx,.scmb,.vopt,.dpick,.sccbtn,.viewbtn,.flink,footer button,.alertbox button,.undo,.ghostw,.tabs button,.qicons button,.qtgroups button{transition-property:transform,background-color,border-color,color,box-shadow,opacity;transition-duration:.14s}
+.btn:active,.chip:active,.qcheck:active,.ghost:active,.primary:active,.scb:active,.scx:active,.scmb:active,.vopt:active,.dpick:active,.sccbtn:active,.viewbtn:active,.flink:active,footer button:active,.alertbox button:active,.undo:active,.ghostw:active,.qicons button:active,.qtgroups button:active{transform:scale(.96)}
+.dhandle{transition:transform .14s}
+.dhandle:active{transform:translateY(-50%) scale(.96)}
+body[data-view=phone] .dhandle:active{transform:scale(.96)}
+/* 움직임 효과 끄기 */
+body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none!important;transition:none!important}
+
+/* ---------- 교사용 '퀘스트' 탭 ---------- */
+.qtgroups{display:inline-flex;flex-wrap:wrap;background:var(--soft2);border-radius:10px;padding:3px;gap:2px;margin-bottom:6px}
+.qtgroups button{border:0;background:transparent;border-radius:8px;height:34px;padding:0 14px;font-weight:600;color:var(--sub);font-size:14px}
+.qtgroups button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.qtwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+.qtlist{display:flex;flex-direction:column;gap:6px}
+.qtrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;transition:box-shadow .15s,border-color .15s,opacity .15s}
+.qtrow.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.qtrow.off .qti,.qtrow.off .qtt{opacity:.45}
+.qtrow.dragging{opacity:.35}
+.qtrow.dropb{box-shadow:inset 0 3px 0 var(--accent)}
+.qtrow.dropa{box-shadow:inset 0 -3px 0 var(--accent)}
+.qth{flex:none;width:16px;color:var(--muted);cursor:grab;font-weight:700;letter-spacing:-3px;user-select:none;text-align:center}
+.qtrow[draggable=false] .qth{visibility:hidden}
+.qti{flex:none;width:34px;height:34px;border-radius:8px;background:var(--soft2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.qtt{flex:1;min-width:0}
+.qtt b{display:block;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qtt b.empty{color:var(--muted);font-weight:500}
+.qtt small{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.qbd{font-size:11px;font-weight:600;border-radius:5px;padding:0 6px;line-height:18px;background:var(--soft2);color:var(--sub)}
+.qbd.auto{background:#fbf5e8;color:#854d0e}
+.qbd.cus{background:var(--accent-soft);color:var(--accent-ink)}
+.qsw{flex:none;position:relative;width:40px;height:24px}
+.qsw input{position:absolute;left:0;top:0;width:100%!important;height:100%!important;margin:0;opacity:0;cursor:pointer;z-index:1}
+.qsw i{position:absolute;inset:0;border-radius:999px;background:var(--line2);transition:background-color .2s}
+.qsw i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:transform .2s}
+.qsw input:checked+i{background:var(--accent)}
+.qsw input:checked+i::after{transform:translateX(16px)}
+.qsw input:disabled{cursor:not-allowed}
+.qsw input:disabled+i{opacity:.5}
+.qtrow .ghost{min-height:30px;padding:0 10px;font-size:13px}
+.qtadd{width:100%;height:42px;border-style:dashed!important;margin-top:2px}
+.qtside{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
+.qtempty{color:var(--sub);font-size:14px;text-align:center;padding:36px 10px}
+.qehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.qehead b{font-size:16px;color:var(--ink)}
+.qef{margin-bottom:12px}
+.qef>.ql{display:block;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:4px}
+.qef .help{margin:4px 0 0}
+.qicons{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.qicons button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:18px;padding:0}
+.qicons button:hover{border-color:var(--accent-2)}
+.qinline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qinline label,.qone{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:34px;cursor:pointer}
+.qone{display:flex;padding:6px 10px}
+.modal .qinline input[type=checkbox],.modal .qone input[type=checkbox]{width:16px;height:16px}
+.modal input[type=radio]{width:16px;height:16px;padding:0;accent-color:var(--accent)}
+.modal select{border:1px solid var(--line2);border-radius:8px;padding:8px 10px;width:100%;background:#fff;color:var(--ink);font:inherit}
+.qnote{font-size:13px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:12px}
+.qtprev{position:sticky;top:-16px;z-index:2;background:var(--soft);margin:0 -14px 14px;padding:12px 14px 14px;border-bottom:1px solid var(--line)}
+.qtprev>b{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
+.qtpv{background:var(--bg);border-radius:10px;padding:10px}
+.qtpv .quest{margin:0}
+.qtpv .pvn{font-size:13px;color:var(--sub);margin:0 0 8px}
+body[data-view=phone] .qtwrap{grid-template-columns:1fr}
+body[data-view=phone] .qtside{position:static}
 </style>
 </head>
 <body data-mode="before">
 <header class="top">
-  <div class="logo">🧭</div>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg></div>
   <div class="brand"><div class="cls" id="cls">우리 반</div><div class="ttl">퀘스트 보드</div></div>
   <div class="mode"><span class="badge" id="modeBadge">준비 중</span></div>
   <button class="viewbtn" id="viewBtn" data-action="viewMenu" aria-haspopup="dialog" aria-label="화면 모드 바꾸기"><span class="vbi" id="viewIcon"></span><span class="vbt"><small>화면 모드</small><b id="viewTxt">태블릿</b></span><span class="vbc">▾</span></button>
+  <button class="viewbtn motionbtn" id="motionBtn" data-action="motionToggle" aria-pressed="true" aria-label="움직임 효과 켜고 끄기"><span class="vbi" id="motionIcon"></span><span class="vbt"><small>움직임 효과</small><b id="motionTxt">켜짐</b></span></button>
   <div class="clock"><b id="clock">--:--</b><span id="dateTxt"></span></div>
 </header>
 <div class="timebar" id="timebar" hidden><i id="timeFill"></i><span id="timeTxt"></span></div>
 <div class="sim" id="simBanner" hidden><span id="simTxt">미리보기 중입니다. 실제 시각이 아닙니다.</span><button data-action="simOff">미리보기 끝내기</button></div>
 <main class="wrap"><aside id="side"></aside><section id="main"></section></main>
-<footer><span id="sync"></span><span class="fbtns"><a id="penaltyBtn" class="flink" href="#" target="_blank" rel="noopener" hidden>📒 바른일기</a><button id="notiBtn" data-action="notiAsk" hidden>🔔 알림 받기</button><button data-action="teacher">교사용</button></span></footer>
-<button class="dhandle" id="drawerBtn" data-action="drawer" aria-label="오늘의 시간표 열기" aria-expanded="false" hidden><span class="di">📅</span>시<br>간<br>표</button>
+<footer><span id="sync"></span><span class="fbtns"><a id="penaltyBtn" class="flink" href="#" target="_blank" rel="noopener" hidden>바른일기</a><button id="notiBtn" data-action="notiAsk" hidden>알림 받기</button><button data-action="teacher">교사용</button></span></footer>
+<button class="dhandle" id="drawerBtn" data-action="drawer" aria-label="오늘의 시간표 열기" aria-expanded="false" hidden><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>시<br>간<br>표</button>
 <div class="dback" data-action="drawerClose"></div>
 <aside class="drawer" id="drawer" aria-label="오늘의 시간표"></aside>
 <div class="layer" id="teacherLayer"></div>
@@ -485,7 +588,9 @@ const DEFAULT_CONFIG = {
     { t: "똑수탐(놀이활동)", i: "🎲", on: false },
     { t: "상태창(미션 체크 이외의 활동 가능)", i: "📊", on: false }
   ],
-  doneMsg: ""
+  doneMsg: "",
+  // 퀘스트 설정: base = 기본 퀘스트 켜기/끄기·문구 바꾸기, custom = 선생님이 추가한 퀘스트, order = 시간대별 순서
+  quests: { base: {}, custom: [], order: { morning: [], break: [], dismiss: [] } }
 };
 
 /* =====================================================================
@@ -541,7 +646,29 @@ function normalize(c) {
     ? c.doneItems.filter(x => x && typeof x.t === "string" && x.t.trim()).map(x => ({ t: x.t.trim(), i: typeof x.i === "string" ? x.i.trim() : "", on: !!x.on }))
     : clone(DEFAULT_CONFIG.doneItems);
   if (typeof out.doneMsg !== "string") out.doneMsg = "";
+  const Q = (c.quests && typeof c.quests === "object") ? c.quests : {};
+  const ord = (Q.order && typeof Q.order === "object") ? Q.order : {};
+  out.quests = {
+    base: (Q.base && typeof Q.base === "object") ? Q.base : {},
+    custom: Array.isArray(Q.custom) ? Q.custom.filter(x => x && x.id && String(x.title || "").trim()).map(normCustom) : [],
+    order: { morning: [], break: [], dismiss: [] }
+  };
+  ["morning", "break", "dismiss"].forEach(g => { if (Array.isArray(ord[g])) out.quests.order[g] = ord[g].filter(x => typeof x === "string"); });
   return out;
+}
+const SLOTS = [["morning", "아침활동"], ["break", "모든 쉬는 시간"], ["mid", "중간놀이만"], ["lunch", "점심시간만"],
+  ["after-1", "1교시 뒤 쉬는 시간"], ["after-2", "2교시 뒤 쉬는 시간"], ["after-3", "3교시 뒤 쉬는 시간"], ["after-4", "4교시 뒤 쉬는 시간"], ["after-5", "5교시 뒤 쉬는 시간"], ["dismiss", "하교"]];
+const slotGroup = s => s === "morning" || s === "dismiss" ? s : "break";
+const slotLabel = s => (SLOTS.find(x => x[0] === s) || ["", "쉬는 시간"])[1];
+function normCustom(x) {
+  return {
+    id: String(x.id), slot: SLOTS.some(a => a[0] === x.slot) ? x.slot : "break",
+    icon: typeof x.icon === "string" ? x.icon : "", title: String(x.title || "").trim(), desc: typeof x.desc === "string" ? x.desc : "",
+    optional: !!x.optional, once: !!x.once, on: x.on !== false,
+    link: { label: String((x.link && x.link.label) || ""), url: String((x.link && x.link.url) || "") },
+    days: Array.isArray(x.days) ? x.days.map(Number).filter(w => w >= 1 && w <= 5) : [],
+    date: /^\d{4}-\d{2}-\d{2}$/.test(String(x.date || "")) ? x.date : ""
+  };
 }
 function readCache() { try { return JSON.parse(store.get("qb-config-cache")); } catch (e) { return null; } }
 
@@ -664,7 +791,80 @@ const fmtMin = m => pad(Math.floor(m / 60)) + ":" + pad(Math.floor(m % 60));
 function moveNote(p) {
   if (!p.move) return "";
   const w = cfg.moveWarnMin;
-  return '<br><b class="mvn">🚶 이동수업이에요. ' + (w > 0 ? fmtMin(p.start - w) + "까지 " : "") + "준비물을 챙겨서 줄을 서요.</b>";
+  return '<br><b class="mvn">이동수업이에요. ' + (w > 0 ? fmtMin(p.start - w) + "까지 " : "") + "준비물을 챙겨서 줄을 서요.</b>";
+}
+// 기본 퀘스트 목록. edit: "all" = 아이콘·이름·설명을 바꿀 수 있음, "title" = 아이콘·이름만, "" = 자동 문구(켜기/끄기·순서만)
+const BASE_DEF = {
+  morning: [
+    { k: "prep", icon: "🎒", name: "필기구와 교과서 준비하기", edit: "title", note: "설명에는 1교시 과목과 준비물이 자동으로 들어가요." },
+    { k: "main", icon: "📰", name: "아침 신문 읽기 / 동시필사", edit: "", note: "요일에 따라 자동으로 바뀌어요. 월·목은 신문, 화·금은 동시필사, 수요일은 나오지 않아요." },
+    { k: "stat", icon: "📊", name: "상태창 관리하기", desc: "끝낸 활동을 상태창에 체크해요.", edit: "all", note: "설명 뒤에 상태창 마감 시각이 자동으로 붙어요." },
+    { k: "carry", icon: "🔁", name: "지난번에 덜 한 활동 보충하기", edit: "", note: "지난 수업일에 신문·동시필사를 못 끝낸 경우에만 나와요." },
+    { k: "choice", icon: "⭐", name: "선택활동 하기", desc: "하고 싶은 활동을 골라서 해 봐요.", edit: "all", note: "고를 수 있는 활동 목록은 '알림·링크' 탭의 선택활동 목록에서 바꿔요." }
+  ],
+  break: [
+    { k: "early", icon: "⏰", name: "5분 일찍 들어왔나요?", edit: "", note: "중간놀이·점심시간에만 나와요. 몇 분 일찍인지는 '알림·링크' 탭에서 정해요." },
+    { k: "prep", icon: "🎒", name: "다음 수업 준비하기", edit: "", note: "다음 수업 과목과 준비물, 이동수업 안내가 자동으로 들어가요." },
+    { k: "main", icon: "📰", name: "신문 읽기 / 동시필사 마저 하기", edit: "", note: "아침에 끝냈다면 '이미 끝낸 퀘스트'로 접혀요." },
+    { k: "carry", icon: "🔁", name: "지난번에 덜 한 활동 보충하기", edit: "", note: "지난 수업일에 못 끝낸 경우에만 나와요." },
+    { k: "stat", icon: "📊", name: "상태창 관리하기", desc: "끝낸 활동이 있으면 상태창에 체크해요.", edit: "all" }
+  ],
+  dismiss: [
+    { k: "clean", icon: "🧹", name: "내 자리 주변 청소하기", desc: "책상 위, 서랍, 의자 아래를 살펴봐요.", edit: "all" },
+    { k: "role", icon: "🙋", name: "1인 1역 하기", desc: "내 역할은 상태창에서 확인할 수 있어요.", edit: "all" },
+    { k: "stat", icon: "📊", name: "상태창 정리하기", desc: "1인 1역 완료 체크까지 끝내요.", edit: "all" },
+    { k: "tablet", icon: "🔌", name: "태블릿 보관하기", desc: "이 퀘스트를 완료하면 오늘의 모험이 끝나요. 태블릿을 보관함에 넣어 주세요.", edit: "all", fixed: true, note: "오늘의 모험을 끝내는 퀘스트라 끌 수 없고, 항상 맨 아래에 있어요." }
+  ]
+};
+const baseDef = (g, k) => BASE_DEF[g].find(x => x.k === k);
+// 순서 목록(ord)에 있는 것은 그 순서대로, 없는 것은 원래 자리 순서대로 뒤에 붙입니다. 태블릿 보관은 항상 맨 끝.
+function sortByOrder(items, ord, keyOf) {
+  const pos = x => { const i = ord.indexOf(keyOf(x)); return i < 0 ? 1e6 : i; };
+  const out = items.map((x, i) => [x, i]).sort((a, b) => (pos(a[0]) - pos(b[0])) || (a[1] - b[1])).map(a => a[0]);
+  const ti = out.findIndex(x => keyOf(x) === "b:tablet");
+  if (ti >= 0) out.push(out.splice(ti, 1)[0]);
+  return out;
+}
+function prevClassN(st) { const ps = st.active.filter(p => p.end <= st.t); return ps.length ? ps[ps.length - 1].n : 0; }
+function isMidBreak(st) {
+  const ps = st.active.filter(p => p.end <= st.t), prev = ps[ps.length - 1], nx = st.next;
+  if (!prev || !nx || st.lunch) return false;
+  const ls = toMin(st.sch.lunch.start);
+  return !(ls >= prev.end && ls < nx.start) && nx.start - prev.end >= cfg.playMinBreak;
+}
+function customMatch(c, g, st) {
+  if (c.on === false || !c.title || slotGroup(c.slot) !== g) return false;
+  if (c.date) { if (c.date !== st.key) return false; }
+  else if (c.days.length && c.days.indexOf(st.wd) < 0) return false;
+  if (g !== "break" || c.slot === "break") return true;
+  if (c.slot === "lunch") return st.lunch;
+  if (c.slot === "mid") return isMidBreak(st);
+  const m = /^after-(\d)$/.exec(c.slot);
+  return !!m && prevClassN(st) === Number(m[1]);
+}
+function customQuest(c, g, st) {
+  const per = g === "break" && !c.once && st.next ? "-" + st.next.n : "";
+  return {
+    id: "c-" + c.id + per, ok: "c:" + c.id, icon: esc(c.icon || "⭐"), title: c.title || "(이름 없음)", label: c.title, desc: nl(c.desc), optional: !!c.optional,
+    links: c.link && /^https?:\/\//i.test(c.link.url) ? [{ url: c.link.url, label: c.link.label || "열기" }] : null
+  };
+}
+// 기본 퀘스트에 선생님 설정(끄기·문구 바꾸기)을 적용하고, 추가한 퀘스트를 넣은 뒤 순서대로 정렬합니다.
+function questsFor(g, st, base) {
+  const Q = cfg.quests, items = [];
+  base.forEach(q => {
+    const o = Q.base[g + "." + q.bk] || {}, d = baseDef(g, q.bk) || {};
+    if (o.on === false && !d.fixed) return;
+    if (d.edit) {
+      if (o.icon) q.icon = esc(o.icon);
+      if (o.title) { q.title = o.title; q.label = o.title; }
+      if (d.edit === "all" && o.desc) q.desc = nl(o.desc) + (g === "morning" && q.bk === "stat" ? ' <span id="dlTxt"></span>' : "");
+    }
+    q.ok = "b:" + q.bk;
+    items.push(q);
+  });
+  Q.custom.forEach(c => { if (customMatch(c, g, st)) items.push(customQuest(c, g, st)); });
+  return sortByOrder(items, Q.order[g] || [], x => x.ok);
 }
 function buildQuests(st, rec) {
   const q = [];
@@ -672,44 +872,45 @@ function buildQuests(st, rec) {
   const carry = carryOver(st.key);
   const statLink = [{ url: cfg.links.stat, label: "상태창 열기" }];
   const carryQuest = carry ? {
-    id: "carry", icon: "🔁", optional: true,
+    id: "carry", bk: "carry", icon: "🔁", optional: true,
     title: "지난번에 덜 한 " + mainLabel(carry) + " 보충하기",
     desc: "지난 시간에 끝내지 못한 활동이 남아 있어요.",
     links: carry === "news" ? [{ url: cfg.links.news, label: "신문 읽으러 가기" }] : null
   } : null;
-
+  let g = "";
   if (st.mode === "morning") {
+    g = "morning";
     const p = st.active[0];
-    q.push({ id: "prep-m", icon: "🎒", title: "필기구와 교과서 준비하기", desc: p.n + "교시 " + esc(p.subject) + " · " + prepDesc(p) + moveNote(p) });
-    if (type) q.push(mainQuest(type, false));
-    q.push({ id: "stat-m", icon: "📊", title: "상태창 관리하기", desc: "끝낸 활동을 상태창에 체크해요. <span id=\"dlTxt\"></span>", links: statLink });
+    q.push({ id: "prep-m", bk: "prep", icon: "🎒", title: "필기구와 교과서 준비하기", desc: p.n + "교시 " + esc(p.subject) + " · " + prepDesc(p) + moveNote(p) });
+    if (type) q.push(Object.assign(mainQuest(type, false), { bk: "main" }));
+    q.push({ id: "stat-m", bk: "stat", icon: "📊", title: "상태창 관리하기", desc: "끝낸 활동을 상태창에 체크해요. <span id=\"dlTxt\"></span>", links: statLink });
     if (carryQuest) q.push(carryQuest);
     const chips = (type ? [] : ["아침 신문 읽기", "동시필사"]).concat(cfg.choices);
     q.push({
-      id: "choice", icon: "⭐", optional: true, title: "선택활동 하기", chips: chips,
+      id: "choice", bk: "choice", icon: "⭐", optional: true, title: "선택활동 하기", chips: chips,
       desc: type ? "하고 싶은 활동을 골라서 해 봐요." : "수요일은 꼭 해야 하는 활동이 없어요. 신문 읽기, 동시필사, 주간 학습지 중에서 골라도 좋아요.",
       links: type ? null : [{ url: cfg.links.news, label: "신문 읽으러 가기" }]
     });
   } else if (st.mode === "break") {
+    g = "break";
     const nx = st.next;
     const pl = nx ? playAlarms(st).find(a => a.next.n === nx.n) : null;
     if (pl) q.push({
-      id: "early-" + nx.n, icon: pl.sub === "lunch" ? "🏃" : "⏰", title: cfg.playEarlyMin + "분 일찍 들어왔나요?",
-      desc: "친구들과 사이좋게, 안전하게 놀고 돌아왔다면 체크해요.<br><b class=\"pln\">🏫 " + fmtMin(pl.back) + "까지 교실에 들어오기</b>"
+      id: "early-" + nx.n, bk: "early", icon: pl.sub === "lunch" ? "🏃" : "⏰", title: cfg.playEarlyMin + "분 일찍 들어왔나요?",
+      desc: "친구들과 사이좋게, 안전하게 놀고 돌아왔다면 체크해요.<br><b class=\"pln\">" + fmtMin(pl.back) + "까지 교실에 들어오기</b>"
     });
-    if (nx) q.push({ id: "prep-" + nx.n, icon: nx.move ? "🚶" : "🎒", title: nx.n + "교시 " + nx.subject + (nx.move ? " 준비하고 줄 서기" : " 준비하기"), desc: prepDesc(nx) + moveNote(nx), rawTitle: true });
-    if (type) {
-      q.push(mainQuest(type, true));
-    }
+    if (nx) q.push({ id: "prep-" + nx.n, bk: "prep", icon: nx.move ? "🚶" : "🎒", title: nx.n + "교시 " + nx.subject + (nx.move ? " 준비하고 줄 서기" : " 준비하기"), desc: prepDesc(nx) + moveNote(nx), rawTitle: true });
+    if (type) q.push(Object.assign(mainQuest(type, true), { bk: "main" }));
     if (carryQuest) q.push(carryQuest);
-    q.push({ id: "stat-b" + (nx ? nx.n : 0), icon: "📊", optional: true, title: "상태창 관리하기", desc: "끝낸 활동이 있으면 상태창에 체크해요.", links: statLink });
+    q.push({ id: "stat-b" + (nx ? nx.n : 0), bk: "stat", icon: "📊", optional: true, title: "상태창 관리하기", desc: "끝낸 활동이 있으면 상태창에 체크해요.", links: statLink });
   } else if (st.mode === "dismiss") {
-    q.push({ id: "clean", icon: "🧹", title: "내 자리 주변 청소하기", desc: "책상 위, 서랍, 의자 아래를 살펴봐요." });
-    q.push({ id: "role", icon: "🙋", title: "1인 1역 하기", desc: "내 역할은 상태창에서 확인할 수 있어요." });
-    q.push({ id: "stat-d", icon: "📊", title: "상태창 정리하기", desc: "1인 1역 완료 체크까지 끝내요.", links: statLink });
-    q.push({ id: "tablet", icon: "🔌", title: "태블릿 보관하기", desc: "이 퀘스트를 완료하면 오늘의 모험이 끝나요. 태블릿을 보관함에 넣어 주세요." });
+    g = "dismiss";
+    q.push({ id: "clean", bk: "clean", icon: "🧹", title: "내 자리 주변 청소하기", desc: "책상 위, 서랍, 의자 아래를 살펴봐요." });
+    q.push({ id: "role", bk: "role", icon: "🙋", title: "1인 1역 하기", desc: "내 역할은 상태창에서 확인할 수 있어요." });
+    q.push({ id: "stat-d", bk: "stat", icon: "📊", title: "상태창 정리하기", desc: "1인 1역 완료 체크까지 끝내요.", links: statLink });
+    q.push({ id: "tablet", bk: "tablet", icon: "🔌", title: "태블릿 보관하기", desc: "이 퀘스트를 완료하면 오늘의 모험이 끝나요. 태블릿을 보관함에 넣어 주세요." });
   }
-  return q;
+  return g ? questsFor(g, st, q) : q;
 }
 
 /* =====================================================================
@@ -733,27 +934,30 @@ function questView(st, rec, all) {
   if (st.mode === "break") { title = st.lunch ? "점심시간 퀘스트" : "쉬는 시간 퀘스트"; sub = "다음 수업 준비부터 끝내요."; }
   if (st.mode === "dismiss") { title = "하교 퀘스트"; sub = "마무리까지 끝내면 오늘의 모험 완료!"; }
   let h = '<div class="qhead"><h1>' + title + "</h1><p>" + sub + "</p></div>";
-  h += '<div class="prog"><div class="progbar"><i style="width:' + (total ? Math.round(doneN / total * 100) : 0) + '%"></i></div><b>' + doneN + " / " + total + " 완료</b></div>";
+  // 진행 막대는 이전 값에서 새 값으로 부드럽게 차오르도록, 일단 이전 값으로 그린 뒤 바로 늘립니다.
+  const pct = total ? Math.round(doneN / total * 100) : 0, from = FX.prog.key === key ? FX.prog.pct : pct;
+  FX.prog = { key: key, pct: pct };
+  h += '<div class="prog"><div class="progbar"><i style="width:' + from + '%" data-w="' + pct + '"></i></div><b>' + doneN + " / " + total + " 완료</b></div>";
   if (total && doneN === total) h += '<div class="allclear">모든 퀘스트 완료! 정말 멋져요 🎉</div>';
-  quests.forEach(q => {
-    const done = !!rec.done[q.id];
-    let tag = '<span class="tag">' + (q.optional ? "할 수 있는 일" : "다음 할 일") + "</span>";
-    if (done) tag = '<span class="tag ok">완료</span>';
-    else if (q.id === nowId) tag = '<span class="tag now">' + (q.optional ? "지금 할 수 있는 일" : "지금 할 일") + "</span>";
-    h += '<div class="quest' + (done ? " done" : "") + (!done && q.id === nowId ? " now" : "") + '">';
-    h += '<div class="qicon">' + q.icon + '</div><div class="qbody">' + tag;
-    h += '<div class="qtitle">' + esc(q.title) + '</div><div class="qdesc">' + q.desc + "</div>";
-    if (q.chips) {
-      h += '<div class="chips">' + q.chips.map(c => '<button class="chip' + (rec.choice.indexOf(c) >= 0 ? " on" : "") + '" data-action="chip" data-v="' + esc(c) + '">' + esc(c) + "</button>").join("") + "</div>";
-    }
-    if (q.links) h += q.links.map(l => '<a class="btn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("");
-    h += '</div><button class="qcheck" data-action="toggle" data-id="' + esc(q.id) + '" aria-label="완료 표시">✔</button></div>';
-  });
+  quests.forEach(q => { h += questCard(q, !!rec.done[q.id], q.id === nowId, rec, false); });
   if (aside.length) {
     h += '<details class="aside"><summary>✅ 이미 끝낸 퀘스트 ' + aside.length + "개</summary>" + aside.map(q =>
       '<div class="arow"><span class="ai">' + q.icon + '</span><span class="at">' + esc(q.label || q.title) + '</span><button class="undo" data-action="toggle" data-id="' + esc(q.id) + '">되돌리기</button></div>').join("") + "</details>";
   }
   return h;
+}
+function questCard(q, done, isNow, rec, demo) {
+  let tag = '<span class="tag">' + (q.optional ? "할 수 있는 일" : "다음 할 일") + "</span>";
+  if (done) tag = '<span class="tag ok">완료</span>';
+  else if (isNow) tag = '<span class="tag now">' + (q.optional ? "지금 할 수 있는 일" : "지금 할 일") + "</span>";
+  let h = '<div class="quest' + (done ? " done" : "") + (!done && isNow ? " now" : "") + '" data-qid="' + esc(q.id) + '">';
+  h += '<div class="qicon">' + q.icon + '</div><div class="qbody">' + tag;
+  h += '<div class="qtitle">' + esc(q.title) + '</div><div class="qdesc">' + q.desc + "</div>";
+  if (q.chips) {
+    h += '<div class="chips">' + q.chips.map(c => '<button class="chip' + (rec.choice.indexOf(c) >= 0 ? " on" : "") + '"' + (demo ? "" : ' data-action="chip"') + ' data-v="' + esc(c) + '">' + esc(c) + "</button>").join("") + "</div>";
+  }
+  if (q.links) h += q.links.map(l => '<a class="btn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("");
+  return h + "</div>" + (demo ? '<span class="qcheck" aria-hidden="true">✔</span>' : '<button class="qcheck" data-action="toggle" data-id="' + esc(q.id) + '" aria-label="완료 표시">✔</button>') + "</div>";
 }
 function lastHint(st) {
   const ds = dismissStart(st.sch, st.active[st.active.length - 1]);
@@ -765,8 +969,8 @@ function classView(st) {
     '<div class="htitle">' + p.n + "교시 · " + esc(p.subject) + "</div>" +
     '<div class="infos">' + (p.goal ? '<div class="info"><h4>오늘의 학습 목표</h4><p>' + nl(p.goal) + "</p></div>" : "") + '<div class="info"><h4>준비물</h4><p>' + esc(p.materials || "교과서, 필기구") + "</p></div>" +
     (p.note ? '<div class="info"><h4>오늘 배울 내용</h4><p>' + nl(p.note) + "</p></div>" : "") + "</div>" +
-    '<div class="cbtns"><a class="btn big" href="' + esc(safeUrl(cfg.links.padlet)) + '" target="_blank" rel="noopener">📌 우리 반 패들렛 열기</a>' +
-    '<button class="btn big donebtn" data-action="doneOpen">🙋 다했다면?</button></div>' +
+    '<div class="cbtns"><a class="btn big" href="' + esc(safeUrl(cfg.links.padlet)) + '" target="_blank" rel="noopener">우리 반 패들렛 열기</a>' +
+    '<button class="btn big donebtn" data-action="doneOpen">다했다면?</button></div>' +
     '<div class="hint">' + (nx ? "다음 수업: " + nx.n + "교시 " + esc(nx.subject) + (nx.move ? " (이동수업)" : "") : lastHint(st)) + "</div></div>";
 }
 // '다했다면?' 안내 창: 교사용 화면에서 켜 둔 활동만 버튼으로 보여 줍니다.
@@ -827,15 +1031,18 @@ function setDrawer(open) {
 function modeLabel(st, mode) {
   return { off: "쉬는 날", before: "시작 전", morning: "아침활동", "class": st.n + "교시", "break": st.lunch ? "점심시간" : "쉬는 시간", dismiss: "하교 시간", closed: "사용 종료" }[mode];
 }
-function render() {
+function render(how) {
   const d = now(), st = getState(d), rec = loadRec(st.key);
   let mode = st.mode;
   if (mode === "dismiss" && rec.ended) mode = "closed";
   document.body.dataset.mode = mode;
   if (mode !== "class") $("doneLayer").innerHTML = "";
   $("cls").textContent = cfg.className;
-  $("modeBadge").textContent = modeLabel(st, mode);
-  $("main").innerHTML = renderMain(st, rec, mode);
+  const mb = $("modeBadge"), label = modeLabel(st, mode);
+  if (mb.textContent !== label) { mb.textContent = label; if (how) replayFx(mb, "fx-flip"); }
+  const html = renderMain(st, rec, mode);
+  if (how && motionOn()) slideSwap($("main"), html, how === "back"); else $("main").innerHTML = html;
+  afterRender();
   $("side").innerHTML = renderSide(st);
   const hasDrawer = st.active.length > 0 && mode !== "off" && mode !== "closed";
   document.body.classList.toggle("has-drawer", hasDrawer);
@@ -865,6 +1072,59 @@ function updateClock(d, st) {
       ? "<b>" + esc(cfg.statusDeadline) + "까지 마무리! (" + Math.ceil(left) + "분 남음)</b>"
       : "<b>" + esc(cfg.statusDeadline) + " 마감 시간이 지났어요. 상태창을 마무리해요.</b>";
   }
+}
+
+/* ---------- 움직임 효과 ---------- */
+const FX = { shown: "", shownT: 0, prog: { key: "", pct: 0 }, justDone: "", prevNow: "" };
+const motionOn = () => !document.body.classList.contains("nomotion");
+const MOTION_ICON = '<svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 10h13M9 15h15M5 20h11"/><circle cx="31" cy="15" r="5"/></svg>';
+const MOTION_OFF = '<svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 10h13M9 15h15M5 20h11"/><circle cx="31" cy="15" r="5"/><path d="M4 27L36 3"/></svg>';
+function setMotion(on, save) {
+  document.body.classList.toggle("nomotion", !on);
+  const b = $("motionBtn");
+  if (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); $("motionIcon").innerHTML = on ? MOTION_ICON : MOTION_OFF; $("motionTxt").textContent = on ? "켜짐" : "꺼짐"; }
+  if (save) store.set("qb-motion", on ? "1" : "0");
+}
+function autoMotion() {
+  const v = store.get("qb-motion");
+  if (v === "1" || v === "0") return v === "1";
+  try { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; }
+}
+function replayFx(el, cls) { if (!motionOn()) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+// 지금 화면을 복사해 왼쪽으로 밀어 내보내고, 새 화면은 오른쪽에서 들어오게 합니다.
+function slideSwap(el, html, back) {
+  const par = el.parentNode;
+  par.querySelectorAll(".fx-ghost").forEach(x => x.remove());
+  if (el.innerHTML) {
+    const g = el.cloneNode(true);
+    g.removeAttribute("id");
+    g.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
+    g.className = "fx-ghost fx-out" + (back ? " fx-back" : "");
+    g.setAttribute("aria-hidden", "true");
+    g.style.cssText = "position:absolute;left:" + el.offsetLeft + "px;top:" + el.offsetTop + "px;width:" + el.offsetWidth + "px;pointer-events:none;margin:0";
+    par.appendChild(g);
+    setTimeout(() => g.remove(), 450);
+  }
+  el.innerHTML = html;
+  el.classList.remove("fx-in", "fx-back"); void el.offsetWidth;
+  el.classList.add("fx-in"); if (back) el.classList.add("fx-back");
+  clearTimeout(el._fxT); el._fxT = setTimeout(() => el.classList.remove("fx-in", "fx-back"), 560);
+}
+// 다시 그린 뒤: 진행 막대 차오르기, 방금 체크한 카드·다음 할 일 강조, 모두 끝냈을 때 축하
+function afterRender() {
+  const pb = document.querySelector("#main .progbar i");
+  if (pb && pb.dataset.w != null) requestAnimationFrame(() => requestAnimationFrame(() => { pb.style.width = pb.dataset.w + "%"; }));
+  if (FX.justDone && motionOn()) {
+    const card = document.querySelector('#main .quest[data-qid="' + FX.justDone + '"]');
+    if (card && card.classList.contains("done")) {
+      card.classList.add("justdone");
+      const nowC = document.querySelector("#main .quest.now");
+      if (nowC && nowC.dataset.qid !== FX.prevNow) nowC.classList.add("justnow");
+      const ac = document.querySelector("#main .allclear");
+      if (ac) { ac.classList.add("justall"); const bar = document.querySelector("#main .progbar"); if (bar) bar.classList.add("shine"); }
+    }
+  }
+  FX.justDone = ""; FX.prevNow = "";
 }
 
 /* =====================================================================
@@ -968,7 +1228,14 @@ function toast(msg) {
 }
 function tick() {
   const d = now(), st = getState(d), k = stateKey(st);
-  if (k !== lastKey) { lastKey = k; render(); }
+  if (k !== lastKey) {
+    lastKey = k;
+    // 같은 날 안에서 시간대가 바뀌면 화면을 옆으로 밀어 바꿉니다. (시각이 거꾸로 가면 반대 방향)
+    let how = null;
+    if (FX.shown && FX.shown !== k && FX.shown.split("|")[0] === st.key) how = st.t >= FX.shownT ? "fwd" : "back";
+    FX.shown = k; FX.shownT = st.t;
+    render(how);
+  }
   else updateClock(d, st);
   checkAlarms(st);
   if (SC.on) scCheck();
@@ -1122,6 +1389,7 @@ function tabBody() {
       '<div><b>선택활동 목록</b> <span class="help">(한 줄에 하나씩)</span><textarea rows="6" id="st-choices">' + esc(D.choices.join("\n")) + "</textarea></div>" +
       '<div style="margin-top:10px"><b>추가 시간 알림</b> <span class="help">(한 줄에 하나씩, 예: 12:15 양치를 마무리해요)</span><textarea rows="3" id="st-alarms">' + esc(D.alarms.map(a => a.time + " " + a.text).join("\n")) + "</textarea></div>";
   }
+  if (T.tab === "qst") return questTab();
   if (T.tab === "dn") {
     const rows = D.doneItems.map(x => [x.t, x.i, x.on]);
     for (let i = 0; i < (T.extraDone || 0); i++) rows.push(["", "", true]);
@@ -1143,11 +1411,153 @@ function tabBody() {
     '<div class="frow"><label>날짜</label><input class="short" type="date" id="pv-date" value="' + esc(T.date) + '"><label style="min-width:0">시각</label><input class="short" type="time" id="pv-time" value="08:40"><button class="primary" data-action="simApply">이 시각으로 보기</button></div>' +
     '<div class="presets">' + ps.map(p => '<button class="ghost" data-action="simPreset" data-k="' + p[0] + '">' + p[1] + "</button>").join("") + "</div>";
 }
+/* ---------- 교사용: 퀘스트 탭 ---------- */
+const Q_ICONS = ["📚", "✏️", "📝", "📖", "📋", "🧹", "🎒", "🥛", "🍎", "💧", "🦷", "🧼", "📣", "🎵", "🎨", "⚽", "🔍", "💡", "🌱", "⭐"];
+const fmtDay = k => { const d = parseDate(k); return (d.getMonth() + 1) + "월 " + d.getDate() + "일"; };
+// 교사용 목록에 보일 줄: 그 시간대의 기본 퀘스트 전부 + 추가한 퀘스트(그 시간대 묶음에 속한 것)
+function qRows(D, g) {
+  const items = BASE_DEF[g].map(d => ({ key: "b:" + d.k, d: d, o: D.quests.base[g + "." + d.k] || {} }))
+    .concat(D.quests.custom.filter(c => slotGroup(c.slot) === g).map(c => ({ key: "c:" + c.id, c: c })));
+  return sortByOrder(items, D.quests.order[g] || [], x => x.key);
+}
+function qRowHtml(x) {
+  let icon, title, badges = "", on, fixed = false;
+  if (x.c) {
+    const c = x.c;
+    icon = c.icon || "⭐"; title = c.title; on = c.on !== false;
+    badges = '<span class="qbd cus">' + esc(slotLabel(c.slot)) + '</span><span class="qbd">' + (c.date ? esc(fmtDay(c.date)) + "만" : c.days.length ? c.days.map(w => WD[w]).join("·") : "매일") + "</span>" +
+      (c.optional ? '<span class="qbd">선택</span>' : "") + (c.once && slotGroup(c.slot) === "break" ? '<span class="qbd">하루 한 번</span>' : "") + (c.link.url ? '<span class="qbd">링크</span>' : "");
+  } else {
+    const d = x.d, o = x.o;
+    icon = o.icon || d.icon; title = o.title || d.name; on = o.on !== false; fixed = !!d.fixed;
+    badges = '<span class="qbd">기본</span>' + (d.edit ? "" : '<span class="qbd auto">자동</span>') + ((o.icon || o.title || o.desc) ? '<span class="qbd">문구 바꿈</span>' : "");
+  }
+  return '<div class="qtrow' + (T.qEdit === x.key ? " sel" : "") + (on ? "" : " off") + '" draggable="' + (fixed ? "false" : "true") + '" data-qk="' + esc(x.key) + '">' +
+    '<span class="qth" title="끌어서 순서 바꾸기">⋮⋮</span><span class="qti">' + esc(icon) + '</span><span class="qtt"><b' + (title ? "" : ' class="empty"') + ">" + esc(title || "(이름을 적어 주세요)") + "</b><small>" + badges + "</small></span>" +
+    '<label class="qsw" title="켜기/끄기"><input type="checkbox" data-change="qOn" data-qk="' + esc(x.key) + '"' + (on ? " checked" : "") + (fixed ? " disabled" : "") + '><i></i></label>' +
+    '<button class="ghost" data-action="qEdit" data-qk="' + esc(x.key) + '">고치기</button>' + (x.c ? '<button class="ghost" data-action="qDel" data-qk="' + esc(x.key) + '">삭제</button>' : "") + "</div>";
+}
+function questTab() {
+  const D = T.draft, g = T.qGroup;
+  let h = '<div class="qtgroups">' + [["morning", "아침활동"], ["break", "쉬는 시간·점심"], ["dismiss", "하교"]].map(a =>
+    '<button data-action="qGroup" data-g="' + a[0] + '" class="' + (g === a[0] ? "on" : "") + '">' + a[1] + "</button>").join("") + "</div>" +
+    '<p class="help">줄을 끌어서 순서를 바꾸고, 스위치로 켜고 끕니다. \'자동\' 표시는 시간표·요일에 맞춰 앱이 알아서 내용을 만드는 퀘스트예요. 바꾼 뒤 아래 \'저장하기\'를 눌러야 모든 태블릿에 반영돼요.</p>' +
+    '<div class="qtwrap"><div class="qtlist" id="qtList">' + qRows(D, g).map(qRowHtml).join("") +
+    '<button class="ghost qtadd" data-action="qAdd">+ 퀘스트 추가</button></div><div class="qtside">' +
+    (T.qEdit ? qeHtml() : '<div class="qtempty">왼쪽에서 \'고치기\'를 누르거나 새 퀘스트를 추가하면,<br>여기서 내용을 고치고 학생 화면 미리보기를 볼 수 있어요.</div>') + "</div></div>";
+  return h;
+}
+const qField = (label, inner) => '<div class="qef"><span class="ql">' + label + "</span>" + inner + "</div>";
+function qeTarget() {
+  const D = T.draft, k = T.qEdit || "";
+  if (k.indexOf("c:") === 0) return { c: D.quests.custom.find(x => "c:" + x.id === k) };
+  const g = T.qGroup, bk = k.slice(2);
+  return { g: g, bk: bk, d: baseDef(g, bk) };
+}
+function qeHtml() {
+  const t = qeTarget();
+  let h;
+  if (t.c) {
+    const c = t.c;
+    h = '<div class="qehead"><b>추가한 퀘스트</b><button class="ghost" data-action="qClose">닫기</button></div>' +
+      qField("아이콘", '<input id="qe-icon" data-qe maxlength="8" style="width:90px" value="' + esc(c.icon) + '" placeholder="⭐"><div class="qicons">' + Q_ICONS.map(i => '<button data-action="qIcon" data-v="' + i + '">' + i + "</button>").join("") + "</div>") +
+      qField("이름", '<input id="qe-title" data-qe value="' + esc(c.title) + '" placeholder="예: 우유 마시기">') +
+      qField("설명", '<textarea id="qe-desc" data-qe rows="2" placeholder="예: 다 마신 우유갑은 접어서 정리함에 넣어요.">' + esc(c.desc) + "</textarea>") +
+      qField("종류", '<div class="qinline"><label><input type="radio" name="qe-opt" id="qe-opt-0" data-qe' + (c.optional ? "" : " checked") + '>꼭 할 일</label><label><input type="radio" name="qe-opt" id="qe-opt-1" data-qe' + (c.optional ? " checked" : "") + ">할 수 있는 일(선택)</label></div>") +
+      qField("언제", '<select id="qe-slot" data-change="qSlot">' + SLOTS.map(a => '<option value="' + a[0] + '"' + (a[0] === c.slot ? " selected" : "") + ">" + a[1] + "</option>").join("") + "</select>") +
+      qField("요일", '<div class="qinline">' + [1, 2, 3, 4, 5].map(w => '<label><input type="checkbox" id="qe-d-' + w + '" data-qe' + (c.days.indexOf(w) >= 0 ? " checked" : "") + ">" + WD[w] + "</label>").join("") + '</div><p class="help">하나도 고르지 않으면 매일 나와요.</p>') +
+      qField("이 날짜에만", '<div class="qinline"><input type="date" id="qe-date" data-qe style="width:auto" value="' + esc(c.date) + '"><button class="ghost" data-action="qDateClear">날짜 지우기</button></div><p class="help">날짜를 넣으면 그날 하루만 나오고, 요일 설정은 따르지 않아요. 지난 날짜의 퀘스트는 일주일 뒤 저절로 지워져요.</p>') +
+      qField("링크 버튼 (선택)", '<div class="qinline" style="flex-wrap:nowrap"><input id="qe-ll" data-qe style="width:38%" value="' + esc(c.link.label) + '" placeholder="버튼 이름"><input id="qe-lu" data-qe value="' + esc(c.link.url) + '" placeholder="https://로 시작하는 주소"></div>') +
+      (slotGroup(c.slot) === "break" ? qField("하루 한 번", '<label class="qone"><input type="checkbox" id="qe-once" data-qe' + (c.once ? " checked" : "") + ">한 번 체크하면 다음 쉬는 시간부터는 '이미 끝낸 퀘스트'로 접어 두기</label><p class=\"help\">끄면 쉬는 시간마다 새로 체크해야 해요.</p>") : "");
+  } else {
+    const d = t.d, o = T.draft.quests.base[t.g + "." + t.bk] || {};
+    h = '<div class="qehead"><b>기본 퀘스트</b><button class="ghost" data-action="qClose">닫기</button></div>' + (d.note ? '<div class="qnote">' + esc(d.note) + "</div>" : "");
+    if (d.edit) {
+      h += qField("아이콘", '<input id="qe-icon" data-qe maxlength="8" style="width:90px" value="' + esc(o.icon || "") + '" placeholder="' + esc(d.icon) + '"><div class="qicons">' + Q_ICONS.map(i => '<button data-action="qIcon" data-v="' + i + '">' + i + "</button>").join("") + "</div>") +
+        qField("이름", '<input id="qe-title" data-qe value="' + esc(o.title || "") + '" placeholder="' + esc(d.name) + '">');
+      if (d.edit === "all") h += qField("설명", '<textarea id="qe-desc" data-qe rows="2" placeholder="' + esc(d.desc || "") + '">' + esc(o.desc || "") + "</textarea>");
+      h += '<p class="help">비워 둔 칸은 회색 글씨의 기본 문구가 그대로 나와요.</p><button class="ghost" data-action="qReset">기본 문구로 되돌리기</button>';
+    } else h += '<p class="help">이 퀘스트는 시간표·요일에 맞춰 내용이 자동으로 만들어져서, 켜고 끄기와 순서만 바꿀 수 있어요.</p>';
+  }
+  // 미리보기는 머리글 바로 아래에 두어, 고치는 동안 늘 보이게 합니다.
+  const pv = '<div class="qtprev"><b>학생 화면 미리보기</b><div class="qtpv" id="qePrev">' + qePrev() + "</div></div>", i = h.indexOf("</div>") + 6;
+  return h.slice(0, i) + pv + h.slice(i);
+}
+// 미리보기용 시각: 그 퀘스트가 실제로 나오는 시간(가까운 평일의 시간표 기준)
+function qSampleState(g, slot) {
+  const d = new Date();
+  for (let i = 0; i < 21; i++, d.setDate(d.getDate() + 1)) {
+    if (d.getDay() < 1 || d.getDay() > 5) continue;
+    const at = m => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, Math.round(m * 60));
+    const base = getState(at(720)), a = base.active;
+    if (a.length < 2) continue;
+    if (g === "morning") return getState(at(toMin(base.sch.morning.start) + 10));
+    if (g === "dismiss") { const ds = dismissStart(base.sch, a[a.length - 1]); return ds == null ? null : getState(at(ds + 1)); }
+    const ls = toMin(base.sch.lunch.start);
+    const gaps = a.slice(1).map((p, j) => ({ prev: a[j], next: p, lunch: ls >= a[j].end && ls < p.start }));
+    let gp = null;
+    if (slot === "lunch") gp = gaps.find(x => x.lunch);
+    else if (slot === "mid") gp = gaps.find(x => !x.lunch && x.next.start - x.prev.end >= cfg.playMinBreak);
+    else if (/^after-/.test(slot)) gp = gaps.find(x => x.prev.n === Number(slot.slice(6)));
+    else gp = gaps.find(x => !x.lunch && x.next.start - x.prev.end >= cfg.playMinBreak) || gaps[0];
+    if (!gp) return null;
+    return getState(at(gp.lunch ? ls + 1 : gp.prev.end + 0.5));
+  }
+  return null;
+}
+function qePrev() {
+  const t = qeTarget(), blank = { done: {}, choice: [], fired: {}, doneMode: {} };
+  const keep = cfg;
+  try {
+    cfg = normalize(clone(T.draft));
+    if (t.c) {
+      const st = qSampleState(slotGroup(t.c.slot), t.c.slot) || getState(now());
+      return questCard(customQuest(t.c, slotGroup(t.c.slot), st), false, !t.c.optional, blank, true);
+    }
+    const o = T.draft.quests.base[t.g + "." + t.bk] || {};
+    if (o.on === false && !t.d.fixed) return '<p class="pvn">지금은 꺼져 있어서 학생 화면에 나오지 않아요.</p>';
+    const st = qSampleState(t.g, t.bk === "early" ? "mid" : t.g);
+    const q = st ? buildQuests(st, blank).find(x => x.ok === "b:" + t.bk) : null;
+    if (q) return questCard(q, false, true, blank, true);
+    return '<p class="pvn">이 퀘스트는 조건이 맞는 날에만 나와서, 지금 시간표로는 미리 볼 수 없어요.</p>' +
+      questCard({ id: "pv", icon: esc(o.icon || t.d.icon), title: o.title || t.d.name, desc: nl(o.desc || t.d.desc || "") }, false, true, blank, true);
+  } finally { cfg = keep; }
+}
+// 입력할 때마다 바로 초안에 반영하고, 미리보기와 왼쪽 줄을 새로 그립니다.
+function qeInput() {
+  if (!T || !T.qEdit) return;
+  const t = qeTarget(), D = T.draft;
+  if (t.c) {
+    const c = t.c;
+    c.icon = val("qe-icon"); c.title = val("qe-title"); c.desc = $("qe-desc") ? $("qe-desc").value.trim() : "";
+    c.optional = !!($("qe-opt-1") && $("qe-opt-1").checked);
+    c.days = [1, 2, 3, 4, 5].filter(w => $("qe-d-" + w) && $("qe-d-" + w).checked);
+    c.date = val("qe-date");
+    c.link = { label: val("qe-ll"), url: val("qe-lu") };
+    if ($("qe-once")) c.once = $("qe-once").checked;
+  } else if (t.d && t.d.edit) {
+    const k = t.g + "." + t.bk, o = Object.assign({}, D.quests.base[k] || {});
+    ["icon", "title", "desc"].forEach(f => { const v = $("qe-" + f) ? (f === "desc" ? $("qe-desc").value.trim() : val("qe-" + f)) : ""; if (v) o[f] = v; else delete o[f]; });
+    if (Object.keys(o).length) D.quests.base[k] = o; else delete D.quests.base[k];
+  }
+  const pv = $("qePrev"); if (pv) pv.innerHTML = qePrev();
+  const row = document.querySelector('.qtrow[data-qk="' + T.qEdit + '"]'), x = qRows(D, T.qGroup).find(r => r.key === T.qEdit);
+  if (row && x) row.outerHTML = qRowHtml(x);
+}
+// 끌어서 순서 바꾸기 (교사용 화면은 피씨에서 씁니다)
+function qDrop(targetKey, after) {
+  const D = T.draft, g = T.qGroup;
+  const keys = qRows(D, g).map(x => x.key).filter(k => k !== T.drag);
+  let i = keys.indexOf(targetKey);
+  if (i < 0) return;
+  keys.splice(after ? i + 1 : i, 0, T.drag);
+  D.quests.order[g] = keys;
+}
 function renderTeacher() {
-  const tabs = [["day", "수업 입력"], ["dn", "다했다면?"], ["tt", "기본 시간표"], ["subj", "과목별 준비물"], ["sched", "일과 시간"], ["set", "알림·링크"], ["prev", "미리보기"]];
+  const tabs = [["day", "수업 입력"], ["qst", "퀘스트"], ["dn", "다했다면?"], ["tt", "기본 시간표"], ["subj", "과목별 준비물"], ["sched", "일과 시간"], ["set", "알림·링크"], ["prev", "미리보기"]];
   $("teacherLayer").innerHTML = '<div class="modal"><div class="mhead"><h2>교사용 화면</h2><span class="mnote">' +
     (fbReady ? "저장하면 모든 태블릿에 반영됩니다." : "연동 전 상태입니다. 저장한 내용은 이 기기에만 남습니다.") +
-    "</span>" + (safeUrl(cfg.links.penalty) !== "#" ? '<a class="ghost alink" href="' + esc(safeUrl(cfg.links.penalty)) + '" target="_blank" rel="noopener">📒 바른일기 열기</a>' : "") +
+    "</span>" + (safeUrl(cfg.links.penalty) !== "#" ? '<a class="ghost alink" href="' + esc(safeUrl(cfg.links.penalty)) + '" target="_blank" rel="noopener">바른일기 열기</a>' : "") +
     '<button class="ghost" data-action="closeTeacher">닫기</button></div><div class="tabs">' +
     tabs.map(t => '<button data-action="tab" data-tab="' + t[0] + '" class="' + (T.tab === t[0] ? "on" : "") + '">' + t[1] + "</button>").join("") +
     '</div><div class="tbody" data-tab="' + T.tab + '">' + tabBody() + '</div><div class="mfoot"><span class="err" id="saveMsg"></span><button class="primary" data-action="save">저장하기</button></div></div>';
@@ -1227,6 +1637,7 @@ function validate(c) {
 function prune(c) {
   const lim = dateKey(new Date(Date.now() - 7 * 86400000));
   ["overrides", "daySchedules"].forEach(k => Object.keys(c[k]).forEach(d => { if (d < lim) delete c[k][d]; }));
+  if (c.quests && Array.isArray(c.quests.custom)) c.quests.custom = c.quests.custom.filter(x => !x.date || x.date >= lim);
 }
 function clearSim() { store.keys().forEach(k => { if (k.indexOf("qb-sim-") === 0) store.del(k); }); }
 function startSim(date, minutes) {
@@ -1249,6 +1660,7 @@ const actions = {
     } else if (rec.done[id]) delete rec.done[id];
     else rec.done[id] = true;
     if (rec.done[id]) rec.doneMode[id] = modeKeyOf(st); else delete rec.doneMode[id];
+    if (rec.done[id]) { FX.justDone = id; const n = document.querySelector("#main .quest.now"); FX.prevNow = n ? n.dataset.qid : ""; }
     saveRec(st.key, rec); render();
   },
   chip(el) {
@@ -1274,6 +1686,7 @@ const actions = {
     }, 8000);
   },
   viewMenu() { openViewMenu(); },
+  motionToggle() { const on = !motionOn(); setMotion(on, !SC.on); toast(on ? "움직임 효과를 켰어요." : "움직임 효과를 껐어요."); },
   viewClose() { $("viewLayer").innerHTML = ""; },
   viewSet(el) {
     const v = el.dataset.v;
@@ -1297,7 +1710,7 @@ const actions = {
     const pw = $("pw").value, err = $("pwErr");
     if (pw === SHOWCASE_PASSWORD) { actions.closeTeacher(); scOpen("qr"); return; }
     const enter = () => {
-      T = { draft: clone(cfg), tab: "day", date: defaultEditDate(), schedTarget: "", extraSubj: 0, subjCount: 0 };
+      T = { draft: clone(cfg), tab: "day", date: defaultEditDate(), schedTarget: "", extraSubj: 0, subjCount: 0, qGroup: "morning", qEdit: null, drag: null };
       renderTeacher();
     };
     if (!fbReady) {
@@ -1372,7 +1785,36 @@ const actions = {
   },
   simOff() { simOffset = null; clearSim(); $("alertLayer").innerHTML = ""; refresh(); }
 };
+Object.assign(actions, {
+  qGroup(el) { T.qGroup = el.dataset.g; T.qEdit = null; renderTeacher(); },
+  qEdit(el) { T.qEdit = el.dataset.qk; renderTeacher(); },
+  qClose() { T.qEdit = null; renderTeacher(); },
+  qAdd() {
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5), g = T.qGroup;
+    T.draft.quests.custom.push({ id: id, slot: g, icon: "⭐", title: "", desc: "", optional: false, once: false, on: true, link: { label: "", url: "" }, days: [], date: "" });
+    T.qEdit = "c:" + id; renderTeacher();
+    const el = $("qe-title"); if (el && el.focus) el.focus();
+  },
+  qDel(el) {
+    const k = el.dataset.qk, c = T.draft.quests.custom.find(x => "c:" + x.id === k);
+    if (!c || !window.confirm("'" + (c.title || "이름 없는 퀘스트") + "' 퀘스트를 삭제할까요?")) return;
+    T.draft.quests.custom = T.draft.quests.custom.filter(x => x !== c);
+    ["morning", "break", "dismiss"].forEach(g => { T.draft.quests.order[g] = T.draft.quests.order[g].filter(x => x !== k); });
+    if (T.qEdit === k) T.qEdit = null;
+    renderTeacher();
+  },
+  qIcon(el) { const i = $("qe-icon"); if (i) { i.value = el.dataset.v; qeInput(); } },
+  qDateClear() { const i = $("qe-date"); if (i) { i.value = ""; qeInput(); } },
+  qReset() { const t = qeTarget(), k = t.g + "." + t.bk, o = T.draft.quests.base[k]; if (o) { const on = o.on; T.draft.quests.base[k] = on === false ? { on: false } : {}; } renderTeacher(); }
+});
 const changes = {
+  qOn(el) {
+    const k = el.dataset.qk, D = T.draft;
+    if (k.indexOf("c:") === 0) { const c = D.quests.custom.find(x => "c:" + x.id === k); if (c) c.on = el.checked; }
+    else { const bk = T.qGroup + "." + k.slice(2), o = Object.assign({}, D.quests.base[bk] || {}); if (el.checked) delete o.on; else o.on = false; D.quests.base[bk] = o; }
+    renderTeacher();
+  },
+  qSlot(el) { const t = qeTarget(); if (t.c) { t.c.slot = el.value; T.qGroup = slotGroup(el.value); } renderTeacher(); },
   dayDate(el) { collectTab(); if (el.value) T.date = el.value; renderTeacher(); },
   schedDate(el) { collectTab(); T.schedTarget = el.value || ""; renderTeacher(); }
 };
@@ -1549,7 +1991,7 @@ function scBuild() {
     at: dl >= ms && dl < me - 1.1 ? dl + 1 : tMorn + 0.5, title: "다른 앱을 보고 있어도 알려 줘요", extra: "noti",
     sample: dead || { emo: "🔔", title: "알림이 도착했어요", text: "다른 앱을 보고 있어도 이렇게 알려 줘요." },
     s: "상태창을 보고 있어도 알림이 도착해요. 아래 버튼을 누르고, 8초 안에 다른 탭이나 앱으로 가 보세요.",
-    t: "학생이 상태창·패들렛 등 다른 탭을 보는 중에도, 이 앱이 가려져 있으면 시스템 알림으로 알려 줍니다. 태블릿마다 화면 아래 '🔔 알림 받기'를 한 번만 허용하면 되고, 교사용 > 알림·링크에서 시험 알림을 확인할 수 있어요. 기종에 따라 지원이 달라요(아이패드는 '홈 화면에 추가'해서 연 앱에서만 될 수 있어요).",
+    t: "학생이 상태창·패들렛 등 다른 탭을 보는 중에도, 이 앱이 가려져 있으면 시스템 알림으로 알려 줍니다. 태블릿마다 화면 아래 '알림 받기'를 한 번만 허용하면 되고, 교사용 > 알림·링크에서 시험 알림을 확인할 수 있어요. 기종에 따라 지원이 달라요(아이패드는 '홈 화면에 추가'해서 연 앱에서만 될 수 있어요).",
     mission: { text: "버튼을 누르고 알림이 오는지 지켜보세요.", hit: "scNotiSent" }
   });
   L.push({
@@ -1611,7 +2053,7 @@ function scBuild() {
   L.push({
     at: last.end + 1, title: "오늘의 모험 종료!",
     s: "수고했어요! 태블릿을 보관함에 넣고, 내일 또 만나요.",
-    t: "하루의 흐름은 여기까지입니다. 시작하려면 ① 교사용에서 시간표·준비물 입력 ② 태블릿마다 '🔔 알림 받기' 허용 ③ 기기에 맞게 화면 모드(태블릿·피씨·스마트폰) 고르기. 화면 아래 '📒 바른일기' 버튼으로 바른일기 앱도 바로 열 수 있어요. 이 소개는 실제 학급 기록을 바꾸지 않았습니다."
+    t: "하루의 흐름은 여기까지입니다. 시작하려면 ① 교사용에서 시간표·준비물 입력 ② 태블릿마다 '알림 받기' 허용 ③ 기기에 맞게 화면 모드(태블릿·피씨·스마트폰) 고르기. 화면 아래 '바른일기' 버튼으로 바른일기 앱도 바로 열 수 있어요. 이 소개는 실제 학급 기록을 바꾸지 않았습니다."
   });
   // 실제 하루의 시각 순서대로 보여 줍니다. (시각이 같으면 넣은 순서 그대로)
   return L.sort((a, b) => a.at - b.at);
@@ -1625,8 +2067,8 @@ function scCourseView() {
   const ok = !!SC.day;
   $("scLayer").innerHTML = '<div class="sccard"><div class="sce">🧭</div><h2>퀘스트 보드 둘러보기</h2>' +
     (ok ? "<p>하루가 흘러가는 순서대로 화면이 어떻게 바뀌는지, 직접 눌러 보며 알아봐요. (약 5분)</p><p class=\"scsafe\">우리 반의 실제 기록은 바뀌지 않아요.</p>" +
-      '<div class="sccourse"><button class="sccbtn stu" data-action="scPick" data-v="student"><b>🎒 학생 코스</b><small>쉬운 말로, 눌러 보며 익혀요</small></button>' +
-      '<button class="sccbtn tch" data-action="scPick" data-v="teacher"><b>🍎 선생님 코스</b><small>만든 의도와 설정하는 곳까지 알려 드려요</small></button></div>'
+      '<div class="sccourse"><button class="sccbtn stu" data-action="scPick" data-v="student"><b>학생 코스</b><small>쉬운 말로, 눌러 보며 익혀요</small></button>' +
+      '<button class="sccbtn tch" data-action="scPick" data-v="teacher"><b>선생님 코스</b><small>만든 의도와 설정하는 곳까지 알려 드려요</small></button></div>'
       : '<p class="scsafe">시간표에 수업이 있는 날이 없어서 소개를 시작할 수 없어요. 교사용에서 기본 시간표를 먼저 입력해 주세요.</p>') +
     '<button class="ghost" data-action="scExit">나가기</button></div>';
 }
@@ -1759,6 +2201,7 @@ Object.assign(actions, {
 function init() {
   cfg = normalize(readCache());
   setView(autoView(), false);
+  setMotion(autoMotion(), false);
   cleanupRecords();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r => { swReg = r; }).catch(() => {});
   updateNoti();
@@ -1774,6 +2217,29 @@ function init() {
     const c = e.target.dataset ? e.target.dataset.change : "";
     if (c && changes[c] && T) changes[c](e.target);
   });
+  document.addEventListener("input", e => { if (T && e.target.dataset && e.target.dataset.qe != null) qeInput(); });
+  const qRow = e => (T && e.target.closest) ? e.target.closest(".qtrow") : null;
+  const clearDrop = () => document.querySelectorAll(".qtrow.dropb,.qtrow.dropa,.qtrow.dragging").forEach(x => x.classList.remove("dropb", "dropa", "dragging"));
+  document.addEventListener("dragstart", e => {
+    const r = qRow(e); if (!r) return;
+    T.drag = r.dataset.qk; r.classList.add("dragging");
+    try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", T.drag); } catch (x) {}
+  });
+  document.addEventListener("dragover", e => {
+    const r = qRow(e); if (!r || !T.drag) return;
+    e.preventDefault();
+    const b = r.getBoundingClientRect(), after = e.clientY > b.top + b.height / 2;
+    document.querySelectorAll(".qtrow.dropb,.qtrow.dropa").forEach(x => x.classList.remove("dropb", "dropa"));
+    if (r.dataset.qk !== T.drag) r.classList.add(after ? "dropa" : "dropb");
+  });
+  document.addEventListener("drop", e => {
+    const r = qRow(e); if (!r || !T.drag) return;
+    e.preventDefault();
+    const b = r.getBoundingClientRect();
+    if (r.dataset.qk !== T.drag) qDrop(r.dataset.qk, e.clientY > b.top + b.height / 2);
+    T.drag = null; clearDrop(); renderTeacher();
+  });
+  document.addEventListener("dragend", () => { if (T) T.drag = null; clearDrop(); });
   document.addEventListener("keydown", e => {
     if (e.key === "Enter" && e.target.id === "pw") actions.login();
     if (e.key === "Escape") { setDrawer(false); $("viewLayer").innerHTML = ""; }
