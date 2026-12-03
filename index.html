@@ -37,8 +37,9 @@ button{cursor:pointer}
 .timebar span{position:relative;display:block;text-align:center;font-size:14px;line-height:30px;font-weight:800;color:var(--ink)}
 .sim{background:#ffe27a;color:#3a2c00;padding:8px 16px;font-size:14px;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:center}
 .sim button{border:0;border-radius:8px;padding:4px 12px;background:#3a2c00;color:#fff}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding:20px;max-width:1200px;margin:0 auto}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.wrap{padding:20px;max-width:980px;margin:0 auto}
+body.has-drawer .wrap,body.has-drawer footer{padding-right:68px}
+@media(min-width:1140px){body.has-drawer .wrap,body.has-drawer footer{padding-right:20px}}
 /* 퀘스트 목록 */
 .qhead h1{margin:0;font-size:27px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
 .qhead p{margin:2px 0 12px;color:var(--sub);font-weight:600}
@@ -88,25 +89,47 @@ button{cursor:pointer}
 .info p{margin:0;font-size:20px;font-weight:700;color:var(--ink)}
 .hint{margin-top:16px;color:var(--sub);font-weight:600}
 .ghostw{margin-top:16px;background:#fff;color:var(--sub);border:1px solid #cfd6e8;border-radius:10px;padding:8px 14px}
-/* 옆쪽 정보 */
+/* 선생님 한마디 */
 .panel{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
 .panel h3{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--accent-ink)}
-.tt{list-style:none;margin:0;padding:0}
-.tt li{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:12px}
-.tt .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--sub);text-align:center;font-size:14px;line-height:26px;font-weight:800}
-.tt .s{flex:1;font-weight:700}
-.tt .mv{font-style:normal;font-size:11px;font-weight:800;background:var(--move-soft);color:var(--move);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
-.tt .t{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
-.tt li.past{opacity:.45}
-.tt li.cur{background:var(--accent);color:#fff}
-.tt li.cur .n{background:rgba(255,255,255,.25);color:#fff}
-.tt li.cur .t{color:#fff}
-.tt li.cur .mv{background:rgba(255,255,255,.9)}
-.tt li.nxt{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent-2)}
+/* 시간표 서랍 */
+.dhandle{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;border:0;background:var(--accent);color:#fff;font-weight:800;font-size:16px;line-height:1.3;text-align:center;padding:14px 11px 14px 13px;border-radius:18px 0 0 18px;box-shadow:-3px 4px 0 var(--accent-shadow),-6px 10px 18px rgba(30,36,64,.18)}
+.dhandle .di{display:block;font-size:22px;margin-bottom:4px}
+body.drawer-open .dhandle{visibility:hidden}
+.dback{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(30,36,64,.38);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+body.drawer-open .dback{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,92vw);z-index:41;display:flex;flex-direction:column;background:#f6f8fd;border-radius:26px 0 0 26px;box-shadow:-14px 0 36px rgba(30,36,64,.2);transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
+body.drawer-open .drawer{transform:none;visibility:visible;transition:transform .28s ease}
+.dhead{display:flex;align-items:center;gap:12px;padding:18px 18px 14px 22px;background:#fff;border-radius:26px 0 0 0;border-bottom:4px solid var(--accent-2)}
+.dhead .dt{flex:1}
+.dhead b{display:block;font-size:21px;font-weight:900;letter-spacing:-.3px}
+.dhead span{font-size:13px;color:var(--sub);font-weight:600}
+.dclose{flex:none;width:46px;height:46px;border-radius:14px;border:1.5px solid #cfd6e8;background:#fff;color:var(--sub);font-size:20px;font-weight:800}
+.dbody{flex:1;overflow-y:auto;padding:14px 16px 22px;-webkit-overflow-scrolling:touch}
+.dlist{list-style:none;margin:0;padding:0}
+.dlist li{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.drow{display:flex;align-items:center;gap:10px}
+.drow .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--sub);text-align:center;line-height:30px;font-size:15px;font-weight:800}
+.drow .s{flex:1;min-width:0;font-size:18px;font-weight:800}
+.drow .mv{font-style:normal;font-size:11px;font-weight:800;background:var(--move-soft);color:var(--move);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.drow .now{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--accent);color:#fff}
+.drow .now.nx{background:var(--accent-soft);color:var(--accent-ink)}
+.drow .t{flex:none;font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.goal{margin:8px 0 2px 40px;background:var(--soft);border-radius:12px;padding:8px 12px}
+.goal b{display:block;font-size:12px;font-weight:800;color:var(--accent-ink)}
+.goal p{margin:2px 0 0;font-size:16px;font-weight:600;white-space:pre-wrap;word-break:keep-all}
+.dlist li.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.dlist li.cur .n{background:var(--accent);color:#fff}
+.dlist li.cur .goal{background:var(--accent-soft)}
+.dlist li.past .drow{opacity:.5}
+.dnote{color:var(--muted);font-size:13px;font-weight:600;text-align:center;margin:8px 0 0}
 .panel.notice{background:#fff9e0;border-color:#f1d98a}
 .panel.notice h3{color:#8a5a00}
 .notice p{margin:0;white-space:pre-wrap}
-footer{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 20px;max-width:1200px;margin:0 auto;font-size:13px;color:var(--muted)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 20px 20px;max-width:980px;margin:0 auto;font-size:13px;color:var(--muted)}
+.fbtns{display:flex;gap:8px;align-items:center;flex:none}
+.flink{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none}
+.alink{text-decoration:none;font-size:14px;white-space:nowrap}
 footer button{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-radius:8px;padding:6px 12px;font-size:13px}
 /* 알림 창, 교사용 화면 */
 .layer{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(30,36,64,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -156,8 +179,11 @@ footer button{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-r
 </header>
 <div class="timebar" id="timebar" hidden><i id="timeFill"></i><span id="timeTxt"></span></div>
 <div class="sim" id="simBanner" hidden><span id="simTxt">미리보기 중입니다. 실제 시각이 아닙니다.</span><button data-action="simOff">미리보기 끝내기</button></div>
-<main class="wrap"><section id="main"></section><aside id="side"></aside></main>
-<footer><span id="sync"></span><button data-action="teacher">교사용</button></footer>
+<main class="wrap"><aside id="side"></aside><section id="main"></section></main>
+<footer><span id="sync"></span><span class="fbtns"><a id="penaltyBtn" class="flink" href="#" target="_blank" rel="noopener" hidden>⚖️ 벌칙 관리</a><button data-action="teacher">교사용</button></span></footer>
+<button class="dhandle" id="drawerBtn" data-action="drawer" aria-label="오늘의 시간표 열기" aria-expanded="false" hidden><span class="di">📅</span>시<br>간<br>표</button>
+<div class="dback" data-action="drawerClose"></div>
+<aside class="drawer" id="drawer" aria-label="오늘의 시간표"></aside>
 <div class="layer" id="teacherLayer"></div>
 <div class="layer" id="alertLayer"></div>
 <div id="toast" hidden></div>
@@ -193,7 +219,8 @@ const DEFAULT_CONFIG = {
   links: {
     news: "https://matto12-1.github.io/matto-morning-news/",
     stat: "https://statyou.kr",
-    padlet: "https://padlet.com/0blivion805/4-1-t9v2kbzaamx8ys24"
+    padlet: "https://padlet.com/0blivion805/4-1-t9v2kbzaamx8ys24",
+    penalty: "https://aero-bridge-gamma.vercel.app/"
   },
   schedule: {
     morning: { start: "08:00", end: "09:00" },
@@ -319,7 +346,7 @@ function dayPeriods(d) {
     let subject = o.subject ? o.subject : (base[i - 1] || "");
     if (subject === "없음" || subject === "-") subject = "";
     const materials = o.materials ? o.materials : (cfg.subjects[subject] || "");
-    out.push({ n: i, subject: subject, materials: materials, note: o.note || "", move: isMove(subject) });
+    out.push({ n: i, subject: subject, materials: materials, goal: o.goal || "", note: o.note || "", move: isMove(subject) });
   }
   return out;
 }
@@ -484,7 +511,7 @@ function classView(st) {
   const p = st.cur, nx = st.next;
   return '<div class="hero"><div class="hsub">지금은 수업 시간' + (p.move ? " · 이동수업" : "") + "</div>" +
     '<div class="htitle">' + p.n + "교시 · " + esc(p.subject) + "</div>" +
-    '<div class="infos"><div class="info"><h4>준비물</h4><p>' + esc(p.materials || "교과서, 필기구") + "</p></div>" +
+    '<div class="infos">' + (p.goal ? '<div class="info"><h4>오늘의 학습 목표</h4><p>' + nl(p.goal) + "</p></div>" : "") + '<div class="info"><h4>준비물</h4><p>' + esc(p.materials || "교과서, 필기구") + "</p></div>" +
     (p.note ? '<div class="info"><h4>오늘 배울 내용</h4><p>' + nl(p.note) + "</p></div>" : "") + "</div>" +
     '<a class="btn big" href="' + esc(safeUrl(cfg.links.padlet)) + '" target="_blank" rel="noopener">📌 우리 반 패들렛 열기</a>' +
     '<div class="hint">' + (nx ? "다음 수업: " + nx.n + "교시 " + esc(nx.subject) + (nx.move ? " (이동수업)" : "") : "오늘의 마지막 수업이에요. 끝나면 하교 퀘스트가 열려요.") + "</div></div>";
@@ -502,23 +529,32 @@ function renderMain(st, rec, mode) {
   currentQuests = buildQuests(st, rec);
   return questView(st, rec, currentQuests);
 }
-function renderSide(st, mode) {
-  let h = "";
-  if (st.active.length) {
-    h += '<div class="panel"><h3>오늘의 시간표</h3><ol class="tt">';
-    st.active.forEach(p => {
-      let c = "";
-      if (st.cur && st.cur.n === p.n) c = "cur";
-      else if (p.end <= st.t) c = "past";
-      else if (!st.cur && st.next && st.next.n === p.n && (mode === "morning" || mode === "break")) c = "nxt";
-      const c0 = st.sch.classes[p.n - 1];
-      h += '<li class="' + c + '"><span class="n">' + p.n + '</span><span class="s">' + esc(p.subject) + (p.move ? '<em class="mv">이동</em>' : "") + '</span><span class="t">' + esc(c0.start) + "</span></li>";
-    });
-    h += "</ol></div>";
-  }
+function renderSide(st) {
   const ov = cfg.overrides[st.key];
-  if (ov && ov.notice) h += '<div class="panel notice"><h3>선생님 한마디</h3><p>' + esc(ov.notice) + "</p></div>";
-  return h;
+  return (ov && ov.notice) ? '<div class="panel notice"><h3>선생님 한마디</h3><p>' + esc(ov.notice) + "</p></div>" : "";
+}
+// 오른쪽 시간표 서랍: 오늘 모든 교시의 과목과 학습 목표
+function renderDrawer(st, mode, d) {
+  let goals = 0;
+  let h = '<div class="dhead"><div class="dt"><b>오늘의 시간표</b><span>' + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + "요일</span></div>" +
+    '<button class="dclose" data-action="drawerClose" aria-label="시간표 닫기">✕</button></div><div class="dbody"><ol class="dlist">';
+  st.active.forEach(p => {
+    let c = "", tag = "";
+    if (st.cur && st.cur.n === p.n) { c = "cur"; tag = '<span class="now">지금</span>'; }
+    else if (p.end <= st.t) c = "past";
+    else if (st.next && st.next.n === p.n) tag = '<span class="now nx">다음</span>';
+    const c0 = st.sch.classes[p.n - 1];
+    if (p.goal) goals++;
+    h += '<li class="' + c + '"><div class="drow"><span class="n">' + p.n + '</span><span class="s">' + esc(p.subject) + (p.move ? '<em class="mv">이동</em>' : "") + "</span>" + tag +
+      '<span class="t">' + esc(c0.start) + "~" + esc(c0.end) + "</span></div>" +
+      (p.goal ? '<div class="goal"><b>학습 목표</b><p>' + esc(p.goal) + "</p></div>" : "") + "</li>";
+  });
+  return h + "</ol>" + (goals ? "" : '<p class="dnote">오늘은 아직 학습 목표가 올라오지 않았어요.</p>') + "</div>";
+}
+function setDrawer(open) {
+  document.body.classList.toggle("drawer-open", !!open);
+  const b = $("drawerBtn");
+  if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
 }
 function modeLabel(st, mode) {
   return { off: "쉬는 날", before: "시작 전", morning: "아침활동", "class": st.n + "교시", "break": st.lunch ? "점심시간" : "쉬는 시간", dismiss: "하교 시간", closed: "사용 종료" }[mode];
@@ -531,7 +567,15 @@ function render() {
   $("cls").textContent = cfg.className;
   $("modeBadge").textContent = modeLabel(st, mode);
   $("main").innerHTML = renderMain(st, rec, mode);
-  $("side").innerHTML = renderSide(st, mode);
+  $("side").innerHTML = renderSide(st);
+  const hasDrawer = st.active.length > 0 && mode !== "off" && mode !== "closed";
+  document.body.classList.toggle("has-drawer", hasDrawer);
+  if (!hasDrawer) setDrawer(false);
+  $("drawerBtn").hidden = !hasDrawer;
+  $("drawer").innerHTML = hasDrawer ? renderDrawer(st, mode, d) : "";
+  const pb = $("penaltyBtn"), pu = safeUrl(cfg.links.penalty);
+  pb.hidden = pu === "#";
+  pb.setAttribute("href", pu);
   $("simBanner").hidden = simOffset == null;
   updateClock(d, st);
 }
@@ -694,16 +738,17 @@ function tabBody() {
     const ov = D.overrides[T.date] || { periods: {}, notice: "" };
     let h = '<div class="frow"><label>날짜</label><input class="short" type="date" id="ov-date" data-change="dayDate" value="' + esc(T.date) + '"><span>' + WD[wd] + "요일</span>" +
       '<button class="ghost" data-action="clearDay">이 날짜 입력 지우기</button></div>' +
-      '<p class="help">비워 둔 칸은 기본 시간표와 과목별 기본 준비물이 그대로 나옵니다. 수업이 없어진 교시는 과목 칸에 "없음"이라고 적어 주세요.</p>' +
-      "<table><tr><th></th><th>과목</th><th>준비물</th><th>수업 내용</th></tr>";
+      '<p class="help">비워 둔 칸은 기본 시간표와 과목별 기본 준비물이 그대로 나옵니다. 수업이 없어진 교시는 과목 칸에 "없음"이라고 적어 주세요. 학습 목표는 오른쪽 시간표 서랍과 수업 시간 화면에 보이며, 비워 두면 나오지 않습니다.</p>' +
+      "<table><tr><th></th><th>과목</th><th>준비물</th><th>학습 목표</th><th>수업 내용</th></tr>";
     for (let i = 1; i <= 6; i++) {
       const o = (ov.periods && ov.periods[i]) || {};
       const bs = base[i - 1] || "";
-      h += "<tr><th>" + i + '교시</th><td style="width:18%"><input id="ov-s-' + i + '" value="' + esc(o.subject || "") + '" placeholder="' + esc(bs || "수업 없음") + '"></td>' +
-        '<td style="width:34%"><input id="ov-m-' + i + '" value="' + esc(o.materials || "") + '" placeholder="' + esc(D.subjects[o.subject || bs] || "") + '"></td>' +
+      h += "<tr><th>" + i + '교시</th><td style="width:13%"><input id="ov-s-' + i + '" value="' + esc(o.subject || "") + '" placeholder="' + esc(bs || "수업 없음") + '"></td>' +
+        '<td style="width:23%"><input id="ov-m-' + i + '" value="' + esc(o.materials || "") + '" placeholder="' + esc(D.subjects[o.subject || bs] || "") + '"></td>' +
+        '<td style="width:30%"><textarea rows="2" id="ov-g-' + i + '" placeholder="오늘의 학습 목표">' + esc(o.goal || "") + "</textarea></td>" +
         '<td><textarea rows="2" id="ov-n-' + i + '" placeholder="학생에게 보여 줄 수업 내용">' + esc(o.note || "") + "</textarea></td></tr>";
     }
-    h += '</table><div style="margin-top:10px"><b>선생님 한마디</b> <span class="help">(그날 하루 종일 화면 옆에 보입니다)</span><textarea rows="2" id="ov-notice">' + esc(ov.notice || "") + "</textarea></div>";
+    h += '</table><div style="margin-top:10px"><b>선생님 한마디</b> <span class="help">(그날 하루 종일 화면 위쪽에 보입니다)</span><textarea rows="2" id="ov-notice">' + esc(ov.notice || "") + "</textarea></div>";
     return h;
   }
   if (T.tab === "tt") {
@@ -734,6 +779,7 @@ function tabBody() {
       '<div class="frow"><label>패들렛 주소</label><input id="st-padlet" value="' + esc(D.links.padlet) + '"></div>' +
       '<div class="frow"><label>아침 신문 주소</label><input id="st-news" value="' + esc(D.links.news) + '"></div>' +
       '<div class="frow"><label>상태창 주소</label><input id="st-stat" value="' + esc(D.links.stat) + '"></div>' +
+      '<div class="frow"><label>벌칙 관리 앱 주소</label><input id="st-penalty" value="' + esc(D.links.penalty || "") + '" placeholder="비워 두면 바로가기 버튼이 사라집니다"></div>' +
       '<div class="frow"><label>상태창 마감 시각</label><input class="short" type="time" id="st-dl" value="' + esc(D.statusDeadline) + '"><label style="min-width:0">미리 알림(분 전, 0이면 끔)</label><input class="short" type="number" min="0" max="30" id="st-warn" value="' + esc(D.statusWarnMin) + '"></div>' +
       '<div class="frow"><label>이동수업 과목</label><input id="st-move" value="' + esc(D.moveSubjects.join(", ")) + '"><label style="min-width:0">수업 전 알림(분 전, 0이면 끔)</label><input class="short" type="number" min="0" max="20" id="st-mwarn" value="' + esc(D.moveWarnMin) + '"></div>' +
       '<p class="help">이동수업 과목은 쉼표로 구분하며, 시간표에 적은 과목 이름과 같아야 합니다. 수업 시작 전에 "준비물을 챙겨서 줄을 서요" 알림이 뜹니다.</p>' +
@@ -750,7 +796,8 @@ function renderTeacher() {
   const tabs = [["day", "수업 입력"], ["tt", "기본 시간표"], ["subj", "과목별 준비물"], ["sched", "일과 시간"], ["set", "알림·링크"], ["prev", "미리보기"]];
   $("teacherLayer").innerHTML = '<div class="modal"><div class="mhead"><h2>교사용 화면</h2><span class="mnote">' +
     (fbReady ? "저장하면 모든 태블릿에 반영됩니다." : "연동 전 상태입니다. 저장한 내용은 이 기기에만 남습니다.") +
-    '</span><button class="ghost" data-action="closeTeacher">닫기</button></div><div class="tabs">' +
+    "</span>" + (safeUrl(cfg.links.penalty) !== "#" ? '<a class="ghost alink" href="' + esc(safeUrl(cfg.links.penalty)) + '" target="_blank" rel="noopener">⚖️ 벌칙 관리 앱 열기</a>' : "") +
+    '<button class="ghost" data-action="closeTeacher">닫기</button></div><div class="tabs">' +
     tabs.map(t => '<button data-action="tab" data-tab="' + t[0] + '" class="' + (T.tab === t[0] ? "on" : "") + '">' + t[1] + "</button>").join("") +
     '</div><div class="tbody">' + tabBody() + '</div><div class="mfoot"><span class="err" id="saveMsg"></span><button class="primary" data-action="save">저장하기</button></div></div>';
 }
@@ -761,8 +808,8 @@ function collectTab() {
     if (!$("ov-s-1")) return;
     const periods = {};
     for (let i = 1; i <= 6; i++) {
-      const s = val("ov-s-" + i), m = val("ov-m-" + i), n = val("ov-n-" + i);
-      if (s || m || n) periods[i] = { subject: s, materials: m, note: n };
+      const s = val("ov-s-" + i), m = val("ov-m-" + i), g = val("ov-g-" + i), n = val("ov-n-" + i);
+      if (s || m || g || n) periods[i] = { subject: s, materials: m, goal: g, note: n };
     }
     const notice = val("ov-notice");
     if (Object.keys(periods).length || notice) D.overrides[T.date] = { periods: periods, notice: notice };
@@ -790,7 +837,7 @@ function collectTab() {
   } else if (T.tab === "set") {
     if (!$("st-name")) return;
     D.className = val("st-name") || "우리 반";
-    D.links = { padlet: val("st-padlet"), news: val("st-news"), stat: val("st-stat") };
+    D.links = { padlet: val("st-padlet"), news: val("st-news"), stat: val("st-stat"), penalty: val("st-penalty") };
     D.statusDeadline = val("st-dl") || D.statusDeadline;
     D.statusWarnMin = Math.max(0, Number(val("st-warn")) || 0);
     D.moveSubjects = val("st-move").split(/[,\n]/).map(s => s.trim()).filter(Boolean);
@@ -854,6 +901,8 @@ const actions = {
     saveRec(st.key, rec); render();
   },
   closeAlert() { $("alertLayer").innerHTML = ""; },
+  drawer() { setDrawer(!document.body.classList.contains("drawer-open")); },
+  drawerClose() { setDrawer(false); },
   teacher() { openLogin(); },
   login() {
     const pw = $("pw").value, err = $("pwErr");
@@ -953,7 +1002,10 @@ function init() {
     const c = e.target.dataset ? e.target.dataset.change : "";
     if (c && changes[c] && T) changes[c](e.target);
   });
-  document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "pw") actions.login(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.id === "pw") actions.login();
+    if (e.key === "Escape") setDrawer(false);
+  });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
   initFirebase();
   tick();
