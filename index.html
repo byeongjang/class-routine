@@ -800,7 +800,7 @@ const BASE_DEF = {
     { k: "main", icon: "📰", name: "아침 신문 읽기 / 동시필사", edit: "", note: "요일에 따라 자동으로 바뀌어요. 월·목은 신문, 화·금은 동시필사, 수요일은 나오지 않아요." },
     { k: "stat", icon: "📊", name: "상태창 관리하기", desc: "끝낸 활동을 상태창에 체크해요.", edit: "all", note: "설명 뒤에 상태창 마감 시각이 자동으로 붙어요." },
     { k: "carry", icon: "🔁", name: "지난번에 덜 한 활동 보충하기", edit: "", note: "지난 수업일에 신문·동시필사를 못 끝낸 경우에만 나와요." },
-    { k: "choice", icon: "⭐", name: "선택활동 하기", desc: "하고 싶은 활동을 골라서 해 봐요.", edit: "all", note: "고를 수 있는 활동 목록은 '알림·링크' 탭의 선택활동 목록에서 바꿔요." }
+    { k: "choice", icon: "⭐", name: "선택활동 하기", desc: "하고 싶은 활동을 골라서 해 봐요.", edit: "all", note: "학생이 고를 수 있는 활동 목록도 여기서 함께 고쳐요." }
   ],
   break: [
     { k: "early", icon: "⏰", name: "5분 일찍 들어왔나요?", edit: "", note: "중간놀이·점심시간에만 나와요. 몇 분 일찍인지는 '알림·링크' 탭에서 정해요." },
@@ -1386,8 +1386,7 @@ function tabBody() {
       '<p class="help">중간놀이(쉬는 시간이 위 길이 이상일 때)와 점심시간이 시작될 때 "사이좋게, 안전하게 놀고 일찍 들어와요" 알림이 뜨고, 그 쉬는 시간 퀘스트에 "5분 일찍 들어왔나요?" 확인 항목이 생깁니다.</p>' +
       '<div class="frow"><label>시스템 알림 확인</label><button class="ghost" data-action="notiTest">8초 뒤 시험 알림 받기</button><span class="help" style="margin:0">' + esc(notiStateText()) + "</span></div>" +
       '<p class="help">시스템 알림은 학생이 다른 탭(상태창 등)을 보고 있을 때 알려 주는 기능입니다. 태블릿마다 아래 \'알림 받기\'를 한 번 허용하고, 이 버튼으로 확인해 보세요.</p>' +
-      '<div><b>선택활동 목록</b> <span class="help">(한 줄에 하나씩)</span><textarea rows="6" id="st-choices">' + esc(D.choices.join("\n")) + "</textarea></div>" +
-      '<div style="margin-top:10px"><b>추가 시간 알림</b> <span class="help">(한 줄에 하나씩, 예: 12:15 양치를 마무리해요)</span><textarea rows="3" id="st-alarms">' + esc(D.alarms.map(a => a.time + " " + a.text).join("\n")) + "</textarea></div>";
+      '<div><b>추가 시간 알림</b> <span class="help">(한 줄에 하나씩, 예: 12:15 양치를 마무리해요)</span><textarea rows="3" id="st-alarms">' + esc(D.alarms.map(a => a.time + " " + a.text).join("\n")) + "</textarea></div>";
   }
   if (T.tab === "qst") return questTab();
   if (T.tab === "dn") {
@@ -1476,6 +1475,7 @@ function qeHtml() {
       h += qField("아이콘", '<input id="qe-icon" data-qe maxlength="8" style="width:90px" value="' + esc(o.icon || "") + '" placeholder="' + esc(d.icon) + '"><div class="qicons">' + Q_ICONS.map(i => '<button data-action="qIcon" data-v="' + i + '">' + i + "</button>").join("") + "</div>") +
         qField("이름", '<input id="qe-title" data-qe value="' + esc(o.title || "") + '" placeholder="' + esc(d.name) + '">');
       if (d.edit === "all") h += qField("설명", '<textarea id="qe-desc" data-qe rows="2" placeholder="' + esc(d.desc || "") + '">' + esc(o.desc || "") + "</textarea>");
+      if (t.g === "morning" && t.bk === "choice") h += qField("고를 수 있는 활동", '<textarea id="qe-choices" data-qe rows="6" placeholder="한 줄에 하나씩">' + esc(T.draft.choices.join("\n")) + '</textarea><p class="help">한 줄에 하나씩 적어요. 수요일에는 \'아침 신문 읽기\', \'동시필사\'가 맨 앞에 자동으로 더해져요.</p>');
       h += '<p class="help">비워 둔 칸은 회색 글씨의 기본 문구가 그대로 나와요.</p><button class="ghost" data-action="qReset">기본 문구로 되돌리기</button>';
     } else h += '<p class="help">이 퀘스트는 시간표·요일에 맞춰 내용이 자동으로 만들어져서, 켜고 끄기와 순서만 바꿀 수 있어요.</p>';
   }
@@ -1539,6 +1539,7 @@ function qeInput() {
     const k = t.g + "." + t.bk, o = Object.assign({}, D.quests.base[k] || {});
     ["icon", "title", "desc"].forEach(f => { const v = $("qe-" + f) ? (f === "desc" ? $("qe-desc").value.trim() : val("qe-" + f)) : ""; if (v) o[f] = v; else delete o[f]; });
     if (Object.keys(o).length) D.quests.base[k] = o; else delete D.quests.base[k];
+    if ($("qe-choices")) D.choices = $("qe-choices").value.split("\n").map(x => x.trim()).filter(Boolean);
   }
   const pv = $("qePrev"); if (pv) pv.innerHTML = qePrev();
   const row = document.querySelector('.qtrow[data-qk="' + T.qEdit + '"]'), x = qRows(D, T.qGroup).find(r => r.key === T.qEdit);
@@ -1613,7 +1614,6 @@ function collectTab() {
     D.moveWarnMin = Math.max(0, Number(val("st-mwarn")) || 0);
     D.playEarlyMin = Math.max(0, Number(val("st-early")) || 0);
     D.playMinBreak = Math.max(5, Number(val("st-playlen")) || 15);
-    D.choices = val("st-choices").split("\n").map(s => s.trim()).filter(Boolean);
     D.alarms = val("st-alarms").split("\n").map(s => {
       const m = s.trim().match(/^(\d{1,2}):(\d{2})\s+(.+)$/);
       return m ? { time: pad(Number(m[1])) + ":" + m[2], text: m[3] } : null;
