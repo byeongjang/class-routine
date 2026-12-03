@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 반 퀘스트 보드</title>
+<style>
+:root{--bg:#14172e;--panel:#20244a;--line:#343a6e;--card:#fffdf6;--ink:#1f2247;--muted:#6d7196;--gold:#ffc940;--accent:#ff9f43;--ok:#27b36a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:#fff;-webkit-tap-highlight-color:transparent;font-size:17px;line-height:1.45}
+body[data-mode=break]{--accent:#2fc27a}
+body[data-mode=class]{--accent:#5b9bff}
+body[data-mode=dismiss]{--accent:#b57bff}
+body[data-mode=closed],body[data-mode=off],body[data-mode=before]{--accent:#8d93c7}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:16px;padding:14px 20px;background:var(--panel);border-bottom:3px solid var(--accent)}
+.brand .cls{font-size:13px;color:#b9bde6}
+.brand .ttl{font-size:20px;font-weight:800;color:var(--gold)}
+.mode{flex:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{background:var(--accent);color:#14172e;font-weight:800;font-size:20px;padding:6px 16px;border-radius:999px}
+.clock{text-align:right}
+.clock b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:#b9bde6}
+.timebar{position:relative;height:28px;background:#0e1022}
+.timebar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);opacity:.55;transition:width 1s linear}
+.timebar span{position:relative;display:block;text-align:center;font-size:14px;line-height:28px;font-weight:700}
+.sim{background:#ffdf6b;color:#3a2c00;padding:8px 16px;font-size:14px;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:center}
+.sim button{border:0;border-radius:8px;padding:4px 12px;background:#3a2c00;color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding:18px 20px;max-width:1200px;margin:0 auto}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.qhead h1{margin:0;font-size:26px}
+.qhead p{margin:4px 0 12px;color:#c9cdf0}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.progbar{flex:1;height:18px;background:#0e1022;border-radius:999px;overflow:hidden;border:2px solid var(--line)}
+.progbar i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .4s}
+.prog b{font-size:15px;white-space:nowrap}
+.allclear{background:var(--gold);color:#3a2c00;font-weight:800;border-radius:14px;padding:12px 16px;margin-bottom:14px;text-align:center}
+.quest{display:flex;gap:14px;align-items:flex-start;background:var(--card);color:var(--ink);border-radius:18px;padding:16px;margin-bottom:12px;border:3px solid transparent}
+.quest.now{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+.quest.done{opacity:.62}
+.quest.done .qtitle{text-decoration:line-through}
+.qicon{font-size:34px;line-height:1;width:46px;text-align:center;padding-top:4px}
+.qbody{flex:1;min-width:0}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:4px;background:#e6e8f7;color:#4a4f80}
+.tag.now{background:var(--accent);color:#14172e}
+.tag.ok{background:var(--ok);color:#fff}
+.qtitle{font-size:21px;font-weight:800}
+.qdesc{color:#4d5180;margin-top:2px;font-size:16px}
+.qdesc b{color:#c0392b}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:2px solid #c9cdea;background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn{display:inline-block;margin-top:10px;margin-right:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px;border:0}
+.btn.big{font-size:20px;padding:16px 26px;background:var(--accent);color:#14172e}
+.qcheck{flex:none;width:62px;height:62px;border-radius:16px;border:3px solid #c9cdea;background:#fff;font-size:30px;color:transparent}
+.quest.done .qcheck{background:var(--ok);border-color:var(--ok);color:#fff}
+.hero{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:28px;text-align:center}
+.hero .emo{font-size:60px}
+.hsub{color:#c9cdf0;font-weight:700}
+.htitle{font-size:40px;font-weight:900;margin:6px 0 16px;color:var(--gold)}
+.hero p{color:#d9dcf7;margin:6px 0}
+.infos{display:grid;gap:12px;text-align:left;margin-bottom:8px}
+.info{background:var(--card);color:var(--ink);border-radius:16px;padding:14px 18px}
+.info h4{margin:0 0 4px;font-size:14px;color:var(--muted)}
+.info p{margin:0;font-size:20px;font-weight:700;color:var(--ink)}
+.hint{margin-top:16px;color:#c9cdf0}
+.ghostw{margin-top:16px;background:transparent;color:#c9cdf0;border:1px solid #6a70a8;border-radius:10px;padding:8px 14px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.panel h3{margin:0 0 8px;font-size:16px;color:var(--gold)}
+.tt{list-style:none;margin:0;padding:0}
+.tt li{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:10px}
+.tt .n{width:26px;height:26px;border-radius:50%;background:#0e1022;text-align:center;font-size:14px;line-height:26px;font-weight:800}
+.tt .s{flex:1;font-weight:700}
+.tt .t{font-size:13px;color:#b9bde6;font-variant-numeric:tabular-nums}
+.tt li.past{opacity:.45}
+.tt li.cur{background:var(--accent);color:#14172e}
+.tt li.cur .t{color:#14172e}
+.tt li.nxt{outline:2px dashed var(--accent)}
+.notice p{margin:0;white-space:pre-wrap}
+footer{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 20px;max-width:1200px;margin:0 auto;font-size:13px;color:#8d93c7}
+footer button{background:transparent;border:1px solid #4a5090;color:#8d93c7;border-radius:8px;padding:6px 12px;font-size:13px}
+.layer{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(8,10,24,.75);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.layer:empty{display:none}
+#alertLayer{z-index:60}
+.alertbox{background:var(--gold);color:#3a2c00;border-radius:22px;padding:30px;width:min(520px,100%);text-align:center}
+.alertbox .emo{font-size:56px}
+.alertbox h2{margin:6px 0;font-size:28px}
+.alertbox p{font-size:19px;margin:6px 0 18px}
+.alertbox button{border:0;border-radius:12px;background:#3a2c00;color:#fff;font-weight:800;font-size:20px;padding:12px 34px}
+.modal{background:#fff;color:#1f2247;border-radius:16px;width:min(1000px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;font-size:15px}
+.modal.small{width:min(420px,100%);padding:22px;display:block}
+.modal h2{margin:0;font-size:20px}
+.mhead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #e1e3f0}
+.mhead .mnote{flex:1;color:#6d7196;font-size:13px}
+.tabs{display:flex;gap:4px;padding:8px 14px 0;border-bottom:1px solid #e1e3f0;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:10px 14px;font-weight:700;color:#6d7196;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:#1f2247;border-bottom-color:#4c6fff}
+.tbody{padding:16px 18px;overflow:auto;flex:1}
+.mfoot{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #e1e3f0}
+.modal input,.modal textarea{border:1px solid #c5c9e0;border-radius:8px;padding:7px 9px;width:100%;background:#fff;color:#1f2247}
+.modal table{border-collapse:collapse;width:100%}
+.modal th,.modal td{padding:4px;text-align:left;vertical-align:top;font-size:14px}
+.modal th{white-space:nowrap;color:#4d5180;padding-top:10px}
+.help{color:#6d7196;font-size:13px;margin:6px 0 12px}
+.frow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.frow label{font-weight:700;min-width:120px}
+.frow input{width:auto;flex:1;min-width:140px}
+.frow input.short{flex:none;width:150px;min-width:0}
+.primary{background:#4c6fff;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:800}
+.ghost{background:#fff;color:#4d5180;border:1px solid #c5c9e0;border-radius:10px;padding:8px 14px}
+.err{color:#d63031;font-size:14px;min-height:20px;margin:6px 0}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#1f2247;font-weight:700;border-radius:12px;padding:10px 18px;z-index:70;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+</style>
+</head>
+<body data-mode="before">
+<header class="top">
+  <div class="brand"><div class="cls" id="cls">우리 반</div><div class="ttl">퀘스트 보드</div></div>
+  <div class="mode"><span class="badge" id="modeBadge">준비 중</span></div>
+  <div class="clock"><b id="clock">--:--</b><span id="dateTxt"></span></div>
+</header>
+<div class="timebar" id="timebar" hidden><i id="timeFill"></i><span id="timeTxt"></span></div>
+<div class="sim" id="simBanner" hidden><span id="simTxt">미리보기 중입니다. 실제 시각이 아닙니다.</span><button data-action="simOff">미리보기 끝내기</button></div>
+<main class="wrap"><section id="main"></section><aside id="side"></aside></main>
+<footer><span id="sync"></span><button data-action="teacher">교사용</button></footer>
+<div class="layer" id="teacherLayer"></div>
+<div class="layer" id="alertLayer"></div>
+<div id="toast" hidden></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   1. 선생님이 직접 고치는 부분
+   ===================================================================== */
+// Firebase 콘솔 > 프로젝트 설정 > 내 앱 > firebaseConfig 값을 그대로 붙여 넣습니다.
+// 비워 두면 '연동 전 상태'로 동작하며, 교사 입력 내용이 그 기기에만 저장됩니다.
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB5xxg9JQNnbKXrznaIMY6vNzRmJGlmXjg",
+  authDomain: "class41.firebaseapp.com",
+  projectId: "class41",
+  storageBucket: "class41.firebasestorage.app",
+  messagingSenderId: "593865925577",
+  appId: "1:593865925577:web:41695a8ef31c9740fd7e18"
+};
+// Firebase Authentication에 추가할 교사 계정의 이메일(실제 메일이 아니어도 됩니다).
+const TEACHER_EMAIL = "0blivion805@gmail.com";
+// 연동 전 상태에서만 쓰는 임시 비밀번호입니다. 연동 후에는 Firebase 계정 비밀번호를 씁니다.
+const LOCAL_PASSWORD = "1234";
+
+/* =====================================================================
+   2. 기본값 (교사용 화면에서 모두 바꿀 수 있습니다)
+   ===================================================================== */
+const DEFAULT_CONFIG = {
+  className: "우리 반",
+  links: {
+    news: "https://matto12-1.github.io/matto-morning-news/",
+    stat: "https://statyou.kr",
+    padlet: "https://padlet.com/0blivion805/4-1-t9v2kbzaamx8ys24"
+  },
+  schedule: {
+    morning: { start: "08:00", end: "09:00" },
+    classes: [
+      { start: "09:00", end: "09:40" },
+      { start: "09:50", end: "10:30" },
+      { start: "10:50", end: "11:30" },
+      { start: "12:20", end: "13:00" },
+      { start: "13:10", end: "13:50" },
+      { start: "14:00", end: "14:40" }
+    ],
+    lunch: { start: "11:30", end: "12:20" },
+    dismissMinutes: 20
+  },
+  daySchedules: {},
+  timetable: {
+    "1": ["체육", "국어", "수학", "사회", "음악", ""],
+    "2": ["영어", "국어", "체육", "과학", "수학", ""],
+    "3": ["국어", "국어", "영어", "수학", "사회", ""],
+    "4": ["국어", "체육", "과학", "사회", "미술", "미술"],
+    "5": ["국어", "도덕", "과학", "수학", "음악", ""]
+  },
+  subjects: {
+    "국어": "국어 교과서, 필기구",
+    "수학": "수학 교과서, 수학 익힘책, 필기구",
+    "사회": "사회 교과서, 필기구",
+    "과학": "과학 교과서, 실험 관찰, 필기구",
+    "영어": "영어 교과서, 필기구",
+    "도덕": "도덕 교과서, 필기구",
+    "음악": "음악 교과서, 필기구",
+    "미술": "미술 교과서, 미술 준비물",
+    "체육": "물통, 편한 옷차림"
+  },
+  overrides: {},
+  choices: ["익힘책", "글씨쓰기", "독서", "주간 학습지", "똑수탐", "어제 덜 한 활동"],
+  statusDeadline: "08:50",
+  statusWarnMin: 5,
+  alarms: []
+};
+
+/* =====================================================================
+   3. 도구 함수
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const dateKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const parseDate = s => { const a = String(s).split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+const toMin = s => { const a = String(s).split(":").map(Number); return a[0] * 60 + (a[1] || 0); };
+const isTime = s => /^\d{2}:\d{2}$/.test(String(s || ""));
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nl = s => esc(s).replace(/\n/g, "<br>");
+const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? String(u) : "#";
+const WD = "일월화수목금토";
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  keys() { try { return Object.keys(localStorage); } catch (e) { return []; } }
+};
+
+let cfg = clone(DEFAULT_CONFIG);
+let simOffset = null;          // 미리보기용 시간 차이(ms)
+let lastKey = "";
+let currentQuests = [];
+let fbReady = false, db = null, auth = null;
+let T = null;                  // 교사용 화면 상태
+
+const now = () => new Date(Date.now() + (simOffset || 0));
+const recPrefix = () => simOffset == null ? "qb-rec-" : "qb-sim-";
+
+function normalize(c) {
+  const d = clone(DEFAULT_CONFIG);
+  if (!c || typeof c !== "object") return d;
+  const out = Object.assign(d, c);
+  out.links = Object.assign({}, DEFAULT_CONFIG.links, c.links || {});
+  out.schedule = Object.assign(clone(DEFAULT_CONFIG.schedule), c.schedule || {});
+  ["daySchedules", "overrides", "subjects", "timetable"].forEach(k => {
+    if (!out[k] || typeof out[k] !== "object") out[k] = clone(DEFAULT_CONFIG[k]);
+  });
+  if (!Array.isArray(out.choices)) out.choices = clone(DEFAULT_CONFIG.choices);
+  if (!Array.isArray(out.alarms)) out.alarms = [];
+  if (!isTime(out.statusDeadline)) out.statusDeadline = DEFAULT_CONFIG.statusDeadline;
+  out.statusWarnMin = Number(out.statusWarnMin) || 0;
+  return out;
+}
+function readCache() { try { return JSON.parse(store.get("qb-config-cache")); } catch (e) { return null; } }
+
+function loadRec(key) {
+  let r = null;
+  try { r = JSON.parse(store.get(recPrefix() + key)); } catch (e) {}
+  if (!r || typeof r !== "object") r = {};
+  if (!r.done) r.done = {};
+  if (!Array.isArray(r.choice)) r.choice = [];
+  if (!r.fired) r.fired = {};
+  return r;
+}
+function saveRec(key, rec) { store.set(recPrefix() + key, JSON.stringify(rec)); }
+function cleanupRecords() {
+  const lim = "qb-rec-" + dateKey(new Date(Date.now() - 14 * 86400000));
+  store.keys().forEach(k => {
+    if (k.indexOf("qb-sim-") === 0) store.del(k);
+    else if (k.indexOf("qb-rec-") === 0 && k < lim) store.del(k);
+  });
+}
+
+/* =====================================================================
+   4. 지금이 어떤 시간인지 계산
+   ===================================================================== */
+function dayPeriods(d) {
+  const key = dateKey(d), wd = d.getDay();
+  const base = (wd >= 1 && wd <= 5) ? (cfg.timetable[wd] || []) : [];
+  const ov = (cfg.overrides[key] && cfg.overrides[key].periods) || {};
+  const out = [];
+  for (let i = 1; i <= 6; i++) {
+    const o = ov[i] || {};
+    let subject = o.subject ? o.subject : (base[i - 1] || "");
+    if (subject === "없음" || subject === "-") subject = "";
+    const materials = o.materials ? o.materials : (cfg.subjects[subject] || "");
+    out.push({ n: i, subject: subject, materials: materials, note: o.note || "" });
+  }
+  return out;
+}
+
+function getState(d) {
+  const key = dateKey(d);
+  const sch = cfg.daySchedules[key] || cfg.schedule;
+  const periods = dayPeriods(d).map(p => {
+    const c = sch.classes[p.n - 1];
+    p.start = c ? toMin(c.start) : null;
+    p.end = c ? toMin(c.end) : null;
+    return p;
+  });
+  const active = periods.filter(p => p.subject && p.start != null);
+  const t = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+  const st = { key: key, wd: d.getDay(), periods: periods, active: active, sch: sch, t: t, mode: "off", n: 0, cur: null, next: null, lunch: false, start: null, end: null };
+  if (!active.length) return st;
+  const ms = toMin(sch.morning.start), me = toMin(sch.morning.end);
+  const last = active[active.length - 1];
+  st.next = active.find(p => p.start > t) || null;
+  if (t < ms) { st.mode = "before"; return st; }
+  if (t < me) { st.mode = "morning"; st.start = ms; st.end = me; return st; }
+  if (t >= last.end) {
+    const de = last.end + (Number(sch.dismissMinutes) || 0);
+    if (t < de) { st.mode = "dismiss"; st.start = last.end; st.end = de; }
+    else st.mode = "closed";
+    return st;
+  }
+  const cur = active.find(p => t >= p.start && t < p.end);
+  if (cur) { st.mode = "class"; st.cur = cur; st.n = cur.n; st.start = cur.start; st.end = cur.end; return st; }
+  st.mode = "break";
+  const ends = active.filter(p => p.end <= t).map(p => p.end);
+  st.start = ends.length ? Math.max.apply(null, ends) : me;
+  st.end = st.next ? st.next.start : last.end;
+  const ls = toMin(sch.lunch.start), le = toMin(sch.lunch.end);
+  if (t >= ls && t < le) { st.lunch = true; st.start = ls; st.end = le; }
+  return st;
+}
+const stateKey = st => [st.key, st.mode, st.n, st.lunch, st.next ? st.next.n : 0].join("|");
+const mainTypeOf = wd => (wd === 1 || wd === 4) ? "news" : (wd === 2 || wd === 5) ? "poem" : null;
+const mainLabel = t => t === "news" ? "아침 신문 읽기" : "동시필사";
+
+// 가장 최근 기록에서 신문 읽기/동시필사를 못 끝냈으면 그 종류를 돌려줍니다.
+function carryOver(todayKey) {
+  const d = parseDate(todayKey);
+  for (let i = 1; i <= 7; i++) {
+    const p = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
+    const raw = store.get(recPrefix() + dateKey(p));
+    if (!raw) continue;
+    let r = null;
+    try { r = JSON.parse(raw); } catch (e) { return null; }
+    const t = mainTypeOf(p.getDay());
+    return (t && !(r && r.done && r.done.main)) ? t : null;
+  }
+  return null;
+}
+
+/* =====================================================================
+   5. 퀘스트 만들기
+   ===================================================================== */
+function mainQuest(type, supplement) {
+  if (type === "news") return {
+    id: "main", icon: "📰", title: supplement ? "아침 신문 읽기 마저 하기" : "아침 신문 읽기",
+    desc: "오늘의 신문을 읽고 활동을 끝내요.",
+    links: [{ url: cfg.links.news, label: "신문 읽으러 가기" }]
+  };
+  return {
+    id: "main", icon: "✍️", title: supplement ? "동시필사 마저 하기" : "동시필사 하기",
+    desc: "활동지에 동시를 따라 쓰고, 모둠 이끔이에게 검사를 받아요."
+  };
+}
+function prepDesc(p) {
+  let s = "준비물: " + esc(p.materials || "교과서, 필기구");
+  if (p.note) s += "<br>오늘 배울 내용: " + nl(p.note);
+  return s;
+}
+function buildQuests(st, rec) {
+  const q = [];
+  const type = mainTypeOf(st.wd);
+  const carry = carryOver(st.key);
+  const statLink = [{ url: cfg.links.stat, label: "상태창 열기" }];
+  const carryQuest = carry ? {
+    id: "carry", icon: "🔁", optional: true,
+    title: "지난번에 덜 한 " + mainLabel(carry) + " 보충하기",
+    desc: "지난 시간에 끝내지 못한 활동이 남아 있어요.",
+    links: carry === "news" ? [{ url: cfg.links.news, label: "신문 읽으러 가기" }] : null
+  } : null;
+
+  if (st.mode === "morning") {
+    const p = st.active[0];
+    q.push({ id: "prep-m", icon: "🎒", title: "필기구와 교과서 준비하기", desc: p.n + "교시 " + esc(p.subject) + " · " + prepDesc(p) });
+    if (type) q.push(mainQuest(type, false));
+    q.push({ id: "stat-m", icon: "📊", title: "상태창 관리하기", desc: "끝낸 활동을 상태창에 체크해요. <span id=\"dlTxt\"></span>", links: statLink });
+    if (carryQuest) q.push(carryQuest);
+    const chips = (type ? [] : ["아침 신문 읽기", "동시필사"]).concat(cfg.choices);
+    q.push({
+      id: "choice", icon: "⭐", optional: true, title: "선택활동 하기", chips: chips,
+      desc: type ? "하고 싶은 활동을 골라서 해 봐요." : "수요일은 꼭 해야 하는 활동이 없어요. 신문 읽기, 동시필사, 주간 학습지 중에서 골라도 좋아요.",
+      links: type ? null : [{ url: cfg.links.news, label: "신문 읽으러 가기" }]
+    });
+  } else if (st.mode === "break") {
+    const nx = st.next;
+    if (nx) q.push({ id: "prep-" + nx.n, icon: "🎒", title: nx.n + "교시 " + nx.subject + " 준비하기", desc: prepDesc(nx), rawTitle: true });
+    if (type) {
+      const m = mainQuest(type, true);
+      if (rec.done.main) m.desc = "아침에 이미 끝냈어요. 잘했어요!";
+      q.push(m);
+    }
+    if (carryQuest) q.push(carryQuest);
+    q.push({ id: "stat-b" + (nx ? nx.n : 0), icon: "📊", optional: true, title: "상태창 관리하기", desc: "끝낸 활동이 있으면 상태창에 체크해요.", links: statLink });
+  } else if (st.mode === "dismiss") {
+    q.push({ id: "clean", icon: "🧹", title: "내 자리 주변 청소하기", desc: "책상 위, 서랍, 의자 아래를 살펴봐요." });
+    q.push({ id: "role", icon: "🙋", title: "1인 1역 하기", desc: "내 역할은 상태창에서 확인할 수 있어요." });
+    q.push({ id: "stat-d", icon: "📊", title: "상태창 정리하기", desc: "1인 1역 완료 체크까지 끝내요.", links: statLink });
+    q.push({ id: "tablet", icon: "🔌", title: "태블릿 보관하기", desc: "이 퀘스트를 완료하면 오늘의 모험이 끝나요. 태블릿을 보관함에 넣어 주세요." });
+  }
+  return q;
+}
+
+/* =====================================================================
+   6. 화면 그리기
+   ===================================================================== */
+function hero(emo, title, lines, extra) {
+  return '<div class="hero"><div class="emo">' + emo + '</div><div class="htitle">' + esc(title) + "</div>" +
+    lines.map(l => "<p>" + esc(l) + "</p>").join("") + (extra || "") + "</div>";
+}
+function questView(st, rec, quests) {
+  const total = quests.length;
+  const doneN = quests.filter(q => rec.done[q.id]).length;
+  const nowQ = quests.find(q => !q.optional && !rec.done[q.id]) || quests.find(q => !rec.done[q.id]);
+  const nowId = nowQ ? nowQ.id : "";
+  let title = "아침 퀘스트", sub = "위에서부터 하나씩 해결해 봐요.";
+  if (st.mode === "morning" && !mainTypeOf(st.wd)) sub = "수요일은 자유롭게 고르는 날이에요.";
+  if (st.mode === "break") { title = st.lunch ? "점심시간 퀘스트" : "쉬는 시간 퀘스트"; sub = "다음 수업 준비부터 끝내요."; }
+  if (st.mode === "dismiss") { title = "하교 퀘스트"; sub = "마무리까지 끝내면 오늘의 모험 완료!"; }
+  let h = '<div class="qhead"><h1>' + title + "</h1><p>" + sub + "</p></div>";
+  h += '<div class="prog"><div class="progbar"><i style="width:' + (total ? Math.round(doneN / total * 100) : 0) + '%"></i></div><b>' + doneN + " / " + total + " 완료</b></div>";
+  if (total && doneN === total) h += '<div class="allclear">모든 퀘스트 완료! 정말 멋져요 🎉</div>';
+  quests.forEach(q => {
+    const done = !!rec.done[q.id];
+    let tag = '<span class="tag">' + (q.optional ? "할 수 있는 일" : "다음 할 일") + "</span>";
+    if (done) tag = '<span class="tag ok">완료</span>';
+    else if (q.id === nowId) tag = '<span class="tag now">' + (q.optional ? "지금 할 수 있는 일" : "지금 할 일") + "</span>";
+    h += '<div class="quest' + (done ? " done" : "") + (!done && q.id === nowId ? " now" : "") + '">';
+    h += '<div class="qicon">' + q.icon + '</div><div class="qbody">' + tag;
+    h += '<div class="qtitle">' + esc(q.title) + '</div><div class="qdesc">' + q.desc + "</div>";
+    if (q.chips) {
+      h += '<div class="chips">' + q.chips.map(c => '<button class="chip' + (rec.choice.indexOf(c) >= 0 ? " on" : "") + '" data-action="chip" data-v="' + esc(c) + '">' + esc(c) + "</button>").join("") + "</div>";
+    }
+    if (q.links) h += q.links.map(l => '<a class="btn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("");
+    h += '</div><button class="qcheck" data-action="toggle" data-id="' + esc(q.id) + '" aria-label="완료 표시">✔</button></div>';
+  });
+  return h;
+}
+function classView(st) {
+  const p = st.cur, nx = st.next;
+  return '<div class="hero"><div class="hsub">지금은 수업 시간</div>' +
+    '<div class="htitle">' + p.n + "교시 · " + esc(p.subject) + "</div>" +
+    '<div class="infos"><div class="info"><h4>준비물</h4><p>' + esc(p.materials || "교과서, 필기구") + "</p></div>" +
+    (p.note ? '<div class="info"><h4>오늘 배울 내용</h4><p>' + nl(p.note) + "</p></div>" : "") + "</div>" +
+    '<a class="btn big" href="' + esc(safeUrl(cfg.links.padlet)) + '" target="_blank" rel="noopener">📌 우리 반 패들렛 열기</a>' +
+    '<div class="hint">' + (nx ? "다음 수업: " + nx.n + "교시 " + esc(nx.subject) : "오늘의 마지막 수업이에요. 끝나면 하교 퀘스트가 열려요.") + "</div></div>";
+}
+function renderMain(st, rec, mode) {
+  currentQuests = [];
+  if (mode === "off") return hero("🏖️", "오늘은 쉬는 날이에요", ["수업이 있는 날에 다시 만나요."]);
+  if (mode === "before") return hero("🌅", "아직 모험 시작 전이에요", ["아침활동은 " + st.sch.morning.start + "에 시작해요."]);
+  if (mode === "closed") {
+    const n = Object.keys(rec.done).length;
+    const undo = st.mode === "dismiss" ? '<button class="ghostw" data-action="undoEnd">실수로 눌렀어요 (되돌리기)</button>' : "";
+    return hero("🌙", "오늘의 모험 종료!", ["오늘 완료한 퀘스트: " + n + "개", "태블릿을 보관함에 넣어 주세요. 내일 또 만나요!"], undo);
+  }
+  if (mode === "class") return classView(st);
+  currentQuests = buildQuests(st, rec);
+  return questView(st, rec, currentQuests);
+}
+function renderSide(st, mode) {
+  let h = "";
+  if (st.active.length) {
+    h += '<div class="panel"><h3>오늘의 시간표</h3><ol class="tt">';
+    st.active.forEach(p => {
+      let c = "";
+      if (st.cur && st.cur.n === p.n) c = "cur";
+      else if (p.end <= st.t) c = "past";
+      else if (!st.cur && st.next && st.next.n === p.n && (mode === "morning" || mode === "break")) c = "nxt";
+      const c0 = st.sch.classes[p.n - 1];
+      h += '<li class="' + c + '"><span class="n">' + p.n + '</span><span class="s">' + esc(p.subject) + '</span><span class="t">' + esc(c0.start) + "</span></li>";
+    });
+    h += "</ol></div>";
+  }
+  const ov = cfg.overrides[st.key];
+  if (ov && ov.notice) h += '<div class="panel notice"><h3>선생님 한마디</h3><p>' + esc(ov.notice) + "</p></div>";
+  return h;
+}
+function modeLabel(st, mode) {
+  return { off: "쉬는 날", before: "시작 전", morning: "아침활동", "class": st.n + "교시", "break": st.lunch ? "점심시간" : "쉬는 시간", dismiss: "하교 시간", closed: "사용 종료" }[mode];
+}
+function render() {
+  const d = now(), st = getState(d), rec = loadRec(st.key);
+  let mode = st.mode;
+  if (mode === "dismiss" && rec.ended) mode = "closed";
+  document.body.dataset.mode = mode;
+  $("cls").textContent = cfg.className;
+  $("modeBadge").textContent = modeLabel(st, mode);
+  $("main").innerHTML = renderMain(st, rec, mode);
+  $("side").innerHTML = renderSide(st, mode);
+  $("simBanner").hidden = simOffset == null;
+  updateClock(d, st);
+}
+function updateClock(d, st) {
+  $("clock").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes());
+  $("dateTxt").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + "요일";
+  const bar = $("timebar");
+  if (st.start != null && st.end > st.start) {
+    bar.hidden = false;
+    const pct = Math.max(0, Math.min(1, (st.t - st.start) / (st.end - st.start)));
+    $("timeFill").style.width = (pct * 100).toFixed(1) + "%";
+    $("timeTxt").textContent = modeLabel(st, st.mode) + " 끝까지 " + Math.max(1, Math.ceil(st.end - st.t)) + "분";
+  } else bar.hidden = true;
+  const dl = $("dlTxt");
+  if (dl) {
+    const left = toMin(cfg.statusDeadline) - st.t;
+    dl.innerHTML = left > 0
+      ? "<b>" + esc(cfg.statusDeadline) + "까지 마무리! (" + Math.ceil(left) + "분 남음)</b>"
+      : "<b>" + esc(cfg.statusDeadline) + " 마감 시간이 지났어요. 상태창을 마무리해요.</b>";
+  }
+}
+
+/* =====================================================================
+   7. 시간 알림
+   ===================================================================== */
+let actx = null;
+function unlockAudio() {
+  try {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
+    if (actx && actx.state === "suspended") actx.resume();
+  } catch (e) {}
+}
+function beep(notes) {
+  if (!actx) return;
+  try {
+    notes.forEach(n => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.value = n[0];
+      o.connect(g); g.connect(actx.destination);
+      const t0 = actx.currentTime + n[1];
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[2]);
+      o.start(t0); o.stop(t0 + n[2] + 0.05);
+    });
+  } catch (e) {}
+}
+const SND_DONE = [[660, 0, 0.12], [880, 0.12, 0.18]];
+const SND_ALARM = [[880, 0, 0.25], [880, 0.35, 0.25], [880, 0.7, 0.25], [1175, 1.05, 0.5]];
+
+function alarmList() {
+  const dl = toMin(cfg.statusDeadline), list = [];
+  if (cfg.statusWarnMin > 0) list.push({ id: "warn", t: dl - cfg.statusWarnMin, emo: "⏳", title: "상태창 마감 " + cfg.statusWarnMin + "분 전!", text: cfg.statusDeadline + "까지 상태창 정리를 마무리해요." });
+  list.push({ id: "dead", t: dl, emo: "⏰", title: cfg.statusDeadline + "이 되었어요!", text: "상태창 정리를 마무리하고 닫아요. 이제 선택활동을 할 시간이에요." });
+  cfg.alarms.forEach((a, i) => { if (isTime(a.time)) list.push({ id: "c" + i + "-" + a.time, t: toMin(a.time), emo: "🔔", title: a.time + " 알림", text: a.text }); });
+  return list.sort((a, b) => a.t - b.t);
+}
+function checkAlarms(st) {
+  if (st.mode === "off") return;
+  const rec = loadRec(st.key);
+  let show = null;
+  alarmList().forEach(a => {
+    if (st.t >= a.t && st.t < a.t + 10 && !rec.fired[a.id]) { rec.fired[a.id] = 1; show = a; }
+  });
+  if (!show) return;
+  saveRec(st.key, rec);
+  $("alertLayer").innerHTML = '<div class="alertbox"><div class="emo">' + show.emo + "</div><h2>" + esc(show.title) + "</h2><p>" + esc(show.text) + '</p><button data-action="closeAlert">확인</button></div>';
+  beep(SND_ALARM);
+}
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { t.hidden = true; }, 2600);
+}
+function tick() {
+  const d = now(), st = getState(d), k = stateKey(st);
+  if (k !== lastKey) { lastKey = k; render(); }
+  else updateClock(d, st);
+  checkAlarms(st);
+}
+function refresh() { lastKey = ""; tick(); }
+
+/* =====================================================================
+   8. Firebase 연동
+   ===================================================================== */
+function setSync(msg) { $("sync").textContent = msg; }
+function initFirebase() {
+  if (!FIREBASE_CONFIG.apiKey) { setSync("연동 전 상태 (이 기기의 설정 사용)"); return; }
+  if (typeof firebase === "undefined") { setSync("연결 실패 (저장된 내용으로 표시 중)"); return; }
+  try {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.firestore();
+    auth = firebase.auth();
+    auth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(() => {});
+    fbReady = true;
+    setSync("선생님 자료 불러오는 중…");
+    db.collection("classroom").doc("main").onSnapshot(snap => {
+      const data = snap.exists ? snap.data() : null;
+      if (data && data.json) {
+        try {
+          cfg = normalize(JSON.parse(data.json));
+          store.set("qb-config-cache", JSON.stringify(cfg));
+          refresh();
+        } catch (e) {}
+      }
+      setSync("선생님 자료와 연결됨");
+    }, () => setSync("연결 오류 (저장된 내용으로 표시 중)"));
+  } catch (e) { fbReady = false; setSync("연결 오류 (저장된 내용으로 표시 중)"); }
+}
+
+/* =====================================================================
+   9. 교사용 화면
+   ===================================================================== */
+const val = id => { const el = $(id); return el ? String(el.value).trim() : ""; };
+function openLogin() {
+  $("teacherLayer").innerHTML = '<div class="modal small"><h2>교사용 화면</h2><p class="help">비밀번호를 입력해 주세요.' +
+    (fbReady ? "" : " (연동 전 임시 비밀번호 사용 중)") + '</p><input type="password" id="pw" autocomplete="off"><div class="err" id="pwErr"></div>' +
+    '<div class="row"><button class="ghost" data-action="closeTeacher">닫기</button><button class="primary" data-action="login">들어가기</button></div></div>';
+  const el = $("pw"); if (el && el.focus) el.focus();
+}
+function defaultEditDate() {
+  const d = new Date();
+  while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+  return dateKey(d);
+}
+function schedRows(s) {
+  const row = (label, a, b, p) => "<tr><th>" + label + '</th><td><input type="time" id="' + a + '" value="' + esc(p.start) + '"></td><td><input type="time" id="' + b + '" value="' + esc(p.end) + '"></td></tr>';
+  let h = "<table><tr><th></th><th>시작</th><th>끝</th></tr>" + row("아침활동", "sc-ms", "sc-me", s.morning);
+  s.classes.forEach((c, i) => { h += row((i + 1) + "교시", "sc-s-" + i, "sc-e-" + i, c); });
+  h += row("점심시간", "sc-ls", "sc-le", s.lunch) + "</table>";
+  h += '<div class="frow" style="margin-top:10px"><label>하교 루틴 길이(분)</label><input class="short" type="number" min="0" max="120" id="sc-dm" value="' + esc(s.dismissMinutes) + '"></div>';
+  return h;
+}
+function tabBody() {
+  const D = T.draft;
+  if (T.tab === "day") {
+    const d = parseDate(T.date), wd = d.getDay();
+    const base = (wd >= 1 && wd <= 5) ? (D.timetable[wd] || []) : [];
+    const ov = D.overrides[T.date] || { periods: {}, notice: "" };
+    let h = '<div class="frow"><label>날짜</label><input class="short" type="date" id="ov-date" data-change="dayDate" value="' + esc(T.date) + '"><span>' + WD[wd] + "요일</span>" +
+      '<button class="ghost" data-action="clearDay">이 날짜 입력 지우기</button></div>' +
+      '<p class="help">비워 둔 칸은 기본 시간표와 과목별 기본 준비물이 그대로 나옵니다. 수업이 없어진 교시는 과목 칸에 "없음"이라고 적어 주세요.</p>' +
+      "<table><tr><th></th><th>과목</th><th>준비물</th><th>수업 내용</th></tr>";
+    for (let i = 1; i <= 6; i++) {
+      const o = (ov.periods && ov.periods[i]) || {};
+      const bs = base[i - 1] || "";
+      h += "<tr><th>" + i + '교시</th><td style="width:18%"><input id="ov-s-' + i + '" value="' + esc(o.subject || "") + '" placeholder="' + esc(bs || "수업 없음") + '"></td>' +
+        '<td style="width:34%"><input id="ov-m-' + i + '" value="' + esc(o.materials || "") + '" placeholder="' + esc(D.subjects[o.subject || bs] || "") + '"></td>' +
+        '<td><textarea rows="2" id="ov-n-' + i + '" placeholder="학생에게 보여 줄 수업 내용">' + esc(o.note || "") + "</textarea></td></tr>";
+    }
+    h += '</table><div style="margin-top:10px"><b>선생님 한마디</b> <span class="help">(그날 하루 종일 화면 옆에 보입니다)</span><textarea rows="2" id="ov-notice">' + esc(ov.notice || "") + "</textarea></div>";
+    return h;
+  }
+  if (T.tab === "tt") {
+    let h = '<p class="help">요일별 기본 시간표입니다. 수업이 없는 칸은 비워 둡니다.</p><table><tr><th></th>' + [1, 2, 3, 4, 5].map(w => "<th>" + WD[w] + "</th>").join("") + "</tr>";
+    for (let i = 0; i < 6; i++) {
+      h += "<tr><th>" + (i + 1) + "교시</th>" + [1, 2, 3, 4, 5].map(w => '<td><input id="tt-' + w + "-" + i + '" value="' + esc((D.timetable[w] || [])[i] || "") + '"></td>').join("") + "</tr>";
+    }
+    return h + "</table>";
+  }
+  if (T.tab === "subj") {
+    const rows = Object.keys(D.subjects).map(k => [k, D.subjects[k]]);
+    for (let i = 0; i < T.extraSubj; i++) rows.push(["", ""]);
+    T.subjCount = rows.length;
+    let h = '<p class="help">과목 이름은 기본 시간표에 적은 이름과 같아야 합니다. 과목 이름을 지우면 그 줄은 삭제됩니다.</p><table><tr><th style="width:24%">과목</th><th>기본 준비물</th></tr>';
+    rows.forEach((r, i) => { h += '<tr><td><input id="sj-n-' + i + '" value="' + esc(r[0]) + '"></td><td><input id="sj-m-' + i + '" value="' + esc(r[1]) + '"></td></tr>'; });
+    return h + '</table><div class="row" style="justify-content:flex-start"><button class="ghost" data-action="addSubj">과목 줄 추가</button></div>';
+  }
+  if (T.tab === "sched") {
+    const tgt = T.schedTarget;
+    const s = tgt ? (D.daySchedules[tgt] || D.schedule) : D.schedule;
+    return '<div class="frow"><label>특정 날짜만 변경</label><input class="short" type="date" id="sc-date" data-change="schedDate" value="' + esc(tgt) + '">' +
+      (tgt ? '<button class="ghost" data-action="clearSched">이 날짜 특별 일과 지우기</button>' : "") + "</div>" +
+      '<p class="help">' + (tgt ? esc(tgt) + " 하루만 적용되는 일과입니다 (단축수업, 행사 등)." : "날짜를 비워 두면 매일 쓰는 기본 일과를 고칩니다. 단축수업 날은 위에서 날짜를 고른 뒤 시간을 바꿔 주세요.") +
+      " 쉬는 시간은 수업과 수업 사이 시간으로 자동 계산됩니다.</p>" + schedRows(s);
+  }
+  if (T.tab === "set") {
+    return '<div class="frow"><label>학급 이름</label><input id="st-name" value="' + esc(D.className) + '"></div>' +
+      '<div class="frow"><label>패들렛 주소</label><input id="st-padlet" value="' + esc(D.links.padlet) + '"></div>' +
+      '<div class="frow"><label>아침 신문 주소</label><input id="st-news" value="' + esc(D.links.news) + '"></div>' +
+      '<div class="frow"><label>상태창 주소</label><input id="st-stat" value="' + esc(D.links.stat) + '"></div>' +
+      '<div class="frow"><label>상태창 마감 시각</label><input class="short" type="time" id="st-dl" value="' + esc(D.statusDeadline) + '"><label style="min-width:0">미리 알림(분 전, 0이면 끔)</label><input class="short" type="number" min="0" max="30" id="st-warn" value="' + esc(D.statusWarnMin) + '"></div>' +
+      '<div><b>선택활동 목록</b> <span class="help">(한 줄에 하나씩)</span><textarea rows="6" id="st-choices">' + esc(D.choices.join("\n")) + "</textarea></div>" +
+      '<div style="margin-top:10px"><b>추가 시간 알림</b> <span class="help">(한 줄에 하나씩, 예: 12:15 양치를 마무리해요)</span><textarea rows="3" id="st-alarms">' + esc(D.alarms.map(a => a.time + " " + a.text).join("\n")) + "</textarea></div>";
+  }
+  // 미리보기
+  const ps = [["morning", "아침활동"], ["alarm", "상태창 마감 직전"], ["class", "첫 수업"], ["break", "쉬는 시간"], ["lunch", "점심시간"], ["dismiss", "하교 시간"], ["closed", "종료 후"]];
+  return '<p class="help">화면이 시간에 따라 자동으로 바뀌므로, 원하는 시각의 화면을 미리 볼 수 있습니다. 이 기기에서만 적용되며 저장된 내용을 기준으로 보여 줍니다. 미리보기를 시작하면 교사용 화면이 닫히니 먼저 저장해 주세요.</p>' +
+    '<div class="frow"><label>날짜</label><input class="short" type="date" id="pv-date" value="' + esc(T.date) + '"><label style="min-width:0">시각</label><input class="short" type="time" id="pv-time" value="08:40"><button class="primary" data-action="simApply">이 시각으로 보기</button></div>' +
+    '<div class="presets">' + ps.map(p => '<button class="ghost" data-action="simPreset" data-k="' + p[0] + '">' + p[1] + "</button>").join("") + "</div>";
+}
+function renderTeacher() {
+  const tabs = [["day", "수업 입력"], ["tt", "기본 시간표"], ["subj", "과목별 준비물"], ["sched", "일과 시간"], ["set", "알림·링크"], ["prev", "미리보기"]];
+  $("teacherLayer").innerHTML = '<div class="modal"><div class="mhead"><h2>교사용 화면</h2><span class="mnote">' +
+    (fbReady ? "저장하면 모든 태블릿에 반영됩니다." : "연동 전 상태입니다. 저장한 내용은 이 기기에만 남습니다.") +
+    '</span><button class="ghost" data-action="closeTeacher">닫기</button></div><div class="tabs">' +
+    tabs.map(t => '<button data-action="tab" data-tab="' + t[0] + '" class="' + (T.tab === t[0] ? "on" : "") + '">' + t[1] + "</button>").join("") +
+    '</div><div class="tbody">' + tabBody() + '</div><div class="mfoot"><button class="primary" data-action="save">저장하기</button></div></div>';
+}
+function collectTab() {
+  if (!T) return;
+  const D = T.draft;
+  if (T.tab === "day") {
+    if (!$("ov-s-1")) return;
+    const periods = {};
+    for (let i = 1; i <= 6; i++) {
+      const s = val("ov-s-" + i), m = val("ov-m-" + i), n = val("ov-n-" + i);
+      if (s || m || n) periods[i] = { subject: s, materials: m, note: n };
+    }
+    const notice = val("ov-notice");
+    if (Object.keys(periods).length || notice) D.overrides[T.date] = { periods: periods, notice: notice };
+    else delete D.overrides[T.date];
+  } else if (T.tab === "tt") {
+    if (!$("tt-1-0")) return;
+    [1, 2, 3, 4, 5].forEach(w => { D.timetable[w] = [0, 1, 2, 3, 4, 5].map(i => val("tt-" + w + "-" + i)); });
+  } else if (T.tab === "subj") {
+    const o = {};
+    for (let i = 0; i < T.subjCount; i++) { const n = val("sj-n-" + i); if (n) o[n] = val("sj-m-" + i); }
+    D.subjects = o; T.extraSubj = 0;
+  } else if (T.tab === "sched") {
+    if (!$("sc-ms")) return;
+    const old = T.schedTarget ? (D.daySchedules[T.schedTarget] || D.schedule) : D.schedule;
+    const s = {
+      morning: { start: val("sc-ms") || old.morning.start, end: val("sc-me") || old.morning.end },
+      classes: old.classes.map((c, i) => ({ start: val("sc-s-" + i) || c.start, end: val("sc-e-" + i) || c.end })),
+      lunch: { start: val("sc-ls") || old.lunch.start, end: val("sc-le") || old.lunch.end },
+      dismissMinutes: Math.max(0, Number(val("sc-dm")) || 0)
+    };
+    if (T.schedTarget) {
+      if (JSON.stringify(s) === JSON.stringify(D.schedule)) delete D.daySchedules[T.schedTarget];
+      else D.daySchedules[T.schedTarget] = s;
+    } else D.schedule = s;
+  } else if (T.tab === "set") {
+    if (!$("st-name")) return;
+    D.className = val("st-name") || "우리 반";
+    D.links = { padlet: val("st-padlet"), news: val("st-news"), stat: val("st-stat") };
+    D.statusDeadline = val("st-dl") || D.statusDeadline;
+    D.statusWarnMin = Math.max(0, Number(val("st-warn")) || 0);
+    D.choices = val("st-choices").split("\n").map(s => s.trim()).filter(Boolean);
+    D.alarms = val("st-alarms").split("\n").map(s => {
+      const m = s.trim().match(/^(\d{1,2}):(\d{2})\s+(.+)$/);
+      return m ? { time: pad(Number(m[1])) + ":" + m[2], text: m[3] } : null;
+    }).filter(Boolean);
+  }
+}
+function validate(c) {
+  const all = [["기본 일과", c.schedule]].concat(Object.keys(c.daySchedules).map(k => [k + " 일과", c.daySchedules[k]]));
+  for (let a = 0; a < all.length; a++) {
+    const name = all[a][0], s = all[a][1];
+    const pairs = [["아침활동", s.morning], ["점심시간", s.lunch]].concat(s.classes.map((x, i) => [(i + 1) + "교시", x]));
+    for (let b = 0; b < pairs.length; b++) {
+      const p = pairs[b][1];
+      if (!isTime(p.start) || !isTime(p.end)) return name + "의 " + pairs[b][0] + " 시간을 확인해 주세요.";
+      if (toMin(p.start) >= toMin(p.end)) return name + "의 " + pairs[b][0] + ": 끝 시각이 시작 시각보다 늦어야 합니다.";
+    }
+  }
+  if (!isTime(c.statusDeadline)) return "상태창 마감 시각을 확인해 주세요.";
+  return "";
+}
+function prune(c) {
+  const lim = dateKey(new Date(Date.now() - 7 * 86400000));
+  ["overrides", "daySchedules"].forEach(k => Object.keys(c[k]).forEach(d => { if (d < lim) delete c[k][d]; }));
+}
+function clearSim() { store.keys().forEach(k => { if (k.indexOf("qb-sim-") === 0) store.del(k); }); }
+function startSim(date, minutes) {
+  const d = parseDate(date);
+  const target = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, Math.round(minutes * 60));
+  simOffset = target.getTime() - Date.now();
+  clearSim();
+  actions.closeTeacher();
+  $("alertLayer").innerHTML = "";
+  refresh();
+}
+
+const actions = {
+  toggle(el) {
+    const st = getState(now()), rec = loadRec(st.key), id = el.dataset.id;
+    if (id === "tablet" && !rec.done[id]) {
+      const left = currentQuests.filter(q => q.id !== "tablet" && !q.optional && !rec.done[q.id]).length;
+      if (left && !window.confirm("아직 끝내지 않은 퀘스트가 있어요. 그래도 종료할까요?")) return;
+      rec.done[id] = true; rec.ended = true;
+    } else if (rec.done[id]) delete rec.done[id];
+    else rec.done[id] = true;
+    if (rec.done[id]) beep(SND_DONE);
+    saveRec(st.key, rec); render();
+  },
+  chip(el) {
+    const st = getState(now()), rec = loadRec(st.key), v = el.dataset.v, i = rec.choice.indexOf(v);
+    if (i >= 0) rec.choice.splice(i, 1); else rec.choice.push(v);
+    saveRec(st.key, rec); render();
+  },
+  undoEnd() {
+    const st = getState(now()), rec = loadRec(st.key);
+    rec.ended = false; delete rec.done.tablet;
+    saveRec(st.key, rec); render();
+  },
+  closeAlert() { $("alertLayer").innerHTML = ""; },
+  teacher() { openLogin(); },
+  login() {
+    const pw = $("pw").value, err = $("pwErr");
+    const enter = () => {
+      T = { draft: clone(cfg), tab: "day", date: defaultEditDate(), schedTarget: "", extraSubj: 0, subjCount: 0 };
+      renderTeacher();
+    };
+    if (!fbReady) {
+      if (pw === LOCAL_PASSWORD) enter(); else err.textContent = "비밀번호가 맞지 않습니다.";
+      return;
+    }
+    err.textContent = "확인 중…";
+    auth.signInWithEmailAndPassword(TEACHER_EMAIL, pw).then(enter).catch(() => { err.textContent = "비밀번호가 맞지 않거나 연결에 문제가 있습니다."; });
+  },
+  closeTeacher() {
+    T = null;
+    $("teacherLayer").innerHTML = "";
+    if (fbReady && auth.currentUser) auth.signOut().catch(() => {});
+  },
+  tab(el) { collectTab(); T.tab = el.dataset.tab; renderTeacher(); },
+  addSubj() { collectTab(); T.extraSubj = 1; renderTeacher(); },
+  clearDay() { delete T.draft.overrides[T.date]; renderTeacher(); toast("이 날짜 입력을 지웠습니다. 저장하기를 눌러야 반영됩니다."); },
+  clearSched() { delete T.draft.daySchedules[T.schedTarget]; T.schedTarget = ""; renderTeacher(); toast("특별 일과를 지웠습니다. 저장하기를 눌러야 반영됩니다."); },
+  save() {
+    collectTab();
+    const msg = validate(T.draft);
+    if (msg) { toast(msg); return; }
+    prune(T.draft);
+    const next = normalize(clone(T.draft));
+    const done = () => {
+      cfg = next;
+      store.set("qb-config-cache", JSON.stringify(cfg));
+      toast("저장했습니다.");
+      refresh();
+    };
+    if (!fbReady) { done(); return; }
+    db.collection("classroom").doc("main").set({ json: JSON.stringify(next), updatedAt: Date.now() })
+      .then(done).catch(e => toast("저장하지 못했습니다: " + (e && e.code ? e.code : "연결 오류")));
+  },
+  simApply() {
+    const date = val("pv-date") || dateKey(new Date()), time = val("pv-time");
+    if (!isTime(time)) { toast("시각을 입력해 주세요."); return; }
+    startSim(date, toMin(time));
+  },
+  simPreset(el) {
+    const date = val("pv-date") || dateKey(new Date());
+    const d = parseDate(date);
+    const st = getState(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0));
+    if (!st.active.length) { toast("그 날짜에는 수업이 없습니다."); return; }
+    const a = st.active, last = a[a.length - 1], s = st.sch;
+    const m = {
+      morning: toMin(s.morning.start) + 10,
+      alarm: toMin(cfg.statusDeadline) - 0.25,
+      "class": a[0].start + 5,
+      "break": a[0].end + 1,
+      lunch: toMin(s.lunch.start) + 5,
+      dismiss: last.end + 1,
+      closed: last.end + (Number(s.dismissMinutes) || 0) + 1
+    }[el.dataset.k];
+    startSim(date, m);
+  },
+  simOff() { simOffset = null; clearSim(); $("alertLayer").innerHTML = ""; refresh(); }
+};
+const changes = {
+  dayDate(el) { collectTab(); if (el.value) T.date = el.value; renderTeacher(); },
+  schedDate(el) { collectTab(); T.schedTarget = el.value || ""; renderTeacher(); }
+};
+
+/* =====================================================================
+   10. 시작
+   ===================================================================== */
+function init() {
+  cfg = normalize(readCache());
+  cleanupRecords();
+  document.addEventListener("pointerdown", unlockAudio);
+  document.addEventListener("click", e => {
+    const el = e.target.closest ? e.target.closest("[data-action]") : null;
+    if (el && actions[el.dataset.action]) actions[el.dataset.action](el);
+  });
+  document.addEventListener("change", e => {
+    const c = e.target.dataset ? e.target.dataset.change : "";
+    if (c && changes[c] && T) changes[c](e.target);
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "pw") actions.login(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+  initFirebase();
+  tick();
+  setInterval(tick, 1000);
+}
+init();
+</script>
+</body>
+</html>
