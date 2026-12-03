@@ -73,6 +73,18 @@ body.has-drawer .wrap,body.has-drawer footer{padding-right:68px}
 .btn{display:inline-block;margin-top:10px;margin-right:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px;border:0;box-shadow:0 3px 0 var(--accent-shadow)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-shadow)}
 .btn.big{font-size:20px;padding:16px 28px;border-radius:16px;margin-right:0}
+.class-actions{display:flex;gap:12px;width:100%;margin-top:10px}
+.class-actions .btn.big{flex:1;min-width:0;margin:0;padding:16px 10px;font-size:clamp(15px,2vw,20px)}
+.class-actions .done-prompt-btn{background:#2563eb;box-shadow:0 3px 0 #1a46b8}
+.class-actions .done-prompt-btn:active{box-shadow:0 1px 0 #1a46b8}
+.done-kind-options{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.done-kind-options button{border:1px solid #c5c9e0;border-radius:10px;background:#fff;color:#4d5180;padding:9px 14px;font-weight:800}
+.done-kind-options button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.done-choice-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.done-choice{display:flex;align-items:center;gap:7px;border:1px solid #c5c9e0;border-radius:10px;padding:8px 10px;background:#f8faff;font-weight:600}
+.modal .done-choice input{width:auto;flex:none;margin:0}
+.done-alert-list{margin:10px 0 18px;padding-left:24px;text-align:left;font-size:19px;font-weight:700;line-height:1.7}
+.done-alert-custom{margin:12px 0 18px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.6);text-align:left;white-space:pre-wrap;font-size:17px;font-weight:600}
 .qcheck{flex:none;width:62px;height:62px;border-radius:18px;border:2.5px dashed #c3cbe0;background:#fafbff;font-size:30px;color:transparent}
 .quest.now .qcheck{border-color:var(--accent);background:#fff}
 .quest.done .qcheck{background:var(--ok);border:2.5px solid var(--ok);color:#fff}
@@ -261,7 +273,13 @@ const DEFAULT_CONFIG = {
   // 이동수업 과목과, 수업 시작 몇 분 전에 알림을 띄울지(0이면 끔)
   moveSubjects: ["도덕", "체육", "영어"],
   moveWarnMin: 5,
-  alarms: []
+  alarms: [],
+  donePrompt: { type: "personal", personalItems: [], freeItems: [], custom: "" }
+};
+
+const DONE_PROMPT_OPTIONS = {
+  personal: ["독서", "글씨 쓰기", "아침활동 덜 한 것", "주간 학습지", "어제 덜 한 활동", "똑수탐(교과활동)", "똑수탐(탐험활동)", "상태창(미션 체크만)"],
+  free: ["스케치북", "똑수탐(놀이활동)", "상태창(미션 체크 이외의 활동 가능)"]
 };
 
 /* =====================================================================
@@ -306,6 +324,15 @@ function normalize(c) {
   });
   if (!Array.isArray(out.choices)) out.choices = clone(DEFAULT_CONFIG.choices);
   if (!Array.isArray(out.alarms)) out.alarms = [];
+  const donePrompt = c.donePrompt && typeof c.donePrompt === "object" ? c.donePrompt : {};
+  const doneType = donePrompt.type === "free" ? "free" : "personal";
+  const legacyItems = Array.isArray(donePrompt.items) ? donePrompt.items.filter(x => typeof x === "string") : [];
+  out.donePrompt = {
+    type: doneType,
+    personalItems: Array.isArray(donePrompt.personalItems) ? donePrompt.personalItems.filter(x => typeof x === "string") : (doneType === "personal" ? legacyItems : []),
+    freeItems: Array.isArray(donePrompt.freeItems) ? donePrompt.freeItems.filter(x => typeof x === "string") : (doneType === "free" ? legacyItems : []),
+    custom: typeof donePrompt.custom === "string" ? donePrompt.custom : ""
+  };
   if (!isTime(out.statusDeadline)) out.statusDeadline = DEFAULT_CONFIG.statusDeadline;
   out.statusWarnMin = Number(out.statusWarnMin) || 0;
   if (!Array.isArray(out.moveSubjects)) out.moveSubjects = clone(DEFAULT_CONFIG.moveSubjects);
@@ -513,7 +540,8 @@ function classView(st) {
     '<div class="htitle">' + p.n + "교시 · " + esc(p.subject) + "</div>" +
     '<div class="infos">' + (p.goal ? '<div class="info"><h4>오늘의 학습 목표</h4><p>' + nl(p.goal) + "</p></div>" : "") + '<div class="info"><h4>준비물</h4><p>' + esc(p.materials || "교과서, 필기구") + "</p></div>" +
     (p.note ? '<div class="info"><h4>오늘 배울 내용</h4><p>' + nl(p.note) + "</p></div>" : "") + "</div>" +
-    '<a class="btn big" href="' + esc(safeUrl(cfg.links.padlet)) + '" target="_blank" rel="noopener">📌 우리 반 패들렛 열기</a>' +
+    '<div class="class-actions"><a class="btn big" href="' + esc(safeUrl(cfg.links.padlet)) + '" target="_blank" rel="noopener">📌 우리 반 패들렛 열기</a>' +
+    '<button class="btn big done-prompt-btn" type="button" data-action="donePrompt">다했다면?</button></div>' +
     '<div class="hint">' + (nx ? "다음 수업: " + nx.n + "교시 " + esc(nx.subject) + (nx.move ? " (이동수업)" : "") : "오늘의 마지막 수업이에요. 끝나면 하교 퀘스트가 열려요.") + "</div></div>";
 }
 function renderMain(st, rec, mode) {
@@ -774,6 +802,20 @@ function tabBody() {
       '<p class="help">' + (tgt ? esc(tgt) + " 하루만 적용되는 일과입니다 (단축수업, 행사 등)." : "날짜를 비워 두면 매일 쓰는 기본 일과를 고칩니다. 단축수업 날은 위에서 날짜를 고른 뒤 시간을 바꿔 주세요.") +
       " 쉬는 시간은 수업과 수업 사이 시간으로 자동 계산됩니다.</p>" + schedRows(s);
   }
+  if (T.tab === "done") {
+    const prompt = D.donePrompt || DEFAULT_CONFIG.donePrompt;
+    const kind = prompt.type === "free" ? "free" : "personal";
+    const options = DONE_PROMPT_OPTIONS[kind];
+    const selectedItems = prompt[kind === "free" ? "freeItems" : "personalItems"] || [];
+    return '<p class="help">학생이 수업 시간 화면에서 <b>다했다면?</b> 버튼을 눌렀을 때 보여 줄 안내를 설정합니다. 활동은 여러 개 선택할 수 있고, 아래에 추가 안내 문구도 입력할 수 있습니다.</p>' +
+      '<b>메시지 종류</b><div class="done-kind-options">' +
+      '<button type="button" data-action="doneType" data-type="personal" class="' + (kind === "personal" ? "on" : "") + '">수업 중 개인활동</button>' +
+      '<button type="button" data-action="doneType" data-type="free" class="' + (kind === "free" ? "on" : "") + '">자유활동</button></div>' +
+      '<b>학생에게 안내할 활동 선택</b><div class="done-choice-list">' + options.map(item =>
+        '<label class="done-choice"><input type="checkbox" data-done-item value="' + esc(item) + '"' + (selectedItems.indexOf(item) >= 0 ? " checked" : "") + '><span>' + esc(item) + '</span></label>'
+      ).join("") + '</div>' +
+      '<div><b>추가 안내 내용</b> <span class="help">(필요한 내용을 자유롭게 입력)</span><textarea rows="4" id="done-custom" placeholder="예: 조용히 자리에서 활동하고, 마친 뒤에는 선생님께 확인받아요.">' + esc(prompt.custom || "") + '</textarea></div>';
+  }
   if (T.tab === "set") {
     return '<div class="frow"><label>학급 이름</label><input id="st-name" value="' + esc(D.className) + '"></div>' +
       '<div class="frow"><label>패들렛 주소</label><input id="st-padlet" value="' + esc(D.links.padlet) + '"></div>' +
@@ -793,7 +835,7 @@ function tabBody() {
     '<div class="presets">' + ps.map(p => '<button class="ghost" data-action="simPreset" data-k="' + p[0] + '">' + p[1] + "</button>").join("") + "</div>";
 }
 function renderTeacher() {
-  const tabs = [["day", "수업 입력"], ["tt", "기본 시간표"], ["subj", "과목별 준비물"], ["sched", "일과 시간"], ["set", "알림·링크"], ["prev", "미리보기"]];
+  const tabs = [["day", "수업 입력"], ["tt", "기본 시간표"], ["subj", "과목별 준비물"], ["sched", "일과 시간"], ["done", "다했다면? 안내"], ["set", "알림·링크"], ["prev", "미리보기"]];
   $("teacherLayer").innerHTML = '<div class="modal"><div class="mhead"><h2>교사용 화면</h2><span class="mnote">' +
     (fbReady ? "저장하면 모든 태블릿에 반영됩니다." : "연동 전 상태입니다. 저장한 내용은 이 기기에만 남습니다.") +
     "</span>" + (safeUrl(cfg.links.penalty) !== "#" ? '<a class="ghost alink" href="' + esc(safeUrl(cfg.links.penalty)) + '" target="_blank" rel="noopener">⚖️ 벌칙 관리 앱 열기</a>' : "") +
@@ -834,6 +876,13 @@ function collectTab() {
       if (JSON.stringify(s) === JSON.stringify(D.schedule)) delete D.daySchedules[T.schedTarget];
       else D.daySchedules[T.schedTarget] = s;
     } else D.schedule = s;
+  } else if (T.tab === "done") {
+    if (!$("done-custom")) return;
+    D.donePrompt = D.donePrompt || clone(DEFAULT_CONFIG.donePrompt);
+    D.donePrompt.type = D.donePrompt.type === "free" ? "free" : "personal";
+    const itemKey = D.donePrompt.type === "free" ? "freeItems" : "personalItems";
+    D.donePrompt[itemKey] = Array.from(document.querySelectorAll("[data-done-item]:checked")).map(el => el.value);
+    D.donePrompt.custom = val("done-custom");
   } else if (T.tab === "set") {
     if (!$("st-name")) return;
     D.className = val("st-name") || "우리 반";
@@ -923,6 +972,24 @@ const actions = {
     if (fbReady && auth.currentUser) auth.signOut().catch(() => {});
   },
   tab(el) { collectTab(); T.tab = el.dataset.tab; renderTeacher(); },
+  doneType(el) {
+    collectTab();
+    T.draft.donePrompt = T.draft.donePrompt || clone(DEFAULT_CONFIG.donePrompt);
+    T.draft.donePrompt.type = el.dataset.type === "free" ? "free" : "personal";
+    renderTeacher();
+  },
+  donePrompt() {
+    const prompt = cfg.donePrompt || DEFAULT_CONFIG.donePrompt;
+    const kind = prompt.type === "free" ? "자유활동" : "수업 중 개인활동";
+    const itemKey = kind === "자유활동" ? "freeItems" : "personalItems";
+    const items = Array.isArray(prompt[itemKey]) ? prompt[itemKey] : [];
+    const custom = String(prompt.custom || "").trim();
+    let body = "";
+    if (items.length) body += '<ul class="done-alert-list">' + items.map(item => "<li>" + esc(item) + "</li>").join("") + "</ul>";
+    if (custom) body += '<div class="done-alert-custom">' + nl(custom) + "</div>";
+    if (!body) body = '<p>선생님이 아직 안내할 활동을 설정하지 않았어요.</p>';
+    $("alertLayer").innerHTML = '<div class="alertbox"><div class="emo">⭐</div><h2>다 했다면?</h2><p>' + esc(kind) + ' 안내</p>' + body + '<button data-action="closeAlert">확인</button></div>';
+  },
   addSubj() { collectTab(); T.extraSubj = 1; renderTeacher(); },
   clearDay() { delete T.draft.overrides[T.date]; renderTeacher(); toast("이 날짜 입력을 지웠습니다. 저장하기를 눌러야 반영됩니다."); },
   clearSched() { delete T.draft.daySchedules[T.schedTarget]; T.schedTarget = ""; renderTeacher(); toast("특별 일과를 지웠습니다. 저장하기를 눌러야 반영됩니다."); },
