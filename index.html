@@ -3,103 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>우리 반 퀘스트 보드</title>
 <style>
-:root{--bg:#14172e;--panel:#20244a;--line:#343a6e;--card:#fffdf6;--ink:#1f2247;--muted:#6d7196;--gold:#ffc940;--accent:#ff9f43;--ok:#27b36a}
+:root{--ink:#1e2440;--sub:#59617f;--muted:#8a91ad;--line:#e1e6f2;--card:#fff;--soft:#f1f4fa;
+--accent:#ea580c;--accent-2:#fdba74;--accent-ink:#b4460a;--accent-soft:#fff0e1;--accent-shadow:#b8430a;
+--ok:#0b8457;--ok-2:#5fd8a6;--ok-soft:#e6f7ef;--ok-line:#b9e6d1;--gold:#f5b301;--move:#1d4fc4;--move-soft:#e6efff;
+--shadow:0 1px 2px rgba(30,36,64,.05),0 8px 22px rgba(30,36,64,.08)}
+body[data-mode=break]{--accent:#059669;--accent-2:#6ee7b7;--accent-ink:#06704e;--accent-soft:#e2f8ee;--accent-shadow:#04694a}
+body[data-mode=class]{--accent:#2563eb;--accent-2:#93c5fd;--accent-ink:#1d4fc4;--accent-soft:#e6efff;--accent-shadow:#1a46b8}
+body[data-mode=dismiss]{--accent:#7c3aed;--accent-2:#c4b5fd;--accent-ink:#5b21b6;--accent-soft:#f0eaff;--accent-shadow:#5521b5}
+body[data-mode=closed],body[data-mode=off],body[data-mode=before]{--accent:#475569;--accent-2:#cbd5e1;--accent-ink:#334155;--accent-soft:#eef1f6;--accent-shadow:#334155}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:#fff;-webkit-tap-highlight-color:transparent;font-size:17px;line-height:1.45}
-body[data-mode=break]{--accent:#2fc27a}
-body[data-mode=class]{--accent:#5b9bff}
-body[data-mode=dismiss]{--accent:#b57bff}
-body[data-mode=closed],body[data-mode=off],body[data-mode=before]{--accent:#8d93c7}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;font-size:17px;line-height:1.45;min-height:100vh;
+background-color:#f6f8fd;background-image:radial-gradient(rgba(30,36,64,.055) 1.2px,transparent 1.4px),linear-gradient(180deg,var(--accent-soft) 0,#f6f8fd 460px);background-size:22px 22px,100% 100%;background-repeat:repeat,no-repeat}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
-.top{display:flex;align-items:center;gap:16px;padding:14px 20px;background:var(--panel);border-bottom:3px solid var(--accent)}
-.brand .cls{font-size:13px;color:#b9bde6}
-.brand .ttl{font-size:20px;font-weight:800;color:var(--gold)}
+/* 위쪽 머리글 */
+.top{position:relative;display:flex;align-items:center;gap:14px;padding:12px 20px 14px;background:#fff;box-shadow:0 2px 12px rgba(30,36,64,.06)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.logo{flex:none;width:48px;height:48px;border-radius:15px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:27px}
+.brand .cls{font-size:13px;font-weight:700;color:var(--sub)}
+.brand .ttl{font-size:21px;font-weight:900;color:var(--ink);letter-spacing:-.3px;line-height:1.2}
 .mode{flex:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.badge{background:var(--accent);color:#14172e;font-weight:800;font-size:20px;padding:6px 16px;border-radius:999px}
+.badge{background:var(--accent);color:#fff;font-weight:800;font-size:20px;padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 var(--accent-shadow)}
 .clock{text-align:right}
-.clock b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
-.clock span{font-size:13px;color:#b9bde6}
-.timebar{position:relative;height:28px;background:#0e1022}
-.timebar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);opacity:.55;transition:width 1s linear}
-.timebar span{position:relative;display:block;text-align:center;font-size:14px;line-height:28px;font-weight:700}
-.sim{background:#ffdf6b;color:#3a2c00;padding:8px 16px;font-size:14px;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:center}
+.clock b{display:block;font-size:30px;line-height:1.1;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:var(--sub);font-weight:600}
+.timebar{position:relative;height:30px;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.timebar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--accent-soft),var(--accent-2));transition:width 1s linear}
+.timebar span{position:relative;display:block;text-align:center;font-size:14px;line-height:30px;font-weight:800;color:var(--ink)}
+.sim{background:#ffe27a;color:#3a2c00;padding:8px 16px;font-size:14px;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:center}
 .sim button{border:0;border-radius:8px;padding:4px 12px;background:#3a2c00;color:#fff}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding:18px 20px;max-width:1200px;margin:0 auto}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding:20px;max-width:1200px;margin:0 auto}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}}
-.qhead h1{margin:0;font-size:26px}
-.qhead p{margin:4px 0 12px;color:#c9cdf0}
-.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.progbar{flex:1;height:18px;background:#0e1022;border-radius:999px;overflow:hidden;border:2px solid var(--line)}
-.progbar i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .4s}
-.prog b{font-size:15px;white-space:nowrap}
-.allclear{background:var(--gold);color:#3a2c00;font-weight:800;border-radius:14px;padding:12px 16px;margin-bottom:14px;text-align:center}
-.quest{display:flex;gap:14px;align-items:flex-start;background:var(--card);color:var(--ink);border-radius:18px;padding:16px;margin-bottom:12px;border:3px solid transparent}
-.quest.now{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
-.quest.done{opacity:.62}
-.quest.done .qtitle{text-decoration:line-through}
-.qicon{font-size:34px;line-height:1;width:46px;text-align:center;padding-top:4px}
+/* 퀘스트 목록 */
+.qhead h1{margin:0;font-size:27px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+.qhead p{margin:2px 0 12px;color:var(--sub);font-weight:600}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow)}
+.progbar{flex:1;height:16px;background:var(--soft);border-radius:999px;overflow:hidden}
+.progbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:999px;transition:width .4s}
+.prog b{font-size:15px;white-space:nowrap;color:var(--accent-ink)}
+.allclear{background:linear-gradient(135deg,#fff3c4,#ffd966);color:#5a3d00;font-weight:800;border:1px solid #f0c64a;border-radius:16px;padding:12px 16px;margin-bottom:14px;text-align:center}
+.quest{position:relative;overflow:hidden;display:flex;gap:14px;align-items:flex-start;background:var(--card);color:var(--ink);border-radius:20px;padding:16px 16px 16px 22px;margin-bottom:12px;border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.quest::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#d5dbea}
+.quest.now{border-color:var(--accent);background:linear-gradient(180deg,#fff 0,var(--accent-soft) 100%);box-shadow:0 0 0 4px var(--accent-soft),var(--shadow)}
+.quest.now::before{background:linear-gradient(180deg,var(--accent-2),var(--accent))}
+.quest.done{background:var(--ok-soft);border-color:var(--ok-line);box-shadow:none}
+.quest.done::before{background:var(--ok)}
+.quest.done .qtitle{text-decoration:line-through;color:#55705f}
+.quest.done .qdesc,.quest.done .chips,.quest.done .btn{opacity:.6}
+.qicon{flex:none;width:56px;height:56px;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1}
+.quest.now .qicon{background:#fff;box-shadow:inset 0 0 0 2px var(--accent-2)}
+.quest.done .qicon{background:#fff}
 .qbody{flex:1;min-width:0}
-.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:4px;background:#e6e8f7;color:#4a4f80}
-.tag.now{background:var(--accent);color:#14172e}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:4px;background:var(--soft);color:var(--sub)}
+.tag.now{background:var(--accent);color:#fff}
 .tag.ok{background:var(--ok);color:#fff}
-.qtitle{font-size:21px;font-weight:800}
-.qdesc{color:#4d5180;margin-top:2px;font-size:16px}
+.qtitle{font-size:21px;font-weight:800;letter-spacing:-.2px}
+.qdesc{color:var(--sub);margin-top:2px;font-size:16px}
 .qdesc b{color:#c0392b}
+.qdesc b.mvn{display:inline-block;margin-top:6px;background:var(--move-soft);color:var(--move);border-radius:10px;padding:4px 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{border:2px solid #c9cdea;background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn{display:inline-block;margin-top:10px;margin-right:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px;border:0}
-.btn.big{font-size:20px;padding:16px 26px;background:var(--accent);color:#14172e}
-.qcheck{flex:none;width:62px;height:62px;border-radius:16px;border:3px solid #c9cdea;background:#fff;font-size:30px;color:transparent}
-.quest.done .qcheck{background:var(--ok);border-color:var(--ok);color:#fff}
-.hero{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:28px;text-align:center}
+.chip{border:1.5px solid #cfd6e8;background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 0 var(--accent-shadow)}
+.btn{display:inline-block;margin-top:10px;margin-right:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px;border:0;box-shadow:0 3px 0 var(--accent-shadow)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-shadow)}
+.btn.big{font-size:20px;padding:16px 28px;border-radius:16px;margin-right:0}
+.qcheck{flex:none;width:62px;height:62px;border-radius:18px;border:2.5px dashed #c3cbe0;background:#fafbff;font-size:30px;color:transparent}
+.quest.now .qcheck{border-color:var(--accent);background:#fff}
+.quest.done .qcheck{background:var(--ok);border:2.5px solid var(--ok);color:#fff}
+/* 안내 화면(수업 시간, 종료 등) */
+.hero{position:relative;overflow:hidden;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:34px 28px 28px;text-align:center;box-shadow:var(--shadow)}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
 .hero .emo{font-size:60px}
-.hsub{color:#c9cdf0;font-weight:700}
-.htitle{font-size:40px;font-weight:900;margin:6px 0 16px;color:var(--gold)}
-.hero p{color:#d9dcf7;margin:6px 0}
-.infos{display:grid;gap:12px;text-align:left;margin-bottom:8px}
-.info{background:var(--card);color:var(--ink);border-radius:16px;padding:14px 18px}
-.info h4{margin:0 0 4px;font-size:14px;color:var(--muted)}
+.hsub{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:15px;border-radius:999px;padding:4px 16px}
+.htitle{font-size:40px;font-weight:900;letter-spacing:-.6px;margin:8px 0 16px;color:var(--ink)}
+.hero p{color:var(--sub);margin:6px 0;font-weight:600}
+.infos{display:grid;gap:12px;text-align:left;margin-bottom:10px}
+.info{background:var(--accent-soft);color:var(--ink);border-radius:16px;padding:14px 18px}
+.info h4{margin:0 0 4px;font-size:14px;color:var(--accent-ink)}
 .info p{margin:0;font-size:20px;font-weight:700;color:var(--ink)}
-.hint{margin-top:16px;color:#c9cdf0}
-.ghostw{margin-top:16px;background:transparent;color:#c9cdf0;border:1px solid #6a70a8;border-radius:10px;padding:8px 14px}
-.panel{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
-.panel h3{margin:0 0 8px;font-size:16px;color:var(--gold)}
+.hint{margin-top:16px;color:var(--sub);font-weight:600}
+.ghostw{margin-top:16px;background:#fff;color:var(--sub);border:1px solid #cfd6e8;border-radius:10px;padding:8px 14px}
+/* 옆쪽 정보 */
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--accent-ink)}
 .tt{list-style:none;margin:0;padding:0}
-.tt li{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:10px}
-.tt .n{width:26px;height:26px;border-radius:50%;background:#0e1022;text-align:center;font-size:14px;line-height:26px;font-weight:800}
+.tt li{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:12px}
+.tt .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--sub);text-align:center;font-size:14px;line-height:26px;font-weight:800}
 .tt .s{flex:1;font-weight:700}
-.tt .t{font-size:13px;color:#b9bde6;font-variant-numeric:tabular-nums}
+.tt .mv{font-style:normal;font-size:11px;font-weight:800;background:var(--move-soft);color:var(--move);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.tt .t{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
 .tt li.past{opacity:.45}
-.tt li.cur{background:var(--accent);color:#14172e}
-.tt li.cur .t{color:#14172e}
-.tt li.nxt{outline:2px dashed var(--accent)}
+.tt li.cur{background:var(--accent);color:#fff}
+.tt li.cur .n{background:rgba(255,255,255,.25);color:#fff}
+.tt li.cur .t{color:#fff}
+.tt li.cur .mv{background:rgba(255,255,255,.9)}
+.tt li.nxt{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent-2)}
+.panel.notice{background:#fff9e0;border-color:#f1d98a}
+.panel.notice h3{color:#8a5a00}
 .notice p{margin:0;white-space:pre-wrap}
-footer{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 20px;max-width:1200px;margin:0 auto;font-size:13px;color:#8d93c7}
-footer button{background:transparent;border:1px solid #4a5090;color:#8d93c7;border-radius:8px;padding:6px 12px;font-size:13px}
-.layer{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(8,10,24,.75);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+footer{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 20px;max-width:1200px;margin:0 auto;font-size:13px;color:var(--muted)}
+footer button{background:#fff;border:1px solid #cfd6e8;color:var(--sub);border-radius:8px;padding:6px 12px;font-size:13px}
+/* 알림 창, 교사용 화면 */
+.layer{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(30,36,64,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .layer:empty{display:none}
 #alertLayer{z-index:60}
-.alertbox{background:var(--gold);color:#3a2c00;border-radius:22px;padding:30px;width:min(520px,100%);text-align:center}
-.alertbox .emo{font-size:56px}
-.alertbox h2{margin:6px 0;font-size:28px}
-.alertbox p{font-size:19px;margin:6px 0 18px}
-.alertbox button{border:0;border-radius:12px;background:#3a2c00;color:#fff;font-weight:800;font-size:20px;padding:12px 34px}
-.modal{background:#fff;color:#1f2247;border-radius:16px;width:min(1000px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;font-size:15px}
+.alertbox{background:linear-gradient(180deg,#fff8d9,#ffe27a);color:#4a3200;border:3px solid var(--gold);border-radius:26px;padding:30px;width:min(540px,100%);text-align:center;box-shadow:0 20px 50px rgba(30,36,64,.3)}
+.alertbox .emo{font-size:60px}
+.alertbox h2{margin:6px 0;font-size:29px;letter-spacing:-.4px}
+.alertbox p{font-size:20px;font-weight:600;margin:8px 0 20px}
+.alertbox button{border:0;border-radius:14px;background:#4a3200;color:#fff;font-weight:800;font-size:20px;padding:12px 38px}
+.alertbox.move{background:linear-gradient(180deg,#f1f6ff,#c9dcff);color:#132f6b;border-color:#2563eb}
+.alertbox.move button{background:#1d4fc4}
+.modal{background:#fff;color:#1f2247;border-radius:18px;width:min(1000px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;font-size:15px;box-shadow:0 20px 50px rgba(30,36,64,.3)}
 .modal.small{width:min(420px,100%);padding:22px;display:block}
 .modal h2{margin:0;font-size:20px}
 .mhead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #e1e3f0}
 .mhead .mnote{flex:1;color:#6d7196;font-size:13px}
 .tabs{display:flex;gap:4px;padding:8px 14px 0;border-bottom:1px solid #e1e3f0;overflow-x:auto}
 .tabs button{border:0;background:transparent;padding:10px 14px;font-weight:700;color:#6d7196;border-bottom:3px solid transparent;white-space:nowrap}
-.tabs button.on{color:#1f2247;border-bottom-color:#4c6fff}
+.tabs button.on{color:#1f2247;border-bottom-color:#2563eb}
 .tbody{padding:16px 18px;overflow:auto;flex:1}
 .mfoot{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #e1e3f0}
+.mfoot .err{flex:1;margin:0;min-height:0;font-weight:700}
 .modal input,.modal textarea{border:1px solid #c5c9e0;border-radius:8px;padding:7px 9px;width:100%;background:#fff;color:#1f2247}
 .modal table{border-collapse:collapse;width:100%}
 .modal th,.modal td{padding:4px;text-align:left;vertical-align:top;font-size:14px}
@@ -109,16 +139,17 @@ footer button{background:transparent;border:1px solid #4a5090;color:#8d93c7;bord
 .frow label{font-weight:700;min-width:120px}
 .frow input{width:auto;flex:1;min-width:140px}
 .frow input.short{flex:none;width:150px;min-width:0}
-.primary{background:#4c6fff;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:800}
+.primary{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:800}
 .ghost{background:#fff;color:#4d5180;border:1px solid #c5c9e0;border-radius:10px;padding:8px 14px}
 .err{color:#d63031;font-size:14px;min-height:20px;margin:6px 0}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#1f2247;font-weight:700;border-radius:12px;padding:10px 18px;z-index:70;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;border-radius:12px;padding:10px 18px;z-index:70;box-shadow:0 8px 24px rgba(30,36,64,.3);max-width:92vw}
 </style>
 </head>
 <body data-mode="before">
 <header class="top">
+  <div class="logo">🧭</div>
   <div class="brand"><div class="cls" id="cls">우리 반</div><div class="ttl">퀘스트 보드</div></div>
   <div class="mode"><span class="badge" id="modeBadge">준비 중</span></div>
   <div class="clock"><b id="clock">--:--</b><span id="dateTxt"></span></div>
@@ -200,6 +231,9 @@ const DEFAULT_CONFIG = {
   choices: ["익힘책", "글씨쓰기", "독서", "주간 학습지", "똑수탐", "어제 덜 한 활동"],
   statusDeadline: "08:50",
   statusWarnMin: 5,
+  // 이동수업 과목과, 수업 시작 몇 분 전에 알림을 띄울지(0이면 끔)
+  moveSubjects: ["도덕", "체육", "영어"],
+  moveWarnMin: 5,
   alarms: []
 };
 
@@ -247,6 +281,8 @@ function normalize(c) {
   if (!Array.isArray(out.alarms)) out.alarms = [];
   if (!isTime(out.statusDeadline)) out.statusDeadline = DEFAULT_CONFIG.statusDeadline;
   out.statusWarnMin = Number(out.statusWarnMin) || 0;
+  if (!Array.isArray(out.moveSubjects)) out.moveSubjects = clone(DEFAULT_CONFIG.moveSubjects);
+  out.moveWarnMin = Math.max(0, Number(out.moveWarnMin) || 0);
   return out;
 }
 function readCache() { try { return JSON.parse(store.get("qb-config-cache")); } catch (e) { return null; } }
@@ -272,6 +308,7 @@ function cleanupRecords() {
 /* =====================================================================
    4. 지금이 어떤 시간인지 계산
    ===================================================================== */
+function isMove(subject) { return !!subject && cfg.moveSubjects.indexOf(subject) >= 0; }
 function dayPeriods(d) {
   const key = dateKey(d), wd = d.getDay();
   const base = (wd >= 1 && wd <= 5) ? (cfg.timetable[wd] || []) : [];
@@ -282,7 +319,7 @@ function dayPeriods(d) {
     let subject = o.subject ? o.subject : (base[i - 1] || "");
     if (subject === "없음" || subject === "-") subject = "";
     const materials = o.materials ? o.materials : (cfg.subjects[subject] || "");
-    out.push({ n: i, subject: subject, materials: materials, note: o.note || "" });
+    out.push({ n: i, subject: subject, materials: materials, note: o.note || "", move: isMove(subject) });
   }
   return out;
 }
@@ -359,6 +396,12 @@ function prepDesc(p) {
   if (p.note) s += "<br>오늘 배울 내용: " + nl(p.note);
   return s;
 }
+const fmtMin = m => pad(Math.floor(m / 60)) + ":" + pad(Math.floor(m % 60));
+function moveNote(p) {
+  if (!p.move) return "";
+  const w = cfg.moveWarnMin;
+  return '<br><b class="mvn">🚶 이동수업이에요. ' + (w > 0 ? fmtMin(p.start - w) + "까지 " : "") + "준비물을 챙겨서 줄을 서요.</b>";
+}
 function buildQuests(st, rec) {
   const q = [];
   const type = mainTypeOf(st.wd);
@@ -373,7 +416,7 @@ function buildQuests(st, rec) {
 
   if (st.mode === "morning") {
     const p = st.active[0];
-    q.push({ id: "prep-m", icon: "🎒", title: "필기구와 교과서 준비하기", desc: p.n + "교시 " + esc(p.subject) + " · " + prepDesc(p) });
+    q.push({ id: "prep-m", icon: "🎒", title: "필기구와 교과서 준비하기", desc: p.n + "교시 " + esc(p.subject) + " · " + prepDesc(p) + moveNote(p) });
     if (type) q.push(mainQuest(type, false));
     q.push({ id: "stat-m", icon: "📊", title: "상태창 관리하기", desc: "끝낸 활동을 상태창에 체크해요. <span id=\"dlTxt\"></span>", links: statLink });
     if (carryQuest) q.push(carryQuest);
@@ -385,7 +428,7 @@ function buildQuests(st, rec) {
     });
   } else if (st.mode === "break") {
     const nx = st.next;
-    if (nx) q.push({ id: "prep-" + nx.n, icon: "🎒", title: nx.n + "교시 " + nx.subject + " 준비하기", desc: prepDesc(nx), rawTitle: true });
+    if (nx) q.push({ id: "prep-" + nx.n, icon: nx.move ? "🚶" : "🎒", title: nx.n + "교시 " + nx.subject + (nx.move ? " 준비하고 줄 서기" : " 준비하기"), desc: prepDesc(nx) + moveNote(nx), rawTitle: true });
     if (type) {
       const m = mainQuest(type, true);
       if (rec.done.main) m.desc = "아침에 이미 끝냈어요. 잘했어요!";
@@ -439,12 +482,12 @@ function questView(st, rec, quests) {
 }
 function classView(st) {
   const p = st.cur, nx = st.next;
-  return '<div class="hero"><div class="hsub">지금은 수업 시간</div>' +
+  return '<div class="hero"><div class="hsub">지금은 수업 시간' + (p.move ? " · 이동수업" : "") + "</div>" +
     '<div class="htitle">' + p.n + "교시 · " + esc(p.subject) + "</div>" +
     '<div class="infos"><div class="info"><h4>준비물</h4><p>' + esc(p.materials || "교과서, 필기구") + "</p></div>" +
     (p.note ? '<div class="info"><h4>오늘 배울 내용</h4><p>' + nl(p.note) + "</p></div>" : "") + "</div>" +
     '<a class="btn big" href="' + esc(safeUrl(cfg.links.padlet)) + '" target="_blank" rel="noopener">📌 우리 반 패들렛 열기</a>' +
-    '<div class="hint">' + (nx ? "다음 수업: " + nx.n + "교시 " + esc(nx.subject) : "오늘의 마지막 수업이에요. 끝나면 하교 퀘스트가 열려요.") + "</div></div>";
+    '<div class="hint">' + (nx ? "다음 수업: " + nx.n + "교시 " + esc(nx.subject) + (nx.move ? " (이동수업)" : "") : "오늘의 마지막 수업이에요. 끝나면 하교 퀘스트가 열려요.") + "</div></div>";
 }
 function renderMain(st, rec, mode) {
   currentQuests = [];
@@ -469,7 +512,7 @@ function renderSide(st, mode) {
       else if (p.end <= st.t) c = "past";
       else if (!st.cur && st.next && st.next.n === p.n && (mode === "morning" || mode === "break")) c = "nxt";
       const c0 = st.sch.classes[p.n - 1];
-      h += '<li class="' + c + '"><span class="n">' + p.n + '</span><span class="s">' + esc(p.subject) + '</span><span class="t">' + esc(c0.start) + "</span></li>";
+      h += '<li class="' + c + '"><span class="n">' + p.n + '</span><span class="s">' + esc(p.subject) + (p.move ? '<em class="mv">이동</em>' : "") + '</span><span class="t">' + esc(c0.start) + "</span></li>";
     });
     h += "</ol></div>";
   }
@@ -539,23 +582,43 @@ function beep(notes) {
 const SND_DONE = [[660, 0, 0.12], [880, 0.12, 0.18]];
 const SND_ALARM = [[880, 0, 0.25], [880, 0.35, 0.25], [880, 0.7, 0.25], [1175, 1.05, 0.5]];
 
-function alarmList() {
+// 이동수업(도덕, 체육, 영어 등) 시작 전에 띄울 알림 목록
+function moveAlarms(st) {
+  const warn = cfg.moveWarnMin, list = [];
+  if (!(warn > 0)) return list;
+  st.active.forEach((p, i) => {
+    if (!p.move) return;
+    const prev = st.active[i - 1];
+    if (prev && prev.subject === p.subject) return;      // 같은 과목 연속 수업은 이미 이동해 있음
+    let t = p.start - warn;
+    if (prev && t < prev.end) t = prev.end;               // 앞 수업 시간에는 울리지 않음
+    const left = Math.round(p.start - t);
+    list.push({
+      id: "mv" + p.n + "-" + p.start, t: t, until: Math.max(p.start, t + 2), kind: "move", emo: "🚶",
+      title: p.n + "교시 " + p.subject + (left >= 1 ? " 이동수업 " + left + "분 전!" : " 이동수업 시간이에요!"),
+      text: "수업 준비물을 챙겨서 줄을 서요.\n준비물: " + (p.materials || "교과서, 필기구")
+    });
+  });
+  return list;
+}
+function alarmList(st) {
   const dl = toMin(cfg.statusDeadline), list = [];
   if (cfg.statusWarnMin > 0) list.push({ id: "warn", t: dl - cfg.statusWarnMin, emo: "⏳", title: "상태창 마감 " + cfg.statusWarnMin + "분 전!", text: cfg.statusDeadline + "까지 상태창 정리를 마무리해요." });
   list.push({ id: "dead", t: dl, emo: "⏰", title: cfg.statusDeadline + "이 되었어요!", text: "상태창 정리를 마무리하고 닫아요. 이제 선택활동을 할 시간이에요." });
   cfg.alarms.forEach((a, i) => { if (isTime(a.time)) list.push({ id: "c" + i + "-" + a.time, t: toMin(a.time), emo: "🔔", title: a.time + " 알림", text: a.text }); });
+  moveAlarms(st).forEach(a => list.push(a));
   return list.sort((a, b) => a.t - b.t);
 }
 function checkAlarms(st) {
   if (st.mode === "off") return;
   const rec = loadRec(st.key);
   let show = null;
-  alarmList().forEach(a => {
-    if (st.t >= a.t && st.t < a.t + 10 && !rec.fired[a.id]) { rec.fired[a.id] = 1; show = a; }
+  alarmList(st).forEach(a => {
+    if (st.t >= a.t && st.t < (a.until != null ? a.until : a.t + 10) && !rec.fired[a.id]) { rec.fired[a.id] = 1; show = a; }
   });
   if (!show) return;
   saveRec(st.key, rec);
-  $("alertLayer").innerHTML = '<div class="alertbox"><div class="emo">' + show.emo + "</div><h2>" + esc(show.title) + "</h2><p>" + esc(show.text) + '</p><button data-action="closeAlert">확인</button></div>';
+  $("alertLayer").innerHTML = '<div class="alertbox' + (show.kind === "move" ? " move" : "") + '"><div class="emo">' + show.emo + "</div><h2>" + esc(show.title) + "</h2><p>" + nl(show.text) + '</p><button data-action="closeAlert">확인</button></div>';
   beep(SND_ALARM);
 }
 function toast(msg) {
@@ -596,7 +659,7 @@ function initFirebase() {
         } catch (e) {}
       }
       setSync("선생님 자료와 연결됨");
-    }, () => setSync("연결 오류 (저장된 내용으로 표시 중)"));
+    }, e => setSync("연결 오류" + (e && e.code ? " [" + e.code + "]" : "") + " (저장된 내용으로 표시 중)"));
   } catch (e) { fbReady = false; setSync("연결 오류 (저장된 내용으로 표시 중)"); }
 }
 
@@ -672,11 +735,13 @@ function tabBody() {
       '<div class="frow"><label>아침 신문 주소</label><input id="st-news" value="' + esc(D.links.news) + '"></div>' +
       '<div class="frow"><label>상태창 주소</label><input id="st-stat" value="' + esc(D.links.stat) + '"></div>' +
       '<div class="frow"><label>상태창 마감 시각</label><input class="short" type="time" id="st-dl" value="' + esc(D.statusDeadline) + '"><label style="min-width:0">미리 알림(분 전, 0이면 끔)</label><input class="short" type="number" min="0" max="30" id="st-warn" value="' + esc(D.statusWarnMin) + '"></div>' +
+      '<div class="frow"><label>이동수업 과목</label><input id="st-move" value="' + esc(D.moveSubjects.join(", ")) + '"><label style="min-width:0">수업 전 알림(분 전, 0이면 끔)</label><input class="short" type="number" min="0" max="20" id="st-mwarn" value="' + esc(D.moveWarnMin) + '"></div>' +
+      '<p class="help">이동수업 과목은 쉼표로 구분하며, 시간표에 적은 과목 이름과 같아야 합니다. 수업 시작 전에 "준비물을 챙겨서 줄을 서요" 알림이 뜹니다.</p>' +
       '<div><b>선택활동 목록</b> <span class="help">(한 줄에 하나씩)</span><textarea rows="6" id="st-choices">' + esc(D.choices.join("\n")) + "</textarea></div>" +
       '<div style="margin-top:10px"><b>추가 시간 알림</b> <span class="help">(한 줄에 하나씩, 예: 12:15 양치를 마무리해요)</span><textarea rows="3" id="st-alarms">' + esc(D.alarms.map(a => a.time + " " + a.text).join("\n")) + "</textarea></div>";
   }
   // 미리보기
-  const ps = [["morning", "아침활동"], ["alarm", "상태창 마감 직전"], ["class", "첫 수업"], ["break", "쉬는 시간"], ["lunch", "점심시간"], ["dismiss", "하교 시간"], ["closed", "종료 후"]];
+  const ps = [["morning", "아침활동"], ["alarm", "상태창 마감 직전"], ["move", "이동수업 알림"], ["class", "첫 수업"], ["break", "쉬는 시간"], ["lunch", "점심시간"], ["dismiss", "하교 시간"], ["closed", "종료 후"]];
   return '<p class="help">화면이 시간에 따라 자동으로 바뀌므로, 원하는 시각의 화면을 미리 볼 수 있습니다. 이 기기에서만 적용되며 저장된 내용을 기준으로 보여 줍니다. 미리보기를 시작하면 교사용 화면이 닫히니 먼저 저장해 주세요.</p>' +
     '<div class="frow"><label>날짜</label><input class="short" type="date" id="pv-date" value="' + esc(T.date) + '"><label style="min-width:0">시각</label><input class="short" type="time" id="pv-time" value="08:40"><button class="primary" data-action="simApply">이 시각으로 보기</button></div>' +
     '<div class="presets">' + ps.map(p => '<button class="ghost" data-action="simPreset" data-k="' + p[0] + '">' + p[1] + "</button>").join("") + "</div>";
@@ -687,7 +752,7 @@ function renderTeacher() {
     (fbReady ? "저장하면 모든 태블릿에 반영됩니다." : "연동 전 상태입니다. 저장한 내용은 이 기기에만 남습니다.") +
     '</span><button class="ghost" data-action="closeTeacher">닫기</button></div><div class="tabs">' +
     tabs.map(t => '<button data-action="tab" data-tab="' + t[0] + '" class="' + (T.tab === t[0] ? "on" : "") + '">' + t[1] + "</button>").join("") +
-    '</div><div class="tbody">' + tabBody() + '</div><div class="mfoot"><button class="primary" data-action="save">저장하기</button></div></div>';
+    '</div><div class="tbody">' + tabBody() + '</div><div class="mfoot"><span class="err" id="saveMsg"></span><button class="primary" data-action="save">저장하기</button></div></div>';
 }
 function collectTab() {
   if (!T) return;
@@ -728,6 +793,8 @@ function collectTab() {
     D.links = { padlet: val("st-padlet"), news: val("st-news"), stat: val("st-stat") };
     D.statusDeadline = val("st-dl") || D.statusDeadline;
     D.statusWarnMin = Math.max(0, Number(val("st-warn")) || 0);
+    D.moveSubjects = val("st-move").split(/[,\n]/).map(s => s.trim()).filter(Boolean);
+    D.moveWarnMin = Math.max(0, Number(val("st-mwarn")) || 0);
     D.choices = val("st-choices").split("\n").map(s => s.trim()).filter(Boolean);
     D.alarms = val("st-alarms").split("\n").map(s => {
       const m = s.trim().match(/^(\d{1,2}):(\d{2})\s+(.+)$/);
@@ -819,12 +886,22 @@ const actions = {
     const done = () => {
       cfg = next;
       store.set("qb-config-cache", JSON.stringify(cfg));
+      const sm = $("saveMsg"); if (sm) sm.textContent = "";
       toast("저장했습니다.");
       refresh();
     };
     if (!fbReady) { done(); return; }
     db.collection("classroom").doc("main").set({ json: JSON.stringify(next), updatedAt: Date.now() })
-      .then(done).catch(e => toast("저장하지 못했습니다: " + (e && e.code ? e.code : "연결 오류")));
+      .then(done).catch(e => {
+        const code = e && e.code ? e.code : "연결 오류";
+        let msg = "저장하지 못했습니다: " + code;
+        if (code === "permission-denied") {
+          const em = (auth && auth.currentUser && auth.currentUser.email) || TEACHER_EMAIL;
+          msg = "저장 권한이 없습니다(permission-denied). Firestore 규칙에 적힌 이메일이 " + em + " 와 똑같은지, 규칙을 '게시'했는지 확인해 주세요.";
+        }
+        const sm = $("saveMsg"); if (sm) sm.textContent = msg;
+        toast("저장하지 못했습니다.");
+      });
   },
   simApply() {
     const date = val("pv-date") || dateKey(new Date()), time = val("pv-time");
@@ -836,6 +913,12 @@ const actions = {
     const d = parseDate(date);
     const st = getState(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0));
     if (!st.active.length) { toast("그 날짜에는 수업이 없습니다."); return; }
+    if (el.dataset.k === "move") {
+      const mv = moveAlarms(st);
+      if (!mv.length) { toast("그 날짜에는 이동수업 알림이 없습니다."); return; }
+      startSim(date, mv[0].t + 0.02);
+      return;
+    }
     const a = st.active, last = a[a.length - 1], s = st.sch;
     const m = {
       morning: toMin(s.morning.start) + 10,
