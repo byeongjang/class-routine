@@ -797,6 +797,7 @@ function moveNote(p) {
 const BASE_DEF = {
   morning: [
     { k: "prep", icon: "🎒", name: "필기구와 교과서 준비하기", edit: "title", note: "설명에는 1교시 과목과 준비물이 자동으로 들어가요." },
+    { k: "move", icon: "🚶", name: "1교시 이동수업 줄 서기", edit: "", note: "1교시가 이동수업인 날에만 나와요. 줄 설 시각이 자동으로 들어가요. 끄면 '필기구와 교과서 준비하기' 설명에 이동수업 안내가 함께 붙어요." },
     { k: "main", icon: "📰", name: "아침 신문 읽기 / 동시필사", edit: "", note: "요일에 따라 자동으로 바뀌어요. 월·목은 신문, 화·금은 동시필사, 수요일은 나오지 않아요." },
     { k: "stat", icon: "📊", name: "상태창 관리하기", desc: "끝낸 활동을 상태창에 체크해요.", edit: "all", note: "설명 뒤에 상태창 마감 시각이 자동으로 붙어요." },
     { k: "carry", icon: "🔁", name: "지난번에 덜 한 활동 보충하기", edit: "", note: "지난 수업일에 신문·동시필사를 못 끝낸 경우에만 나와요." },
@@ -804,7 +805,8 @@ const BASE_DEF = {
   ],
   break: [
     { k: "early", icon: "⏰", name: "5분 일찍 들어왔나요?", edit: "", note: "중간놀이·점심시간에만 나와요. 몇 분 일찍인지는 '알림·링크' 탭에서 정해요." },
-    { k: "prep", icon: "🎒", name: "다음 수업 준비하기", edit: "", note: "다음 수업 과목과 준비물, 이동수업 안내가 자동으로 들어가요." },
+    { k: "prep", icon: "🎒", name: "다음 수업 준비하기", edit: "", note: "다음 수업이 일반 수업일 때 나와요. 과목과 준비물이 자동으로 들어가요." },
+    { k: "move", icon: "🚶", name: "이동수업 준비하고 줄 서기", edit: "", note: "다음 수업이 이동수업일 때 '다음 수업 준비하기' 대신 나와요. 과목·준비물·줄 설 시각이 자동으로 들어가요. 끄면 '다음 수업 준비하기'가 이동수업 안내와 함께 나와요." },
     { k: "main", icon: "📰", name: "신문 읽기 / 동시필사 마저 하기", edit: "", note: "아침에 끝냈다면 '이미 끝낸 퀘스트'로 접혀요." },
     { k: "carry", icon: "🔁", name: "지난번에 덜 한 활동 보충하기", edit: "", note: "지난 수업일에 못 끝낸 경우에만 나와요." },
     { k: "stat", icon: "📊", name: "상태창 관리하기", desc: "끝낸 활동이 있으면 상태창에 체크해요.", edit: "all" }
@@ -881,7 +883,9 @@ function buildQuests(st, rec) {
   if (st.mode === "morning") {
     g = "morning";
     const p = st.active[0];
-    q.push({ id: "prep-m", bk: "prep", icon: "🎒", title: "필기구와 교과서 준비하기", desc: p.n + "교시 " + esc(p.subject) + " · " + prepDesc(p) + moveNote(p) });
+    const mvOn = p.move && (cfg.quests.base["morning.move"] || {}).on !== false;
+    q.push({ id: "prep-m", bk: "prep", icon: "🎒", title: "필기구와 교과서 준비하기", desc: p.n + "교시 " + esc(p.subject) + " · " + prepDesc(p) + (mvOn ? "" : moveNote(p)) });
+    if (mvOn) q.push({ id: "move-m", bk: "move", icon: "🚶", title: p.n + "교시 " + p.subject + " 이동수업 줄 서기", desc: moveNote(p).replace(/^<br>/, "") });
     if (type) q.push(Object.assign(mainQuest(type, false), { bk: "main" }));
     q.push({ id: "stat-m", bk: "stat", icon: "📊", title: "상태창 관리하기", desc: "끝낸 활동을 상태창에 체크해요. <span id=\"dlTxt\"></span>", links: statLink });
     if (carryQuest) q.push(carryQuest);
@@ -899,7 +903,10 @@ function buildQuests(st, rec) {
       id: "early-" + nx.n, bk: "early", icon: pl.sub === "lunch" ? "🏃" : "⏰", title: cfg.playEarlyMin + "분 일찍 들어왔나요?",
       desc: "친구들과 사이좋게, 안전하게 놀고 돌아왔다면 체크해요.<br><b class=\"pln\">" + fmtMin(pl.back) + "까지 교실에 들어오기</b>"
     });
-    if (nx) q.push({ id: "prep-" + nx.n, bk: "prep", icon: nx.move ? "🚶" : "🎒", title: nx.n + "교시 " + nx.subject + (nx.move ? " 준비하고 줄 서기" : " 준비하기"), desc: prepDesc(nx) + moveNote(nx), rawTitle: true });
+    // 다음 수업이 이동수업이면 '이동수업 준비하고 줄 서기'(따로 순서·켜기 가능), 아니면 '다음 수업 준비하기'
+    const mvB = nx && nx.move && (cfg.quests.base["break.move"] || {}).on !== false;
+    if (mvB) q.push({ id: "prep-" + nx.n, bk: "move", icon: "🚶", title: nx.n + "교시 " + nx.subject + " 준비하고 줄 서기", desc: prepDesc(nx) + moveNote(nx), rawTitle: true });
+    else if (nx) q.push({ id: "prep-" + nx.n, bk: "prep", icon: "🎒", title: nx.n + "교시 " + nx.subject + " 준비하기", desc: prepDesc(nx) + moveNote(nx), rawTitle: true });
     if (type) q.push(Object.assign(mainQuest(type, true), { bk: "main" }));
     if (carryQuest) q.push(carryQuest);
     q.push({ id: "stat-b" + (nx ? nx.n : 0), bk: "stat", icon: "📊", optional: true, title: "상태창 관리하기", desc: "끝낸 활동이 있으면 상태창에 체크해요.", links: statLink });
@@ -1491,7 +1498,7 @@ function qSampleState(g, slot) {
     const at = m => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, Math.round(m * 60));
     const base = getState(at(720)), a = base.active;
     if (a.length < 2) continue;
-    if (g === "morning") return getState(at(toMin(base.sch.morning.start) + 10));
+    if (g === "morning") { if (slot === "m1" && !a[0].move) continue; return getState(at(toMin(base.sch.morning.start) + 10)); }
     if (g === "dismiss") { const ds = dismissStart(base.sch, a[a.length - 1]); return ds == null ? null : getState(at(ds + 1)); }
     const ls = toMin(base.sch.lunch.start);
     const gaps = a.slice(1).map((p, j) => ({ prev: a[j], next: p, lunch: ls >= a[j].end && ls < p.start }));
@@ -1499,8 +1506,10 @@ function qSampleState(g, slot) {
     if (slot === "lunch") gp = gaps.find(x => x.lunch);
     else if (slot === "mid") gp = gaps.find(x => !x.lunch && x.next.start - x.prev.end >= cfg.playMinBreak);
     else if (/^after-/.test(slot)) gp = gaps.find(x => x.prev.n === Number(slot.slice(6)));
+    else if (slot === "mv") gp = gaps.find(x => x.next.move);
+    else if (slot === "pv") gp = gaps.find(x => !x.next.move);
     else gp = gaps.find(x => !x.lunch && x.next.start - x.prev.end >= cfg.playMinBreak) || gaps[0];
-    if (!gp) return null;
+    if (!gp) continue;
     return getState(at(gp.lunch ? ls + 1 : gp.prev.end + 0.5));
   }
   return null;
@@ -1516,7 +1525,8 @@ function qePrev() {
     }
     const o = T.draft.quests.base[t.g + "." + t.bk] || {};
     if (o.on === false && !t.d.fixed) return '<p class="pvn">지금은 꺼져 있어서 학생 화면에 나오지 않아요.</p>';
-    const st = qSampleState(t.g, t.bk === "early" ? "mid" : t.g);
+    const slot = t.bk === "early" ? "mid" : t.bk === "move" ? (t.g === "morning" ? "m1" : "mv") : (t.g === "break" && t.bk === "prep") ? "pv" : t.g;
+    const st = qSampleState(t.g, slot);
     const q = st ? buildQuests(st, blank).find(x => x.ok === "b:" + t.bk) : null;
     if (q) return questCard(q, false, true, blank, true);
     return '<p class="pvn">이 퀘스트는 조건이 맞는 날에만 나와서, 지금 시간표로는 미리 볼 수 없어요.</p>' +
