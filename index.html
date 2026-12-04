@@ -210,8 +210,71 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 .vopt.on svg{color:var(--accent)}
 .vopt.on .vck{background:var(--accent);border-color:var(--accent);color:#fff}
 .vclose{display:block;margin:8px auto 0}
-/* 피씨 모드: 큰 화면·교실 TV에서 멀리서도 읽히도록 화면 요소를 키웁니다 */
-body[data-view=pc] .top,body[data-view=pc] .timebar,body[data-view=pc] .wrap,body[data-view=pc] footer,body[data-view=pc] .alertbox,body[data-view=pc] .donebox,body[data-view=pc] .vbox,body[data-view=pc] .drawer,body[data-view=pc] .dhandle{zoom:1.35}
+/* 피씨 모드(교실 TV): 화면 폭에 맞춰 전체를 키워 교실 뒤에서도 읽히게 하고, 넓은 화면에서는 오른쪽에 오늘의 시간표를 늘 펼쳐 둡니다.
+   --pcz(확대 배율)와 --pcside(시간표 폭)는 화면 크기에 맞춰 fitPc()가 정합니다. */
+body[data-view=pc] .top,body[data-view=pc] .timebar,body[data-view=pc] .sim,body[data-view=pc] .wrap,body[data-view=pc] footer,body[data-view=pc] .alertbox,body[data-view=pc] .donebox,body[data-view=pc] .vbox,body[data-view=pc] .drawer,body[data-view=pc] .dhandle{zoom:var(--pcz,1.35)}
+body[data-view=pc] .wrap,body[data-view=pc] footer{max-width:none}
+body[data-view=pc] .wrap{padding:18px 24px 20px}
+body[data-view=pc] .top{padding:10px 24px}
+body[data-view=pc] .brand .ttl{font-size:20px}
+body[data-view=pc] .badge{height:40px;font-size:20px;padding:0 16px;border-radius:10px}
+body[data-view=pc] .badge::before{width:10px;height:10px}
+body[data-view=pc] .clock b{font-size:38px}
+body[data-view=pc] .clock span{font-size:15px}
+body[data-view=pc] .timebar{height:50px}
+body[data-view=pc] .timebar i{height:6px}
+body[data-view=pc] .timebar span{font-size:22px;line-height:46px;font-weight:700;color:var(--ink)}
+body[data-view=pc] .qhead h1{font-size:30px}
+body[data-view=pc] .qhead p{font-size:18px;margin-bottom:14px}
+body[data-view=pc] .progbar{height:12px}
+body[data-view=pc] .prog b{font-size:17px}
+body[data-view=pc] .quest{gap:16px;padding:16px 20px}
+body[data-view=pc] .qicon{width:54px;height:54px;border-radius:12px;font-size:29px}
+body[data-view=pc] .tag{font-size:14px;padding:2px 10px}
+body[data-view=pc] .qtitle{font-size:24px}
+body[data-view=pc] .quest.now .qtitle{font-size:28px}
+body[data-view=pc] .qdesc{font-size:18px}
+body[data-view=pc] .qdesc b.mvn,body[data-view=pc] .qdesc b.pln{font-size:17px}
+body[data-view=pc] .qcheck{width:58px;height:58px;border-radius:12px;font-size:28px}
+body[data-view=pc] .chip{height:42px;font-size:17px}
+body[data-view=pc] .btn{font-size:17px;min-height:44px}
+body[data-view=pc] .btn.big{min-height:58px;font-size:20px}
+body[data-view=pc] .allclear{font-size:19px}
+body[data-view=pc] .hero{padding:36px 28px 28px}
+body[data-view=pc] .hsub{font-size:16px}
+body[data-view=pc] .htitle{font-size:46px}
+body[data-view=pc] .hero p,body[data-view=pc] .hint{font-size:19px}
+body[data-view=pc] .info h4{font-size:16px}
+body[data-view=pc] .info p{font-size:24px}
+body[data-view=pc] .panel h3{font-size:15px}
+body[data-view=pc] .notice p{font-size:20px}
+body[data-view=pc] .aside summary{font-size:17px}
+body[data-view=pc] .alertbox{width:min(560px,100%)}
+body[data-view=pc] .alertbox h2{font-size:30px}
+body[data-view=pc] .alertbox p{font-size:21px}
+body[data-view=pc] .dpick{font-size:19px}
+body[data-view=pc] .drow .n{width:32px;height:32px;line-height:32px;font-size:16px}
+body[data-view=pc] .drow .s{font-size:20px}
+body[data-view=pc] .drow .t{font-size:14px}
+body[data-view=pc] .drow .now{font-size:14px}
+body[data-view=pc] .goal p{font-size:17px}
+body[data-view=pc] .dhead b{font-size:20px}
+/* 넓은 화면(가로 1100px 이상): 시간표를 서랍 대신 오른쪽 칸에 늘 펼쳐 둡니다 */
+body[data-view=pc].pcwide.has-drawer{padding-right:var(--pcside,0px)}
+body[data-view=pc].pcwide.has-drawer .wrap,body[data-view=pc].pcwide.has-drawer footer{padding-right:24px}
+body[data-view=pc].pcwide.has-drawer .drawer{width:300px;transform:none;visibility:visible;box-shadow:none;transition:none}
+body[data-view=pc].pcwide .dhandle,body[data-view=pc].pcwide .dback,body[data-view=pc].pcwide .dclose{display:none}
+body[data-view=pc].pcwide.showcase .drawer{bottom:calc(var(--sc-h,0px) / var(--pcz,1))}
+/* 시간표 칸에서는 시각을 과목 아래 줄로 내려, 과목·이동·지금 표시가 한 줄에 넉넉히 들어가게 합니다 */
+body[data-view=pc].pcwide .drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:center}
+body[data-view=pc].pcwide .drow .n{grid-column:1;grid-row:1 / span 2}
+body[data-view=pc].pcwide .drow .s{grid-column:2;grid-row:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-view=pc].pcwide .drow .now{grid-column:3;grid-row:1}
+body[data-view=pc].pcwide .drow .t{grid-column:2 / span 2;grid-row:2;line-height:1.3}
+body[data-view=pc].pcwide .drow .s{line-height:1.25}
+body[data-view=pc].pcwide .dlist li{padding:8px 12px;margin-bottom:6px}
+body[data-view=pc].pcwide .dhead{padding:14px 16px 12px 18px}
+body[data-view=pc].pcwide .dbody{padding:12px 14px 16px}
 /* 이미 끝낸 퀘스트 */
 .aside{margin:4px 0 14px;background:#fff;border:1px dashed var(--line2);border-radius:12px;padding:4px 14px}
 .aside summary{cursor:pointer;font-weight:600;color:var(--sub);padding:8px 0;list-style:none;font-size:15px}
@@ -1256,7 +1319,7 @@ function refresh() { lastKey = ""; tick(); }
    태블릿 = 기본 화면, 피씨 = 큰 화면·TV용(글씨와 버튼 크게), 스마트폰 = 좁은 화면용 */
 const VIEWS = {
   tablet: { name: "태블릿", desc: "교실 태블릿용 · 기본 화면" },
-  pc: { name: "피씨", desc: "큰 화면·TV용 · 글씨 크게" },
+  pc: { name: "피씨", desc: "교실 TV용 · 멀리서도 크게, 시간표 펼침" },
   phone: { name: "스마트폰", desc: "좁은 화면용 · 한 줄씩 크게" }
 };
 const VIEW_SHAPE = {
@@ -1265,9 +1328,18 @@ const VIEW_SHAPE = {
   phone: '<rect x="12" y="2" width="16" height="26" rx="4"/><path d="M18 24h4"/>'
 };
 const viewIcon = v => '<svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + VIEW_SHAPE[v] + "</svg>";
+// 피씨 모드 배율: 화면이 클수록 크게. 넓은 화면은 '본문 + 시간표 칸'(1060px)이 가로에 꽉 차도록 맞춥니다.
+function fitPc() {
+  const w = window.innerWidth, h = window.innerHeight, wide = w >= 1100;
+  const z = Math.max(1.2, Math.min(3.2, w / (wide ? 1060 : 860), h / 540));
+  document.body.classList.toggle("pcwide", wide);
+  document.documentElement.style.setProperty("--pcz", z.toFixed(3));
+  document.documentElement.style.setProperty("--pcside", Math.round(300 * z) + "px");
+}
 function setView(v, save) {
   if (!VIEWS[v]) v = "tablet";
   document.body.dataset.view = v;
+  fitPc();
   $("viewIcon").innerHTML = viewIcon(v);
   $("viewTxt").textContent = VIEWS[v].name;
   if (save) store.set("qb-view", v);
@@ -2212,6 +2284,7 @@ function init() {
   cfg = normalize(readCache());
   setView(autoView(), false);
   setMotion(autoMotion(), false);
+  window.addEventListener("resize", fitPc);
   cleanupRecords();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r => { swReg = r; }).catch(() => {});
   updateNoti();
