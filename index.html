@@ -477,6 +477,113 @@ body[data-view=phone] .dhandle:active{transform:scale(.96)}
 /* 움직임 효과 끄기 */
 body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none!important;transition:none!important}
 
+/* ---------- 교사용 페이지(전체 화면) ---------- */
+#teacherLayer.tfull{padding:0;background:var(--bg);align-items:stretch;justify-content:stretch}
+.modal.tpage{width:100%;height:100%;max-height:none;border-radius:0;flex-direction:row;box-shadow:none;animation:fxFade .2s ease both}
+.tnav{flex:none;width:224px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;padding:18px 12px;overflow-y:auto}
+.tbrand{padding:2px 10px 14px}
+.tbrand b{display:block;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.tbrand span{font-size:13px;color:var(--sub);font-weight:500}
+.tlinks{display:flex;flex-direction:column;gap:2px;flex:1}
+.tnb{text-align:left;border:0;background:transparent;border-radius:8px;min-height:42px;padding:0 12px;font-weight:600;font-size:15px;color:var(--sub);white-space:nowrap}
+.tnb:hover{background:var(--soft2);color:var(--text)}
+.tnb.on{background:var(--accent-soft);color:var(--accent-ink)}
+.tnfoot{display:flex;flex-direction:column;gap:8px;padding-top:12px;margin-top:8px;border-top:1px solid var(--line)}
+.tnfoot .ghost,.tnfoot .primary{width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.tmain{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff}
+.tpage .mhead{padding:16px 28px}
+.tpage .mhead h2{font-size:22px}
+.tpage .tbody{padding:20px 28px}
+.tpage .mfoot{padding:12px 28px}
+.tpage .tbody[data-tab=home]{background:var(--soft)}
+.thome{display:grid;gap:16px;max-width:1180px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tcard h3{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--sub)}
+.tcard .dlist li{margin-bottom:6px}
+.tvcard{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--accent-soft);border-color:var(--accent-2)}
+.tvcard>div{flex:1;min-width:240px}
+.tvcard b{display:block;font-size:19px;color:var(--ink)}
+.tvcard p{margin:4px 0 0;color:var(--sub);font-size:14px;word-break:keep-all}
+.tvcard .primary{height:50px;font-size:17px;padding:0 24px}
+.tcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.tnow{margin:0;font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-.4px}
+.tnowsub{margin:2px 0 0;color:var(--sub);font-size:15px}
+body[data-view=phone] .modal.tpage{flex-direction:column}
+body[data-view=phone] .tnav{width:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
+body[data-view=phone] .tbrand{display:none}
+body[data-view=phone] .tlinks{flex-direction:row;flex:none}
+body[data-view=phone] .tnfoot{flex-direction:row;border-top:0;margin:0;padding:0}
+body[data-view=phone] .tnfoot .ghost,body[data-view=phone] .tnfoot .primary{width:auto;white-space:nowrap;padding:0 12px}
+body[data-view=phone] .tpage .mhead,body[data-view=phone] .tpage .tbody,body[data-view=phone] .tpage .mfoot{padding-left:12px;padding-right:12px}
+
+/* ---------- TV 화면(새 창) ---------- */
+body.tvmode{overflow:hidden;padding:0!important}
+body.tvmode>:not(#tv):not(#alertLayer):not(#toast){display:none!important}
+#tv{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;background:var(--bg);font-size:var(--tvf,16px);transition:background-color .4s}
+.tvtop{flex:none;display:flex;align-items:center;gap:1.2em;padding:.8em 2em;background:#fff;border-top:.35em solid var(--accent);border-bottom:1px solid var(--line);transition:border-color .4s}
+.tvcls{font-size:1.35em;font-weight:700;color:var(--sub)}
+.tvbadge{display:inline-flex;align-items:center;gap:.45em;font-size:2.1em;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:.4em;padding:.12em .6em;transition:background-color .4s,color .4s}
+.tvbadge::before{content:"";width:.4em;height:.4em;border-radius:50%;background:var(--accent)}
+.tvclock{margin-left:auto;text-align:right;line-height:1.1}
+.tvclock b{display:block;font-size:3.4em;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tvclock span{font-size:1.25em;color:var(--sub);font-weight:600}
+.tvgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:1.6em;padding:1.5em 2em 1.8em}
+.tvmain{position:relative;min-height:0;overflow:hidden}
+.tvmain>div{font-size:calc(1em * var(--tvk,1));height:100%}
+.tvside{min-height:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:.9em;padding:1.1em 1.2em}
+.tvside>div{font-size:calc(1em * var(--tvsk,1))}
+.tvkick{font-size:1.5em;font-weight:800;color:var(--accent-ink)}
+.tvh{margin:.05em 0 .15em;font-size:3.6em;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.15;word-break:keep-all}
+.tvsub{margin:0 0 .8em;font-size:1.65em;font-weight:600;color:var(--sub);word-break:keep-all}
+.tvsub b{color:var(--accent-ink)}
+.tvq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55em}
+.tvq li{display:flex;gap:.8em;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:.7em;padding:.75em 1em}
+.tvq li.opt{background:transparent}
+.tvn{flex:none;width:1.7em;height:1.7em;margin-top:.05em;border-radius:50%;background:var(--accent);color:#fff;font-size:1.5em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tvq li.opt .tvn{background:var(--line2);color:var(--sub)}
+.tvi{flex:none;font-size:2.3em;line-height:1.1}
+.tvqt{flex:1;min-width:0}
+.tvqt b{display:block;font-size:2.3em;font-weight:800;color:var(--ink);line-height:1.25;word-break:keep-all}
+.tvqt b em{font-style:normal;font-size:.5em;vertical-align:.3em;margin-left:.5em;background:var(--soft2);color:var(--sub);border-radius:.3em;padding:.08em .45em;font-weight:700}
+.tvqt small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:.15em;font-size:1.45em;font-weight:500;color:var(--sub);line-height:1.4;word-break:keep-all}
+.tvqt small b{display:inline;font-size:1em;font-weight:700;color:var(--accent-ink)}
+.tvcards{display:flex;flex-direction:column;gap:.8em;margin-top:.6em}
+.tvc{background:#fff;border:1px solid var(--line);border-radius:.8em;padding:.9em 1.3em}
+.tvc.tvgoal{border-color:var(--accent);box-shadow:0 0 0 .2em var(--accent-soft)}
+.tvc h4{margin:0 0 .15em;font-size:1.35em;font-weight:700;color:var(--sub)}
+.tvc p{margin:0;font-size:2.6em;font-weight:800;color:var(--ink);line-height:1.3;white-space:pre-wrap;word-break:keep-all}
+.tvnote{margin-top:.9em;background:#fffbeb;border:1px solid #fde68a;border-radius:.7em;padding:.7em 1em}
+.tvnote h4{margin:0 0 .1em;font-size:1.25em;font-weight:700;color:#b45309}
+.tvnote p{margin:0;font-size:1.8em;font-weight:700;color:var(--ink);white-space:pre-wrap;word-break:keep-all}
+.tvhero{height:100%;display:flex;flex-direction:column;justify-content:center}
+.tvhero .tvh{font-size:5em}
+.tvmain>div:has(.tvclass){height:100%}
+.tvclass{height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:4%}
+.tvclass .tvh{font-size:5.4em;margin-bottom:.35em}
+.tvclass .tvkick{font-size:1.9em}
+.tvclass .tvc p{font-size:3em}
+.tvside h3{margin:0 0 .6em;font-size:1.7em;font-weight:800;color:var(--ink)}
+.tvtt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45em}
+.tvtt li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:.7em;align-items:center;border:1px solid var(--line);border-radius:.6em;padding:.45em .7em}
+.tvtt .n{width:1.9em;height:1.9em;border-radius:.45em;background:var(--soft2);color:var(--sub);display:flex;align-items:center;justify-content:center;font-size:1.25em;font-weight:800}
+.tvtt .s{font-size:2em;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.tvtt .s em{font-style:normal;font-size:.5em;vertical-align:.3em;margin-left:.4em;background:var(--blue-soft);color:var(--blue);border-radius:.3em;padding:.05em .4em;font-weight:700}
+.tvtt .t{text-align:right;font-size:1.2em;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tvtt .t i{display:block;font-style:normal;font-size:1em;font-weight:800;color:#fff;background:var(--accent);border-radius:.35em;padding:.05em .45em;text-align:center;margin-bottom:.15em}
+.tvtt .t i.nx{background:var(--accent-soft);color:var(--accent-ink)}
+.tvtt .g{grid-column:2 / span 2;margin-top:.15em;font-size:1.3em;font-weight:600;color:var(--sub);line-height:1.35;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tvtt li.cur{border-color:var(--accent);background:var(--accent-soft)}
+.tvtt li.cur .n{background:var(--accent);color:#fff}
+.tvtt li.past{opacity:.4}
+.tvtt li.lun{border-style:dashed;padding:.3em .7em}
+.tvtt li.lun .s{font-size:1.4em;color:var(--sub)}
+.tvempty{font-size:1.5em;color:var(--sub)}
+.tvfs{position:fixed;right:16px;bottom:16px;z-index:5;border:1px solid var(--line2);background:#fff;color:var(--text);border-radius:10px;height:44px;padding:0 16px;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(15,23,42,.15);transition:opacity .3s}
+body.tvidle .tvfs,body.tvfull .tvfs{opacity:0;pointer-events:none}
+body.tvidle{cursor:none}
+body.tvmode .alertbox{zoom:var(--tvz,1.6)}
+
+
 /* ---------- 교사용 '퀘스트' 탭 ---------- */
 .qtgroups{display:inline-flex;flex-wrap:wrap;background:var(--soft2);border-radius:10px;padding:3px;gap:2px;margin-bottom:6px}
 .qtgroups button{border:0;background:transparent;border-radius:8px;height:34px;padding:0 14px;font-weight:600;color:var(--sub);font-size:14px}
@@ -557,6 +664,7 @@ body[data-view=phone] .qtside{position:static}
 <div class="layer" id="alertLayer"></div>
 <div class="layer" id="scLayer"></div>
 <div id="scPanel" hidden></div>
+<div id="tv" hidden></div>
 <div id="toast" hidden></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1034,14 +1142,13 @@ function lastHint(st) {
   return ds != null ? "오늘의 마지막 수업이에요. " + fmtMin(ds) + "부터 하교 퀘스트가 열려요." : "오늘의 마지막 수업이에요.";
 }
 function classView(st) {
-  const p = st.cur, nx = st.next;
+  const p = st.cur;
   return '<div class="hero"><div class="hsub">지금은 수업 시간' + (p.move ? " · 이동수업" : "") + "</div>" +
     '<div class="htitle">' + p.n + "교시 · " + esc(p.subject) + "</div>" +
-    '<div class="infos">' + (p.goal ? '<div class="info"><h4>오늘의 학습 목표</h4><p>' + nl(p.goal) + "</p></div>" : "") + '<div class="info"><h4>준비물</h4><p>' + esc(p.materials || "교과서, 필기구") + "</p></div>" +
-    (p.note ? '<div class="info"><h4>오늘 배울 내용</h4><p>' + nl(p.note) + "</p></div>" : "") + "</div>" +
+    // 수업 중에는 학습 목표와 버튼만 남겨, 화면보다 수업에 집중하게 합니다.
+    (p.goal ? '<div class="infos"><div class="info"><h4>오늘의 학습 목표</h4><p>' + nl(p.goal) + "</p></div></div>" : "") +
     '<div class="cbtns"><a class="btn big" href="' + esc(safeUrl(cfg.links.padlet)) + '" target="_blank" rel="noopener">우리 반 패들렛 열기</a>' +
-    '<button class="btn big donebtn" data-action="doneOpen">다했다면?</button></div>' +
-    '<div class="hint">' + (nx ? "다음 수업: " + nx.n + "교시 " + esc(nx.subject) + (nx.move ? " (이동수업)" : "") : lastHint(st)) + "</div></div>";
+    '<button class="btn big donebtn" data-action="doneOpen">다했다면?</button></div></div>';
 }
 // '다했다면?' 안내 창: 교사용 화면에서 켜 둔 활동만 버튼으로 보여 줍니다.
 function doneView() {
@@ -1101,9 +1208,109 @@ function setDrawer(open) {
 function modeLabel(st, mode) {
   return { off: "쉬는 날", before: "시작 전", morning: "아침활동", "class": st.n + "교시", "break": st.lunch ? "점심시간" : "쉬는 시간", dismiss: "하교 시간", closed: "사용 종료" }[mode];
 }
+/* ---------- TV 화면: 교사용에서 새 창으로 띄워 교실 TV에 보여 줍니다(주소 끝 ?tv=1) ----------
+   왼쪽: 지금 할 일(체크 칸 없는 목록) / 수업 중에는 과목·학습 목표·준비물. 오른쪽: 오늘의 시간표. */
+const TV = /[?&]tv(=|&|$)/.test(location.search);
+const tvFired = {};
+function tvNotice(st) {
+  const ov = cfg.overrides[st.key];
+  return (ov && ov.notice) ? '<div class="tvnote"><h4>선생님 한마디</h4><p>' + esc(ov.notice) + "</p></div>" : "";
+}
+function tvMainHtml(st, mode) {
+  const hero = (h, sub) => '<div class="tvhero"><div class="tvh">' + h + '</div><p class="tvsub">' + sub + "</p>" + (mode === "before" ? tvNotice(st) : "") + "</div>";
+  if (mode === "off") return hero("오늘은 쉬는 날이에요", "수업이 있는 날에 다시 만나요.");
+  if (mode === "before") return hero("좋은 아침이에요!", "아침활동은 " + esc(st.sch.morning.start) + "에 시작해요.");
+  if (mode === "closed") return hero("오늘도 수고했어요!", "내일 또 만나요.");
+  if (mode === "class") {
+    const p = st.cur;
+    return '<div class="tvclass"><div class="tvkick">지금은 수업 시간' + (p.move ? " · 이동수업" : "") + '</div><div class="tvh">' + p.n + "교시 · " + esc(p.subject) + '</div><div class="tvcards">' +
+      (p.goal ? '<div class="tvc tvgoal"><h4>오늘의 학습 목표</h4><p>' + esc(p.goal) + "</p></div>" : "") +
+      '<div class="tvc"><h4>준비물</h4><p>' + esc(p.materials || "교과서, 필기구") + "</p></div></div></div>";
+  }
+  const qs = buildQuests(st, { done: {}, choice: [], fired: {}, doneMode: {} }), nx = st.next;
+  let h = "", sub = "";
+  if (mode === "morning") { h = "아침에 할 일"; sub = "상태창은 <b>" + esc(cfg.statusDeadline) + "까지</b> 마무리해요."; }
+  else if (mode === "break") {
+    h = (st.lunch ? "점심시간" : "쉬는 시간") + "에 할 일";
+    sub = nx ? "다음 수업: <b>" + nx.n + "교시 " + esc(nx.subject) + "</b>" + (nx.move ? " (이동수업)" : "") + " · " + fmtMin(nx.start) + " 시작" : "";
+  } else { h = "하교 전에 할 일"; sub = "모두 끝내면 오늘의 모험 끝!"; }
+  let i = 0;
+  const items = qs.map(q => {
+    const ex = q.chips ? (q.desc ? "<br>" : "") + q.chips.map(esc).join(" · ") : "";
+    return '<li class="' + (q.optional ? "opt" : "") + '"><span class="tvn">' + (++i) + '</span><span class="tvi">' + q.icon + '</span><span class="tvqt"><b>' + esc(q.title) +
+      (q.optional ? "<em>선택</em>" : "") + "</b>" + ((q.desc || ex) ? "<small>" + (q.desc || "") + ex + "</small>" : "") + "</span></li>";
+  }).join("");
+  return '<div class="tvh">' + h + "</div>" + (sub ? '<p class="tvsub">' + sub + "</p>" : "") + '<ol class="tvq">' + items + "</ol>" + tvNotice(st);
+}
+function tvSideHtml(st, mode) {
+  if (!st.active.length) return '<h3>오늘의 시간표</h3><p class="tvempty">오늘은 수업이 없어요.</p>';
+  const ls = toMin(st.sch.lunch.start);
+  let h = "<h3>오늘의 시간표</h3><ol class=\"tvtt\">", lunchDone = false;
+  st.active.forEach((p, i) => {
+    const prev = st.active[i - 1];
+    if (!lunchDone && prev && ls >= prev.end && ls < p.start) {
+      lunchDone = true;
+      h += '<li class="lun' + (st.t >= p.start ? " past" : "") + '"><span></span><span class="s">점심시간</span><span class="t">' + esc(st.sch.lunch.start) + "</span></li>";
+    }
+    const cur = mode === "class" && st.cur && st.cur.n === p.n, nxt = !cur && st.next && st.next.n === p.n && mode !== "closed";
+    const past = !cur && p.end <= st.t, c0 = st.sch.classes[p.n - 1];
+    h += '<li class="' + (cur ? "cur" : past ? "past" : "") + '"><span class="n">' + p.n + '</span><span class="s">' + esc(p.subject) + (p.move ? "<em>이동</em>" : "") + "</span>" +
+      '<span class="t">' + (cur ? "<i>지금</i>" : nxt ? '<i class="nx">다음</i>' : "") + esc(c0.start) + "</span>" +
+      ((cur || nxt) && p.goal ? '<span class="g">' + esc(p.goal) + "</span>" : "") + "</li>";
+  });
+  return h + "</ol>";
+}
+// 화면 크기에 맞춰 글자 크기를 정하고, 넘치면 그 칸만 조금씩 줄입니다.
+function fitTv() {
+  if (!TV) return;
+  const w = window.innerWidth, h = window.innerHeight;
+  document.documentElement.style.setProperty("--tvf", Math.max(9, Math.min(w / 96, h / 54)).toFixed(2) + "px");
+  document.documentElement.style.setProperty("--tvz", Math.max(1, Math.min(3, w / 1100, h / 640)).toFixed(2));
+  [["tvMain", "--tvk"], ["tvSide", "--tvsk"]].forEach(a => {
+    const box = $(a[0]); if (!box) return;
+    let k = 1;
+    box.style.setProperty(a[1], k);
+    while (k > 0.5 && box.scrollHeight > box.clientHeight + 1) { k -= 0.04; box.style.setProperty(a[1], k.toFixed(2)); }
+  });
+}
+function renderTv(d, st, mode, how) {
+  const tv = $("tv");
+  if (!tv.firstChild) {
+    tv.innerHTML = '<div class="tvtop"><span class="tvbadge" id="tvBadge"></span><span class="tvcls" id="tvCls"></span><div class="tvclock"><b id="tvClock">--:--</b><span id="tvDate"></span></div></div>' +
+      '<div class="tvgrid"><section class="tvmain" id="tvMain"></section><aside class="tvside" id="tvSide"></aside></div>' +
+      '<button class="tvfs" data-action="tvFull">전체 화면 (F11)</button>';
+  }
+  tv.hidden = false;
+  const label = modeLabel(st, mode), b = $("tvBadge");
+  if (b.textContent !== label) { b.textContent = label; if (how) replayFx(b, "fx-flip"); }
+  $("tvCls").textContent = cfg.className;
+  $("tvDate").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + "요일";
+  const html = "<div>" + tvMainHtml(st, mode) + "</div>";
+  if (how && motionOn()) slideSwap($("tvMain"), html, how === "back"); else $("tvMain").innerHTML = html;
+  $("tvSide").innerHTML = "<div>" + tvSideHtml(st, mode) + "</div>";
+  fitTv();
+}
+function tvInit() {
+  document.body.classList.add("tvmode");
+  document.title = "TV 화면 · " + document.title;
+  window.addEventListener("resize", fitTv);
+  let idle;
+  const wake = () => { document.body.classList.remove("tvidle"); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add("tvidle"), 3000); };
+  document.addEventListener("mousemove", wake); wake();
+  document.addEventListener("fullscreenchange", () => { document.body.classList.toggle("tvfull", !!document.fullscreenElement); setTimeout(fitTv, 200); });
+  document.addEventListener("dblclick", () => actions.tvFull());
+}
+function openTv() {
+  const url = location.href.split(/[?#]/)[0] + "?tv=1";
+  const w = window.open(url, "qbtv", "popup,width=1280,height=720");
+  if (!w) toast("새 창이 막혀 있어요. 브라우저 주소창 오른쪽의 팝업 차단 표시를 눌러 허용해 주세요.");
+  else toast("TV 화면을 새 창으로 열었어요. 창을 TV 쪽으로 옮긴 뒤 '전체 화면'을 누르세요.");
+}
+
 function render(how) {
   const d = now(), st = getState(d), rec = loadRec(st.key);
   let mode = st.mode;
+  if (TV) { document.body.dataset.mode = mode; renderTv(d, st, mode, how); updateClock(d, st); return; }
   if (mode === "dismiss" && rec.ended) mode = "closed";
   document.body.dataset.mode = mode;
   if (mode !== "class") $("doneLayer").innerHTML = "";
@@ -1113,7 +1320,7 @@ function render(how) {
   const html = renderMain(st, rec, mode);
   if (how && motionOn()) slideSwap($("main"), html, how === "back"); else $("main").innerHTML = html;
   afterRender();
-  $("side").innerHTML = renderSide(st);
+  $("side").innerHTML = mode === "class" ? "" : renderSide(st);
   const hasDrawer = st.active.length > 0 && mode !== "off" && mode !== "closed";
   document.body.classList.toggle("has-drawer", hasDrawer);
   if (!hasDrawer) setDrawer(false);
@@ -1127,9 +1334,12 @@ function render(how) {
 }
 function updateClock(d, st) {
   $("clock").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes());
+  if (TV) { const tc = $("tvClock"); if (tc) tc.textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()); }
   $("dateTxt").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + "요일";
   const bar = $("timebar");
-  if (st.start != null && st.end > st.start) {
+  // 남은 시간 표시는 쓰지 않습니다(수업 중에 학생들이 남은 시간만 보게 되어서). 다시 쓰려면 false를 true로 바꾸세요.
+  const SHOW_TIMEBAR = false;
+  if (SHOW_TIMEBAR && st.start != null && st.end > st.start) {
     bar.hidden = false;
     const pct = Math.max(0, Math.min(1, (st.t - st.start) / (st.end - st.start)));
     $("timeFill").style.width = ((1 - pct) * 100).toFixed(1) + "%";   // 남은 시간만큼 남는 막대
@@ -1139,7 +1349,7 @@ function updateClock(d, st) {
   if (dl) {
     const left = toMin(cfg.statusDeadline) - st.t;
     dl.innerHTML = left > 0
-      ? "<b>" + esc(cfg.statusDeadline) + "까지 마무리! (" + Math.ceil(left) + "분 남음)</b>"
+      ? "<b>" + esc(cfg.statusDeadline) + "까지 마무리해요.</b>"
       : "<b>" + esc(cfg.statusDeadline) + " 마감 시간이 지났어요. 상태창을 마무리해요.</b>";
   }
 }
@@ -1169,7 +1379,8 @@ function slideSwap(el, html, back) {
     const g = el.cloneNode(true);
     g.removeAttribute("id");
     g.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
-    g.className = "fx-ghost fx-out" + (back ? " fx-back" : "");
+    g.classList.remove("fx-in", "fx-back");
+    g.classList.add("fx-ghost", "fx-out"); if (back) g.classList.add("fx-back");
     g.setAttribute("aria-hidden", "true");
     g.style.cssText = "position:absolute;left:" + el.offsetLeft + "px;top:" + el.offsetTop + "px;width:" + el.offsetWidth + "px;pointer-events:none;margin:0";
     par.appendChild(g);
@@ -1279,16 +1490,17 @@ function checkAlarms(st) {
   const L = $("alertLayer");
   if (L.innerHTML && L.dataset.until && st.t >= Number(L.dataset.until)) L.innerHTML = "";   // 때가 지난 알림은 저절로 닫기
   if (st.mode === "off") return;
-  const rec = loadRec(st.key);
+  if (T && !TV) return;   // 교사용 화면을 쓰는 동안에는 띄우지 않습니다(닫으면 그때 뜹니다)
+  const rec = TV ? (tvFired[st.key] = tvFired[st.key] || { fired: {} }) : loadRec(st.key);
   let show = null;
   alarmList(st).forEach(a => {
     if (st.t >= a.t && st.t < (a.until != null ? a.until : a.t + 10) && !rec.fired[a.id]) { rec.fired[a.id] = 1; show = a; }
   });
   if (!show) return;
-  saveRec(st.key, rec);
+  if (!TV) saveRec(st.key, rec);
   L.dataset.until = String(show.until != null ? show.until : show.t + 10);
   L.innerHTML = '<div class="alertbox' + (show.kind ? " " + show.kind : "") + '"><div class="emo">' + show.emo + "</div><h2>" + esc(show.title) + "</h2><p>" + nl(show.text) + '</p><button data-action="closeAlert">확인</button></div>';
-  if (document.hidden || !document.hasFocus()) showSystemNotice(show);   // 다른 탭·앱을 보고 있을 때만 시스템 알림
+  if (!TV && (document.hidden || !document.hasFocus())) showSystemNotice(show);   // 다른 탭·앱을 보고 있을 때만 시스템 알림
 }
 function toast(msg) {
   const t = $("toast");
@@ -1316,10 +1528,9 @@ function refresh() { lastKey = ""; tick(); }
    8. Firebase 연동
    ===================================================================== */
 /* 화면 모드: 이 기기에 맞는 모양을 고릅니다. 기기마다 따로 저장됩니다.
-   태블릿 = 기본 화면, 피씨 = 큰 화면·TV용(글씨와 버튼 크게), 스마트폰 = 좁은 화면용 */
+   태블릿 = 기본 화면, 스마트폰 = 좁은 화면용. (교실 TV는 교사용 화면의 'TV 화면 띄우기'를 씁니다) */
 const VIEWS = {
   tablet: { name: "태블릿", desc: "교실 태블릿용 · 기본 화면" },
-  pc: { name: "피씨", desc: "교실 TV용 · 멀리서도 크게, 시간표 펼침" },
   phone: { name: "스마트폰", desc: "좁은 화면용 · 한 줄씩 크게" }
 };
 const VIEW_SHAPE = {
@@ -1348,7 +1559,6 @@ function setView(v, save) {
 function autoView() {
   const v = store.get("qb-view");
   if (VIEWS[v]) return v;
-  if (store.get("qb-big") === "1") return "pc";
   return Math.min(window.innerWidth, window.innerHeight) < 500 ? "phone" : "tablet";
 }
 function openViewMenu() {
@@ -1389,6 +1599,7 @@ function initFirebase() {
    ===================================================================== */
 const val = id => { const el = $(id); return el ? String(el.value).trim() : ""; };
 function openLogin() {
+  $("teacherLayer").classList.remove("tfull");
   $("teacherLayer").innerHTML = '<div class="modal small"><h2>교사용 화면</h2><p class="help">비밀번호를 입력해 주세요.' +
     (fbReady ? "" : " (연동 전 임시 비밀번호 사용 중)") + '</p><input type="password" id="pw" autocomplete="off"><div class="err" id="pwErr"></div>' +
     '<div class="row"><button class="ghost" data-action="closeTeacher">닫기</button><button class="primary" data-action="login">들어가기</button></div></div>';
@@ -1408,8 +1619,25 @@ function schedRows(s) {
     '<p class="help">마지막 수업이 끝나기 이 시간 전부터 하교 퀘스트 화면이 열립니다. 예: 14:40에 끝나고 10분이면 14:30부터. 0이면 하교 퀘스트가 없습니다.</p>';
   return h;
 }
+// 교사용 첫 화면: 오늘 한눈에
+function homeTab() {
+  const D = T.draft, d = now(), st = getState(d), key = dateKey(d);
+  let mode = st.mode;
+  const ov = D.overrides[key] || {};
+  const tt = st.active.length ? '<ol class="dlist">' + st.active.map(p => {
+    const c0 = st.sch.classes[p.n - 1], cur = mode === "class" && st.cur && st.cur.n === p.n;
+    return '<li class="' + (cur ? "cur" : p.end <= st.t ? "past" : "") + '"><div class="drow"><span class="n">' + p.n + '</span><span class="s">' + esc(p.subject) + (p.move ? '<em class="mv">이동</em>' : "") + "</span>" +
+      (cur ? '<span class="now">지금</span>' : "") + '<span class="t">' + esc(c0.start) + "~" + esc(c0.end) + "</span></div>" + (p.goal ? '<div class="goal"><b>학습 목표</b><p>' + esc(p.goal) + "</p></div>" : "") + "</li>";
+  }).join("") + "</ol>" : '<p class="help">오늘은 수업이 없어요.</p>';
+  return '<div class="thome"><div class="tcard tvcard"><div><b>TV 화면 띄우기</b><p>새 창으로 열려요. 창을 교실 TV 화면 쪽으로 끌어다 놓고, 창 안의 \'전체 화면\' 버튼(또는 F11)을 누르세요. 지금 할 일과 오늘의 시간표가 시간에 맞춰 저절로 바뀌어요.</p></div>' +
+    '<button class="primary" data-action="tvOpen">TV 화면 띄우기</button></div><div class="tcols">' +
+    '<div class="tcard"><h3>지금</h3><p class="tnow">' + esc(modeLabel(st, mode)) + '</p><p class="tnowsub">' + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + "요일 " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + "</p></div>" +
+    '<div class="tcard"><h3>오늘의 선생님 한마디</h3><textarea rows="3" id="home-notice" placeholder="예: 오늘은 3교시에 강당에서 모여요.">' + esc(ov.notice || "") + '</textarea><p class="help">학생 태블릿(수업 시간 빼고)과 TV 화면에 하루 종일 보여요. 아래 \'저장하기\'를 눌러야 반영돼요.</p></div>' +
+    '<div class="tcard"><h3>오늘의 시간표</h3>' + tt + '<button class="ghost" data-action="goToday" style="margin-top:6px">오늘 수업 입력하기</button></div></div></div>';
+}
 function tabBody() {
   const D = T.draft;
+  if (T.tab === "home") return homeTab();
   if (T.tab === "day") {
     const d = parseDate(T.date), wd = d.getDay();
     const base = (wd >= 1 && wd <= 5) ? (D.timetable[wd] || []) : [];
@@ -1636,19 +1864,29 @@ function qDrop(targetKey, after) {
   keys.splice(after ? i + 1 : i, 0, T.drag);
   D.quests.order[g] = keys;
 }
+// 교사용 화면: 전체 화면 페이지. 왼쪽 메뉴 + 오른쪽 내용 + 아래 저장하기
+const T_TABS = [["home", "오늘 한눈에"], ["day", "수업 입력"], ["qst", "퀘스트"], ["dn", "다했다면?"], ["tt", "기본 시간표"], ["subj", "과목별 준비물"], ["sched", "일과 시간"], ["set", "알림·링크"], ["prev", "미리보기"]];
 function renderTeacher() {
-  const tabs = [["day", "수업 입력"], ["qst", "퀘스트"], ["dn", "다했다면?"], ["tt", "기본 시간표"], ["subj", "과목별 준비물"], ["sched", "일과 시간"], ["set", "알림·링크"], ["prev", "미리보기"]];
-  $("teacherLayer").innerHTML = '<div class="modal"><div class="mhead"><h2>교사용 화면</h2><span class="mnote">' +
-    (fbReady ? "저장하면 모든 태블릿에 반영됩니다." : "연동 전 상태입니다. 저장한 내용은 이 기기에만 남습니다.") +
-    "</span>" + (safeUrl(cfg.links.penalty) !== "#" ? '<a class="ghost alink" href="' + esc(safeUrl(cfg.links.penalty)) + '" target="_blank" rel="noopener">바른일기 열기</a>' : "") +
-    '<button class="ghost" data-action="closeTeacher">닫기</button></div><div class="tabs">' +
-    tabs.map(t => '<button data-action="tab" data-tab="' + t[0] + '" class="' + (T.tab === t[0] ? "on" : "") + '">' + t[1] + "</button>").join("") +
-    '</div><div class="tbody" data-tab="' + T.tab + '">' + tabBody() + '</div><div class="mfoot"><span class="err" id="saveMsg"></span><button class="primary" data-action="save">저장하기</button></div></div>';
+  const L = $("teacherLayer"), cur = T_TABS.find(t => t[0] === T.tab) || T_TABS[0], sc = L.querySelector(".tbody"), keep = sc && sc.dataset.tab === T.tab ? sc.scrollTop : 0;
+  L.classList.add("tfull");
+  L.innerHTML = '<div class="modal tpage"><nav class="tnav" aria-label="교사용 메뉴"><div class="tbrand"><b>교사용</b><span>' + esc(cfg.className) + '</span></div><div class="tlinks">' +
+    T_TABS.map(t => '<button class="tnb' + (T.tab === t[0] ? " on" : "") + '" data-action="tab" data-tab="' + t[0] + '">' + t[1] + "</button>").join("") +
+    '</div><div class="tnfoot"><button class="primary" data-action="tvOpen">TV 화면 띄우기</button>' +
+    (safeUrl(cfg.links.penalty) !== "#" ? '<a class="ghost" href="' + esc(safeUrl(cfg.links.penalty)) + '" target="_blank" rel="noopener">바른일기 열기</a>' : "") +
+    '<button class="ghost" data-action="teacherExit">학생 화면으로 나가기</button></div></nav>' +
+    '<div class="tmain"><div class="mhead"><h2>' + cur[1] + '</h2><span class="mnote">' + (fbReady ? "저장하면 모든 태블릿과 TV 화면에 반영됩니다." : "연동 전 상태입니다. 저장한 내용은 이 기기에만 남습니다.") + "</span></div>" +
+    '<div class="tbody" data-tab="' + T.tab + '">' + tabBody() + '</div><div class="mfoot"><span class="err" id="saveMsg"></span><button class="primary" data-action="save">저장하기</button></div></div></div>';
+  if (keep) L.querySelector(".tbody").scrollTop = keep;
 }
 function collectTab() {
   if (!T) return;
   const D = T.draft;
-  if (T.tab === "day") {
+  if (T.tab === "home") {
+    if (!$("home-notice")) return;
+    const key = dateKey(now()), ov = D.overrides[key] || { periods: {}, notice: "" }, n = val("home-notice");
+    ov.notice = n; ov.periods = ov.periods || {};
+    if (n || Object.keys(ov.periods).length) D.overrides[key] = ov; else delete D.overrides[key];
+  } else if (T.tab === "day") {
     if (!$("ov-s-1")) return;
     const periods = {};
     for (let i = 1; i <= 6; i++) {
@@ -1792,7 +2030,7 @@ const actions = {
     const pw = $("pw").value, err = $("pwErr");
     if (pw === SHOWCASE_PASSWORD) { actions.closeTeacher(); scOpen("qr"); return; }
     const enter = () => {
-      T = { draft: clone(cfg), tab: "day", date: defaultEditDate(), schedTarget: "", extraSubj: 0, subjCount: 0, qGroup: "morning", qEdit: null, drag: null };
+      T = { draft: clone(cfg), tab: "home", date: defaultEditDate(), schedTarget: "", extraSubj: 0, subjCount: 0, qGroup: "morning", qEdit: null, drag: null };
       renderTeacher();
     };
     if (!fbReady) {
@@ -1802,8 +2040,21 @@ const actions = {
     err.textContent = "확인 중…";
     auth.signInWithEmailAndPassword(TEACHER_EMAIL, pw).then(enter).catch(() => { err.textContent = "비밀번호가 맞지 않거나 연결에 문제가 있습니다."; });
   },
+  teacherExit() {
+    collectTab();
+    const dirty = JSON.stringify(normalize(clone(T.draft))) !== JSON.stringify(normalize(clone(cfg)));
+    if (dirty && !window.confirm("저장하지 않은 내용이 있어요. 저장하지 않고 나갈까요?")) return;
+    actions.closeTeacher();
+  },
+  tvOpen() { openTv(); },
+  tvFull() {
+    const el = document.documentElement;
+    try { if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen(); else if (document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+  },
+  goToday() { collectTab(); T.tab = "day"; T.date = dateKey(now()); renderTeacher(); },
   closeTeacher() {
     T = null;
+    $("teacherLayer").classList.remove("tfull");
     $("teacherLayer").innerHTML = "";
     if (fbReady && auth.currentUser) auth.signOut().catch(() => {});
   },
@@ -2078,8 +2329,8 @@ function scBuild() {
   });
   L.push({
     at: tCls, title: "수업 시간이에요",
-    s: "수업 중에는 오늘의 학습 목표와 준비물이 보여요. 활동이 일찍 끝났다면 '다했다면?'을 눌러서 할 일을 골라요.",
-    t: "수업 중에는 학습 목표와 준비물을 크게 보여 주고, 일찍 끝낸 학생이 '다했다면?'으로 스스로 할 활동을 고릅니다. 활동 목록과 안내 메시지는 교사용 > 다했다면?에서 그때그때 켜고 끌 수 있어요. 학습 목표는 교사용 > 수업 입력에 적습니다.",
+    s: "수업 중에는 오늘의 학습 목표만 보여요. 활동이 일찍 끝났다면 '다했다면?'을 눌러서 할 일을 골라요.",
+    t: "수업 중에는 학습 목표와 버튼만 남겨 화면보다 수업에 집중하게 하고, 일찍 끝낸 학생이 '다했다면?'으로 스스로 할 활동을 고릅니다. 활동 목록과 안내 메시지는 교사용 > 다했다면?에서 그때그때 켜고 끌 수 있어요. 학습 목표는 교사용 > 수업 입력에 적습니다.",
     mission: { text: "'다했다면?'을 누르고, 활동 하나를 골라 보세요.", check: () => !!document.querySelector("#doneLayer .dpick.on") }
   });
   L.push({
@@ -2090,8 +2341,8 @@ function scBuild() {
   });
   L.push({
     at: tCls, title: "내 기기에 맞는 화면으로 바꿔요",
-    s: "위쪽의 '화면 모드' 버튼으로 태블릿, 피씨, 스마트폰 중에서 내 기기에 맞는 화면을 고를 수 있어요.",
-    t: "기기마다 따로 저장됩니다. 피씨 모드는 큰 화면(교실 TV)용으로 글씨와 버튼을 키우고, 스마트폰 모드는 좁은 화면에서도 글자가 깨지지 않게 한 줄씩 보여 줘요. 처음 여는 기기는 화면 크기에 맞춰 자동으로 골라집니다.",
+    s: "위쪽의 '화면 모드' 버튼으로 태블릿과 스마트폰 중에서 내 기기에 맞는 화면을 고를 수 있어요.",
+    t: "기기마다 따로 저장됩니다. 교실 TV에는 교사용 화면의 'TV 화면 띄우기'로 시간표와 지금 할 일을 크게 띄울 수 있고, 스마트폰 모드는 좁은 화면에서도 글자가 깨지지 않게 한 줄씩 보여 줘요. 처음 여는 기기는 화면 크기에 맞춰 자동으로 골라집니다.",
     mission: { text: "위쪽의 '화면 모드' 버튼을 눌러 모드를 하나 골라 보세요.", hit: "viewSet" }
   });
   if (mv) L.push({
@@ -2135,7 +2386,7 @@ function scBuild() {
   L.push({
     at: last.end + 1, title: "오늘의 모험 종료!",
     s: "수고했어요! 태블릿을 보관함에 넣고, 내일 또 만나요.",
-    t: "하루의 흐름은 여기까지입니다. 시작하려면 ① 교사용에서 시간표·준비물 입력 ② 태블릿마다 '알림 받기' 허용 ③ 기기에 맞게 화면 모드(태블릿·피씨·스마트폰) 고르기. 화면 아래 '바른일기' 버튼으로 바른일기 앱도 바로 열 수 있어요. 이 소개는 실제 학급 기록을 바꾸지 않았습니다."
+    t: "하루의 흐름은 여기까지입니다. 시작하려면 ① 교사용에서 시간표·준비물 입력 ② 태블릿마다 '알림 받기' 허용 ③ 교사용에서 'TV 화면 띄우기'로 교실 TV에 띄우기. 화면 아래 '바른일기' 버튼으로 바른일기 앱도 바로 열 수 있어요. 이 소개는 실제 학급 기록을 바꾸지 않았습니다."
   });
   // 실제 하루의 시각 순서대로 보여 줍니다. (시각이 같으면 넣은 순서 그대로)
   return L.sort((a, b) => a.at - b.at);
@@ -2328,7 +2579,8 @@ function init() {
     if (e.key === "Escape") { setDrawer(false); $("viewLayer").innerHTML = ""; }
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
-  if (/[?&]demo(=|&|$)/.test(location.search)) scOpen("course");   // 소개 링크(QR)로 들어온 경우
+  if (TV) tvInit();
+  else if (/[?&]demo(=|&|$)/.test(location.search)) scOpen("course");   // 소개 링크(QR)로 들어온 경우
   initFirebase();
   tick();
   setInterval(tick, 1000);
